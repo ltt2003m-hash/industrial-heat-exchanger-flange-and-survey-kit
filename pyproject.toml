@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mazelu-hx-calc"
-version = "0.1.0"
+version = "0.1.1"
 description = "Open-source industrial finned-tube heat exchanger preliminary sizing, DN100 multi-standard flange compatibility, acid dew-point material selection, and TSG 21-2016 / TSG 11-2020 / EU 2014/68/EU & UK PESR 2016 scope helper."
 readme = "README.md"
 license = {text = "MIT"}

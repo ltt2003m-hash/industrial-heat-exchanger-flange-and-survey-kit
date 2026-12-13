@@ -1,0 +1,28 @@
+name: Publish PyPI
+
+on:
+  workflow_dispatch:
+  # 在 PyPI 后台完成邮箱验证并添加 OIDC Trusted Publisher 后，可取消下方注释启用打 Tag 自动发版：
+  # push:
+  #   tags:
+  #     - "v*"
+
+jobs:
+  pypi-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build & test dependencies
+        run: python -m pip install --upgrade pip build pytest
+      - name: Run unit tests
+        run: PYTHONPATH=src pytest -v tests/
+      - name: Build wheel and sdist
+        run: python -m build
+      - name: Publish to PyPI via Trusted Publisher (OIDC)
+        uses: pypa/gh-action-pypi-publish@release/v1

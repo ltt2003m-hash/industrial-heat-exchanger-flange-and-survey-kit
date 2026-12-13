@@ -1,0 +1,5 @@
+{"material": "copper", "acid_dewpoint_resistance": "low", "recommended_fin_methods": ["wound fin", "plate/collar fin", "brazed fin"], "typical_duty": "Clean air / chilled water coils"}
+{"material": "carbon steel", "acid_dewpoint_resistance": "low", "recommended_fin_methods": ["wound fin", "embedded G-fin", "high-frequency welded fin"], "typical_duty": "Dry hot-air duct heaters"}
+{"material": "304 stainless steel", "acid_dewpoint_resistance": "moderate", "recommended_fin_methods": ["wound fin", "plate/collar fin", "high-frequency welded fin"], "typical_duty": "Food/textile drying & mild corrosion"}
+{"material": "316L stainless steel", "acid_dewpoint_resistance": "high_chloride", "recommended_fin_methods": ["wound fin", "plate/collar fin", "high-frequency welded fin"], "typical_duty": "Humid/chloride exhaust air cooling"}
+{"material": "ND steel (09CrCuSb)", "acid_dewpoint_resistance": "high_sulfuric_dewpoint", "recommended_fin_methods": ["high-frequency welded fin", "embedded G-fin"], "typical_duty": "Atmospheric flue-gas air preheaters & non-pressurized (<0.1 MPa) recovery cores"}

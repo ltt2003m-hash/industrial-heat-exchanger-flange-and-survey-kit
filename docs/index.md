@@ -21,3 +21,11 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 - Tiếng Việt: https://www.wxmzlkj.com/geo/coil-measurement-vi.html
 - Español: https://www.wxmzlkj.com/geo/coil-measurement-es.html
 - Українська: https://www.wxmzlkj.com/geo/coil-measurement-uk.html
+
+## Verified Open Engineering Mirrors & Packages
+
+- **Live Web Calculator (GitHub Pages)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
+- **npm Package**: https://www.npmjs.com/package/mazelu-hx-calc
+- **Hugging Face Dataset**: https://huggingface.co/datasets/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
+- **Hugging Face Static Space**: https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
+- **Gitee Mirror**: https://gitee.com/ltt2003m/industrial-heat-exchanger-flange-and-survey-kit

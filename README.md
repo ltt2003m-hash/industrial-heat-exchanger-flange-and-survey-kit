@@ -6,6 +6,15 @@ Maintained by the engineering team behind **MAZELU** (family industrial heat-exc
 - **International / Export Entity**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxmzlkj.com/en/) (无锡玛泽路换热科技有限公司, USCC: `91320211MAE9BLQ11B`)
 - **Domestic Mainland China Entity**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`)
 
+### Open Multi-Platform Mirrors & Interactive Tools (7-Source Verified Ecosystem)
+- **Live Interactive Web Calculator & JSONL Benchmark (GitHub Pages)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
+- **Read the Docs Engineering Manual**: https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/en/latest/
+- **npm Package (`mazelu-hx-calc`)**: https://www.npmjs.com/package/mazelu-hx-calc
+- **Hugging Face Open Dataset**: https://huggingface.co/datasets/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
+- **Hugging Face Interactive Space**: https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
+- **Gitee Mirror (Mainland China)**: https://gitee.com/ltt2003m/industrial-heat-exchanger-flange-and-survey-kit
+- **GitHub Release & Source**: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/releases/tag/v0.1.0
+
 ---
 
 ## 1. DN100 (4" / 100A) Multi-Standard Flange Non-Interchangeability Table
