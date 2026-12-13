@@ -1,0 +1,8 @@
+{"standard": "HG/T 20592 PN16", "nominal": "DN100", "od_mm": 220.0, "pcd_mm": 180.0, "bolts": 8, "hole_mm": 18.0, "facing": "RF/MFM/TG", "compatible_bolt_circle_with": ["EN 1092-1 PN16", "GOST 33259 PN16"]}
+{"standard": "EN 1092-1 PN16", "nominal": "DN100", "od_mm": 220.0, "pcd_mm": 180.0, "bolts": 8, "hole_mm": 18.0, "facing": "Type B1 (RF)", "compatible_bolt_circle_with": ["HG/T 20592 PN16", "GOST 33259 PN16"]}
+{"standard": "GOST 33259 PN16", "nominal": "DN100", "od_mm": 215.0, "pcd_mm": 180.0, "bolts": 8, "hole_mm": 18.0, "facing": "Type B/E", "compatible_bolt_circle_with": ["HG/T 20592 PN16", "EN 1092-1 PN16"]}
+{"standard": "GOST 33259 PN25", "nominal": "DN100", "od_mm": 230.0, "pcd_mm": 190.0, "bolts": 8, "hole_mm": 22.0, "facing": "Type B/C/E", "compatible_bolt_circle_with": []}
+{"standard": "ANSI B16.5 Class 150", "nominal": "4 inch", "od_mm": 228.6, "pcd_mm": 190.5, "bolts": 8, "hole_mm": 19.1, "facing": "RF/FF", "compatible_bolt_circle_with": []}
+{"standard": "ANSI B16.5 Class 300", "nominal": "4 inch", "od_mm": 254.0, "pcd_mm": 200.2, "bolts": 8, "hole_mm": 22.4, "facing": "RF/RTJ", "compatible_bolt_circle_with": []}
+{"standard": "JIS B2220 10K", "nominal": "100A", "od_mm": 210.0, "pcd_mm": 175.0, "bolts": 8, "hole_mm": 19.0, "facing": "RF/FF", "compatible_bolt_circle_with": []}
+{"standard": "JIS B2220 20K", "nominal": "100A", "od_mm": 225.0, "pcd_mm": 185.0, "bolts": 8, "hole_mm": 23.0, "facing": "RF/FF", "compatible_bolt_circle_with": []}

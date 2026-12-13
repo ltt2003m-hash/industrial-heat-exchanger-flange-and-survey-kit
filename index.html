@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAZELU Finned-Coil Sizing &amp; DN100 Flange Compatibility Checker</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:20px;line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto}
+  .hero{background:#0f2942;color:#fff;padding:20px 24px;border-radius:12px;margin-bottom:18px}
+  .hero h1{margin:0 0 6px;font-size:21px}
+  .hero p{margin:0;color:#cbd5e1;font-size:13.5px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:16px}
+  h2{margin:0 0 12px;font-size:16px;color:#0f766e}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  label{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px}
+  input,select{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px}
+  button{background:#0f766e;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer;margin-top:10px}
+  .res{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f1f5f9;font-size:13.5px;white-space:pre-wrap}
+  .warn{background:#fff7ed;border:1px solid #fdba74;color:#9a3412}
+  .ok{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+  a{color:#0369a1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Industrial Finned-Coil Preliminary Sizing &amp; DN100 Flange Checker</h1>
+    <p>Open engineering helper by Wuxi Mazelu Heat Exchange Technology Co., Ltd. (family manufacturing since 2009) — preliminary reference only; final sizing per GB/T 151 engineer review.</p>
+  </div>
+
+  <div class="card">
+    <h2>1. DN100 (4" / 100A) Multi-Standard Flange Compatibility Check</h2>
+    <div class="grid">
+      <div><label>Flange Standard A</label><select id="fa"></select></div>
+      <div><label>Flange Standard B</label><select id="fb"></select></div>
+    </div>
+    <button onclick="checkFlange()">Check Interchangeability</button>
+    <div id="f_out" class="res">Select two DN100 standards to compare OD, PCD, and bolt-hole alignment.</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Preliminary Air-Side Sensible Heat Duty &amp; Face Velocity</h2>
+    <div class="grid">
+      <div><label>Airflow (m³/h)</label><input id="q_flow" type="number" value="18000"></div>
+      <div><label>Air Inlet Temp (°C)</label><input id="q_tin" type="number" value="20"></div>
+      <div><label>Air Outlet Temp (°C)</label><input id="q_tout" type="number" value="120"></div>
+      <div><label>Finned Height FH (mm)</label><input id="q_fh" type="number" value="1000"></div>
+      <div><label>Finned Length FL (mm)</label><input id="q_fl" type="number" value="1500"></div>
+    </div>
+    <button onclick="calcDuty()">Estimate Duty &amp; Face Velocity</button>
+    <div id="q_out" class="res">Enter airflow and finned core dimensions for preliminary reference only.</div>
+  </div>
+
+  <div class="card">
+    <h2>3. Non-Statutory Regulatory Scope Helper (TSG 21-2016 / TSG 11-2020 / EU-UK SEP)</h2>
+    <div class="grid">
+      <div><label>Target Market</label><select id="r_mkt"><option value="CN">China Mainland (TSG 21 / TSG 11)</option><option value="EU">European Union (2014/68/EU)</option><option value="UK">United Kingdom (PESR 2016 Reg. 8)</option></select></div>
+      <div><label>Equipment Category</label><select id="r_eq"><option value="air_cooler">Air Cooler / Finned-Tube Air Heater</option><option value="atmospheric_air_preheater">Atmospheric Flue-Gas Air Preheater (ND Steel)</option><option value="spiral_plate">Spiral-Plate Heat Exchanger</option><option value="shell_and_tube">Shell-and-Tube Heat Exchanger</option><option value="boiler_economizer">Pressurized Boiler Economizer (TSG 11 Restricted)</option></select></div>
+      <div><label>Design Pressure (MPa)</label><input id="r_p" type="number" step="0.01" value="0.04"></div>
+      <div><label>Nozzle / Pipe DN (mm)</label><input id="r_dn" type="number" value="25"></div>
+    </div>
+    <button onclick="checkScope()">Verify Scope Boundary</button>
+    <div id="r_out" class="res">Check regulatory applicability before releasing RFQ specifications.</div>
+  </div>
+
+  <div class="card" style="font-size:13px;color:#475569">
+    <strong>Reference Links:</strong>
+    <a href="https://www.wxmzlkj.com/geo/coil-measurement-sheet.html" target="_blank">No-Drawing Field Survey Sheet (EN)</a> |
+    <a href="https://www.wxmzlkj.com/geo/flange-and-inspection-guide-en.html" target="_blank">2D SVG Interface &amp; Flange Guide</a> |
+    <a href="https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html" target="_blank">ND Steel (09CrCuSb) Guide</a> |
+    <a href="https://www.wxjnhr.com/" target="_blank">Domestic China Site (Kunshan Mazelu)</a> |
+    Email: sales@wxjnhr.com | Tel: +86 187 9561 3962
+  </div>
+</div>
+<script>
+const FLANGES = [{"standard": "HG/T 20592 PN16", "nominal": "DN100", "od_mm": 220.0, "pcd_mm": 180.0, "bolts": 8, "hole_mm": 18.0, "facing": "RF/MFM/TG", "compatible_bolt_circle_with": ["EN 1092-1 PN16", "GOST 33259 PN16"]}, {"standard": "EN 1092-1 PN16", "nominal": "DN100", "od_mm": 220.0, "pcd_mm": 180.0, "bolts": 8, "hole_mm": 18.0, "facing": "Type B1 (RF)", "compatible_bolt_circle_with": ["HG/T 20592 PN16", "GOST 33259 PN16"]}, {"standard": "GOST 33259 PN16", "nominal": "DN100", "od_mm": 215.0, "pcd_mm": 180.0, "bolts": 8, "hole_mm": 18.0, "facing": "Type B/E", "compatible_bolt_circle_with": ["HG/T 20592 PN16", "EN 1092-1 PN16"]}, {"standard": "GOST 33259 PN25", "nominal": "DN100", "od_mm": 230.0, "pcd_mm": 190.0, "bolts": 8, "hole_mm": 22.0, "facing": "Type B/C/E", "compatible_bolt_circle_with": []}, {"standard": "ANSI B16.5 Class 150", "nominal": "4 inch", "od_mm": 228.6, "pcd_mm": 190.5, "bolts": 8, "hole_mm": 19.1, "facing": "RF/FF", "compatible_bolt_circle_with": []}, {"standard": "ANSI B16.5 Class 300", "nominal": "4 inch", "od_mm": 254.0, "pcd_mm": 200.2, "bolts": 8, "hole_mm": 22.4, "facing": "RF/RTJ", "compatible_bolt_circle_with": []}, {"standard": "JIS B2220 10K", "nominal": "100A", "od_mm": 210.0, "pcd_mm": 175.0, "bolts": 8, "hole_mm": 19.0, "facing": "RF/FF", "compatible_bolt_circle_with": []}, {"standard": "JIS B2220 20K", "nominal": "100A", "od_mm": 225.0, "pcd_mm": 185.0, "bolts": 8, "hole_mm": 23.0, "facing": "RF/FF", "compatible_bolt_circle_with": []}];
+const fa = document.getElementById('fa'), fb = document.getElementById('fb');
+FLANGES.forEach((f, i) => {
+  fa.add(new Option(f.standard, i));
+  fb.add(new Option(f.standard, i));
+});
+fb.selectedIndex = 4;
+
+function checkFlange(){
+  const a = FLANGES[fa.value], b = FLANGES[fb.value];
+  const pcdDiff = Math.abs(a.pcd_mm - b.pcd_mm).toFixed(1);
+  const odDiff = Math.abs(a.od_mm - b.od_mm).toFixed(1);
+  const holeDiff = Math.abs(a.hole_mm - b.hole_mm).toFixed(1);
+  const box = document.getElementById('f_out');
+  if(Number(pcdDiff) === 0 && Number(holeDiff) === 0){
+    box.className = 'res ok';
+    box.textContent = `Bolt circle matches (PCD ${a.pcd_mm} mm, ${a.bolts}xØ${a.hole_mm}). OD diff = ${odDiff} mm. Still verify raised-face height & gasket groove (${a.facing} vs ${b.facing}).`;
+  }else{
+    box.className = 'res warn';
+    box.textContent = `NON-INTERCHANGEABLE! ${a.standard} (OD ${a.od_mm} / PCD ${a.pcd_mm}) vs ${b.standard} (OD ${b.od_mm} / PCD ${b.pcd_mm}) -> PCD differs by ${pcdDiff} mm, hole dia differs by ${holeDiff} mm.`;
+  }
+}
+
+function calcDuty(){
+  const flow = Number(document.getElementById('q_flow').value);
+  const dt = Math.abs(Number(document.getElementById('q_tout').value) - Number(document.getElementById('q_tin').value));
+  const area = (Number(document.getElementById('q_fh').value)/1000) * (Number(document.getElementById('q_fl').value)/1000);
+  const m = (flow / 3600) * 1.2;
+  const kw = m * 1.005 * dt;
+  const vel = (flow / 3600) / area;
+  document.getElementById('q_out').textContent =
+    `Estimated Air Mass Flow: ${m.toFixed(3)} kg/s | Sensible Duty: ~${kw.toFixed(1)} kW | Face Area: ${area.toFixed(3)} m² | Face Velocity: ${vel.toFixed(2)} m/s\n` +
+    `[Notice] Preliminary magnitude reference only; final sizing, pressure drop & tolerances follow engineer review per GB/T 151 practice.`;
+}
+
+function checkScope(){
+  const mkt = document.getElementById('r_mkt').value;
+  const eq = document.getElementById('r_eq').value;
+  const p = Number(document.getElementById('r_p').value);
+  const dn = Number(document.getElementById('r_dn').value);
+  const box = document.getElementById('r_out');
+  if(eq === 'boiler_economizer'){
+    box.className = 'res warn';
+    box.textContent = 'EXCLUDED (TSG 11-2020): Pressurized boiler economizers are statutory boiler pressure parts. Consider an atmospheric flue-gas air preheater or < 0.1 MPa non-boiler recovery core instead.';
+    return;
+  }
+  if(mkt === 'EU' || mkt === 'UK'){
+    if(p <= 0.05){
+      box.className = 'res ok';
+      box.textContent = `ELIGIBLE (${mkt} <= 0.5 bar exempt): Pressure ${p} MPa <= 0.05 MPa falls outside pressure-equipment directive scope. Do not affix CE/UKCA pressure marks.`;
+    }else if(dn <= 25){
+      box.className = 'res ok';
+      box.textContent = `ELIGIBLE (${mkt} SEP <= DN25): Small-bore coil DN ${dn} mm within Sound Engineering Practice threshold (UK PESR 2016 Reg. 8 / EU Art. 4(3)). Must NOT bear CE/UKCA pressure marks.`;
+    }else{
+      box.className = 'res warn';
+      box.textContent = `OUT OF NON-STATUTORY SCOPE: ${p} MPa (> 0.5 bar) & DN ${dn} mm (> 25 mm) typically requires statutory conformity assessment.`;
+    }
+    return;
+  }
+  if(eq === 'shell_and_tube' && p >= 0.1){
+    box.className = 'res warn';
+    box.textContent = 'CHECK TSG 21 BOUNDARY: Shell-and-tube >= 0.1 MPa requires checking Di < 150 mm, V < 0.03 m³, or strictly non-boiling single-phase liquid duty; otherwise evaluate exempt air cooler or spiral plate.';
+  }else{
+    box.className = 'res ok';
+    box.textContent = 'ELIGIBLE (TSG 21-2016 Art. 1.5 non-statutory scope): Custom-quoted per actual operating conditions with approval drawing sign-off and factory pressure-retention test record.';
+  }
+}
+</script>
+</body>
+</html>

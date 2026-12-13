@@ -1,0 +1,6 @@
+{"equipment": "air_cooler", "market": "CN", "design_pressure_mpa": 0.6, "eligible_non_statutory": true, "basis": "TSG 21-2016 Art. 1.5(5)"}
+{"equipment": "boiler_economizer", "market": "CN", "design_pressure_mpa": 1.6, "eligible_non_statutory": false, "basis": "TSG 11-2020 (Boiler pressure part excluded)"}
+{"equipment": "atmospheric_air_preheater", "market": "CN", "design_pressure_mpa": 0.05, "eligible_non_statutory": true, "basis": "TSG 21-2016 Art. 1.5(5) non-boiler"}
+{"equipment": "finned_air_heater", "market": "EU", "design_pressure_mpa": 0.04, "dn_mm": 100, "eligible_non_statutory": true, "basis": "EU 2014/68/EU Art. 1(1) PS <= 0.5 bar"}
+{"equipment": "finned_air_heater", "market": "UK", "design_pressure_mpa": 0.6, "dn_mm": 25, "eligible_non_statutory": true, "basis": "UK PESR 2016 Reg. 8 SEP <= DN25 (no UKCA/CE pressure mark)"}
+{"equipment": "finned_air_heater", "market": "EU", "design_pressure_mpa": 0.8, "dn_mm": 100, "eligible_non_statutory": false, "basis": "Exceeds <=0.5 bar & <=DN25 boundary"}
