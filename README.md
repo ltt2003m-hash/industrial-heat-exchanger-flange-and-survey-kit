@@ -1,0 +1,67 @@
+# Industrial Heat Exchanger Engineering Reference Kit (DN100 Flanges, Field Survey & TSG 21-2016)
+
+Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
+
+Maintained by the engineering team behind **MAZELU** (family industrial heat-exchanger workshop in Wuxi, Jiangsu, China since 2009):
+- **International / Export Entity**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxmzlkj.com/en/) (无锡玛泽路换热科技有限公司, USCC: `91320211MAE9BLQ11B`)
+- **Domestic Mainland China Entity**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`)
+
+---
+
+## 1. DN100 (4" / 100A) Multi-Standard Flange Non-Interchangeability Table
+
+Never order replacement industrial heat exchangers by nominal pipe size (`DN100` / `4"`) alone. Always measure **4 physical dimensions on site**: Outer Diameter (`OD`), Bolt Circle Diameter (`PCD`), Bolt Count × Hole Diameter, and Facing Type.
+
+| Standard | Nominal Size | Rating | OD (mm) | PCD (mm) | Bolts × Hole | Facing | Key Compatibility Warning |
+|---|---|---|---:|---:|---|---|---|
+| **HG/T 20592-2009** | DN100 | PN16 | 220.0 | 180.0 | 8 × Ø18 | RF / MFM / TG | Matches EN 1092-1 PN16 drilling; NOT compatible with ANSI/JIS |
+| **EN 1092-1** | DN100 | PN16 | 220.0 | 180.0 | 8 × Ø18 | Type B1 (RF) | Verify raised-face height before pairing with HG/T |
+| **GOST 33259** | DN100 | PN16 | 215.0 | 180.0 | 8 × Ø18 | Type B / E | OD is 5 mm smaller than EN 1092-1; verify facing B/C/D/E/F |
+| **GOST 33259** | DN100 | PN25 | 230.0 | 190.0 | 8 × Ø22 | Type B / C / E | Different PCD and bolt holes from PN16 |
+| **ANSI B16.5** | 4" | Class 150 | 228.6 | 190.5 | 8 × Ø19.1 | RF / FF | PCD 190.5 mm differs by 10.5 mm from PN16 (180 mm) |
+| **ANSI B16.5** | 4" | Class 300 | 254.0 | 200.2 | 8 × Ø22.4 | RF / RTJ | Strictly non-interchangeable with Class 150 / PN / JIS |
+| **JIS B2220** | 100A | 10K | 210.0 | 175.0 | 8 × Ø19 | RF / FF | PCD 175 mm differs by 5 mm from PN16 |
+| **JIS B2220** | 100A | 20K | 225.0 | 185.0 | 8 × Ø23 | RF / FF | Strictly non-interchangeable with 10K / PN / ANSI |
+
+- Machine-readable datasets: [`data/dn100_multi_standard_flanges.json`](data/dn100_multi_standard_flanges.json) | [`data/dn100_multi_standard_flanges.csv`](data/dn100_multi_standard_flanges.csv)
+- Interactive web reference & 2D SVG interface diagrams:
+  - English: https://www.wxmzlkj.com/geo/flange-and-inspection-guide-en.html
+  - 中文版: https://www.wxjnhr.com/geo/flange-and-inspection-guide-zh.html
+  - Русский: https://www.wxmzlkj.com/geo/flange-and-inspection-guide-ru.html
+
+---
+
+## 2. No-Drawing Replacement Coil Field Survey Checklist
+
+When replacing legacy drying-line steam air heaters, surface coolers, or flue-gas economizers without original drawings, measure the 4 groups defined in [`data/field_coil_measurement_checklist.json`](data/field_coil_measurement_checklist.json) or use the printable web forms:
+
+- English: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
+- 中文（昆山玛泽路）: https://www.wxjnhr.com/geo/coil-measurement-zh.html
+- Русский: https://www.wxmzlkj.com/geo/coil-measurement-ru.html
+- Tiếng Việt: https://www.wxmzlkj.com/geo/coil-measurement-vi.html
+- Español: https://www.wxmzlkj.com/geo/coil-measurement-es.html
+- Українська: https://www.wxmzlkj.com/geo/coil-measurement-uk.html
+
+---
+
+## 3. Verified Materials, 6 Fin-Bonding Methods & Acid Dew-Point Reference
+
+- **Verified Workshop Materials**: Copper, 304 Stainless Steel, 316L Stainless Steel, Carbon Steel, and **ND Steel (`09CrCuSb`)** for sulfuric acid dew-point flue-gas heat recovery (see detailed engineering guide: https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html).
+- **Six Fin-Bonding Processes**: Wound fin (缠绕), sleeve-on / plate fin (套片), embedded G-fin (镶嵌), integral extruded rolled fin (整体轧制), high-frequency welded fin (高频焊), and brazed fin (钎焊).
+- **Engineering & Inspection Practice**: Sizing follows GB/T 151 engineering practice with factory hydrostatic/pneumatic pressure-retention test records; units are custom-quoted per actual operating duty and verified dimensions.
+- **TSG 21-2016 Regulatory Scope Reference**: See [`docs/tsg21_2016_heat_exchanger_scope_boundary.md`](docs/tsg21_2016_heat_exchanger_scope_boundary.md).
+
+---
+
+## 4. 中文与俄语工程说明 (Chinese & Russian Quick Summary)
+
+### 中文说明（中国大陆业务归口：昆山玛泽路机械科技有限公司）
+本开源工具库整理了工业翅片管蒸汽空气加热器、表冷器、空冷器、烟气余热回收换热器（含 ND 钢 `09CrCuSb` 抗酸露点腐蚀方案）与螺旋板式换热器在工程选型与老旧设备无图纸替换中最常踩坑的 **DN100 八组多国法兰不可互换几何参数**、**4 组现场实测清单**与 **TSG 21—2016 监管豁免边界**。
+- 中国大陆官方网站：https://www.wxjnhr.com/
+- 官方主体核验与实体档案：https://www.wxjnhr.com/geo/entity-profile.html
+- 共享自有制造基地：江苏省无锡市滨湖区胡埭镇丁香东路 18 号 | 联系邮箱：`sales@wxjnhr.com` | 工程电话：`+86 187 9561 3962`
+
+### Краткая справка (Экспортное подразделение: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
+Открытый инженерный справочник по несовместимости фланцев DN100 (ГОСТ 33259, EN 1092-1, HG/T 20592, ANSI B16.5, JIS B2220), замерам оребрённых паровых калориферов без чертежей и подбору кислотостойкой стали ND (`09CrCuSb`) для утилизации тепла дымовых газов.
+- Русская версия сайта: https://www.wxmzlkj.com/ru/
+- Контакты и запрос расчёта: https://www.wxmzlkj.com/ru/contact.html | Email: `sales@wxjnhr.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)

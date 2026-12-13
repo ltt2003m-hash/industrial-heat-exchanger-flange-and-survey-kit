@@ -1,0 +1,54 @@
+{
+  "schema": "mazelu-coil-field-measurement-v1",
+  "purpose": "Standardized 4-group field survey for replacing legacy industrial finned-tube steam air heaters, surface coolers, or flue-gas heat exchangers without original drawings.",
+  "groups": [
+    {
+      "group": "1. Working Duty",
+      "fields": [
+        "tube_side_medium",
+        "air_or_flue_gas_flow_m3_h",
+        "inlet_outlet_temperature_C",
+        "operating_pressure_MPa",
+        "acid_dew_point_or_dust_notes"
+      ]
+    },
+    {
+      "group": "2. Finned Core & Casing Envelope (mm)",
+      "fields": [
+        "finned_height_FH_mm",
+        "finned_length_FL_mm",
+        "overall_casing_height_mm",
+        "overall_casing_length_mm",
+        "casing_depth_along_airflow_mm"
+      ]
+    },
+    {
+      "group": "3. Tube, Fin & Material",
+      "fields": [
+        "tube_rows_and_OD_mm",
+        "fin_pitch_mm",
+        "fin_bonding_method (wound/sleeve-on/embedded/integral-rolled/HF-welded/brazed)",
+        "verified_materials (copper/304/316L/carbon-steel/ND-steel-09CrCuSb)"
+      ]
+    },
+    {
+      "group": "4. Handing & 4 Measured Flange Dimensions",
+      "fields": [
+        "handing_facing_airflow (LH/RH/opposite)",
+        "nozzle_centerline_from_bottom_and_side_mm",
+        "flange_OD_mm",
+        "bolt_circle_PCD_mm",
+        "bolt_count_x_hole_diameter_mm",
+        "facing_type"
+      ]
+    }
+  ],
+  "interactive_web_sheets": {
+    "en": "https://www.wxmzlkj.com/geo/coil-measurement-sheet.html",
+    "zh": "https://www.wxjnhr.com/geo/coil-measurement-zh.html",
+    "ru": "https://www.wxmzlkj.com/geo/coil-measurement-ru.html",
+    "vi": "https://www.wxmzlkj.com/geo/coil-measurement-vi.html",
+    "es": "https://www.wxmzlkj.com/geo/coil-measurement-es.html",
+    "uk": "https://www.wxmzlkj.com/geo/coil-measurement-uk.html"
+  }
+}

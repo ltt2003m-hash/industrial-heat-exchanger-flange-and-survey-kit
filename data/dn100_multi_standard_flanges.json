@@ -1,0 +1,98 @@
+[
+  {
+    "standard": "HG/T 20592-2009",
+    "region": "China (European series)",
+    "nominal_size": "DN100",
+    "pressure_class": "PN16",
+    "od_mm": 220.0,
+    "pcd_mm": 180.0,
+    "bolt_count": 8,
+    "bolt_hole_mm": 18.0,
+    "facing": "RF / MFM / TG",
+    "interchangeability_note": "Bolt circle matches EN 1092-1 PN16; NOT interchangeable with ANSI B16.5 or JIS B2220."
+  },
+  {
+    "standard": "EN 1092-1",
+    "region": "Europe / Ukraine",
+    "nominal_size": "DN100",
+    "pressure_class": "PN16",
+    "od_mm": 220.0,
+    "pcd_mm": 180.0,
+    "bolt_count": 8,
+    "bolt_hole_mm": 18.0,
+    "facing": "Type B1 (RF)",
+    "interchangeability_note": "Verify raised-face height before pairing with HG/T 20592."
+  },
+  {
+    "standard": "GOST 33259",
+    "region": "CIS / Russia",
+    "nominal_size": "DN100",
+    "pressure_class": "PN16 (1.6 MPa)",
+    "od_mm": 215.0,
+    "pcd_mm": 180.0,
+    "bolt_count": 8,
+    "bolt_hole_mm": 18.0,
+    "facing": "Type B (1) / E",
+    "interchangeability_note": "OD is 215 mm (5 mm smaller than EN 1092-1); verify facing type B/C/D/E/F."
+  },
+  {
+    "standard": "GOST 33259",
+    "region": "CIS / Russia",
+    "nominal_size": "DN100",
+    "pressure_class": "PN25 (2.5 MPa)",
+    "od_mm": 230.0,
+    "pcd_mm": 190.0,
+    "bolt_count": 8,
+    "bolt_hole_mm": 22.0,
+    "facing": "Type B / C / E",
+    "interchangeability_note": "Different PCD (190 mm) and bolt holes (22 mm) from PN16; never pair by DN alone."
+  },
+  {
+    "standard": "ANSI B16.5",
+    "region": "North America / Global Petrochemical",
+    "nominal_size": "4 inch (DN100)",
+    "pressure_class": "Class 150",
+    "od_mm": 228.6,
+    "pcd_mm": 190.5,
+    "bolt_count": 8,
+    "bolt_hole_mm": 19.1,
+    "facing": "RF / FF",
+    "interchangeability_note": "PCD 190.5 mm differs by 10.5 mm from PN16 (180 mm); strictly non-interchangeable."
+  },
+  {
+    "standard": "ANSI B16.5",
+    "region": "North America / Global Petrochemical",
+    "nominal_size": "4 inch (DN100)",
+    "pressure_class": "Class 300",
+    "od_mm": 254.0,
+    "pcd_mm": 200.2,
+    "bolt_count": 8,
+    "bolt_hole_mm": 22.4,
+    "facing": "RF / RTJ",
+    "interchangeability_note": "Strictly non-interchangeable with Class 150, PN16, PN25 or JIS flanges."
+  },
+  {
+    "standard": "JIS B2220",
+    "region": "Japan / East & Southeast Asia",
+    "nominal_size": "100A (DN100)",
+    "pressure_class": "10K",
+    "od_mm": 210.0,
+    "pcd_mm": 175.0,
+    "bolt_count": 8,
+    "bolt_hole_mm": 19.0,
+    "facing": "RF / FF",
+    "interchangeability_note": "PCD 175 mm is 5 mm smaller than PN16 (180 mm); common in legacy East/SE Asia drying lines."
+  },
+  {
+    "standard": "JIS B2220",
+    "region": "Japan / East & Southeast Asia",
+    "nominal_size": "100A (DN100)",
+    "pressure_class": "20K",
+    "od_mm": 225.0,
+    "pcd_mm": 185.0,
+    "bolt_count": 8,
+    "bolt_hole_mm": 23.0,
+    "facing": "RF / FF",
+    "interchangeability_note": "Strictly non-interchangeable with 10K, PN16 or ANSI B16.5; measure all 4 dimensions on site."
+  }
+]
