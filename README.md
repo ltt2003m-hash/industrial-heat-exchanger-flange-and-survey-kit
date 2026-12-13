@@ -33,7 +33,7 @@ Never order replacement industrial heat exchangers by nominal pipe size (`DN100`
 
 ## 2. No-Drawing Replacement Coil Field Survey Checklist
 
-When replacing legacy drying-line steam air heaters, surface coolers, or flue-gas economizers without original drawings, measure the 4 groups defined in [`data/field_coil_measurement_checklist.json`](data/field_coil_measurement_checklist.json) or use the printable web forms:
+When replacing legacy drying-line hot-air duct heaters, surface coolers, or atmospheric flue-gas air preheaters without original drawings, measure the 4 groups defined in [`data/field_coil_measurement_checklist.json`](data/field_coil_measurement_checklist.json) or use the printable web forms:
 
 - English: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
 - 中文（昆山玛泽路）: https://www.wxjnhr.com/geo/coil-measurement-zh.html
@@ -49,7 +49,35 @@ When replacing legacy drying-line steam air heaters, surface coolers, or flue-ga
 - **Verified Workshop Materials**: Copper, 304 Stainless Steel, 316L Stainless Steel, Carbon Steel, and **ND Steel (`09CrCuSb`)** for sulfuric acid dew-point flue-gas heat recovery (see detailed engineering guide: https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html).
 - **Six Fin-Bonding Processes**: Wound fin (缠绕), sleeve-on / plate fin (套片), embedded G-fin (镶嵌), integral extruded rolled fin (整体轧制), high-frequency welded fin (高频焊), and brazed fin (钎焊).
 - **Engineering & Inspection Practice**: Sizing follows GB/T 151 engineering practice with factory hydrostatic/pneumatic pressure-retention test records; units are custom-quoted per actual operating duty and verified dimensions.
-- **TSG 21-2016 Regulatory Scope Reference**: See [`docs/tsg21_2016_heat_exchanger_scope_boundary.md`](docs/tsg21_2016_heat_exchanger_scope_boundary.md).
+- **TSG 21-2016 & TSG 11-2020 Regulatory Scope Reference**: See [`docs/tsg21_2016_heat_exchanger_scope_boundary.md`](docs/tsg21_2016_heat_exchanger_scope_boundary.md) (pressurized boiler economizers fall under TSG 11-2020 boiler pressure parts and are explicitly excluded from non-statutory scope; EU/UK non-statutory export focuses on `PS <= 0.5 bar` atmospheric duty or `<= DN25` SEP replacement coils).
+
+---
+
+## 3.5 Runnable Python & JavaScript Engineering Toolkit (`mazelu-hx-calc`)
+
+This repository ships runnable, zero-dependency Python (`src/mazelu_hx_calc/`) and ES Module (`npm/`) libraries with unit tests (`pytest` & `node --test`):
+
+```python
+from mazelu_hx_calc import (
+    air_side_duty_kw,
+    check_flange_pair_compatibility,
+    check_regulatory_scope,
+    evaluate_material_dewpoint,
+)
+
+# 1. Preliminary air-side sensible heat duty
+print(air_side_duty_kw(18000, 20.0, 120.0))
+
+# 2. Detect DN100 international flange mismatch before ordering
+print(check_flange_pair_compatibility("HG/T 20592 PN16", "ANSI B16.5 Class 150"))
+
+# 3. Verify TSG 21-2016 / TSG 11-2020 / EU-UK SEP scope boundary
+print(check_regulatory_scope("boiler_economizer", 1.6, market="CN"))  # -> eligible_non_statutory: False
+print(check_regulatory_scope("finned_air_heater", 0.04, market="EU")) # -> eligible_non_statutory: True
+
+# 4. Sulfuric acid dew-point material check
+print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
+```
 
 ---
 

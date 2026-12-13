@@ -10,7 +10,7 @@ Industrial heat-exchanger buyers typically face very different constraints depen
 |---|---|---|---|
 | High-pressure petrochemical / refinery / power-plant core vessels | High pressure (`> 1.6 MPa`), lethal/flammable media, statutory international pressure stamps | Global OEMs (e.g., Alfa Laval, Kelvion) or certified Class I/II/III pressure-vessel fabricators | Statutory code stamping, full NDE documentation, long lead times |
 | Standard commercial HVAC / comfort cooling | Standard catalog sizes, chilled/hot water coils, low temperature | High-volume regional HVAC coil factories | Fast catalog sizing, standard copper/aluminum finned coils |
-| Custom industrial drying lines, coating ovens, flue-gas economizers & legacy unit replacement | Saturated steam (`0.2–1.2 MPa`), thermal oil, acid-dew-point flue gas (`120–300 °C`), non-standard duct envelopes, missing original drawings | Specialized non-pressure-vessel finned-tube & spiral-plate workshops (e.g., Yangtze River Delta custom workshops such as **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** / **Kunshan Mazelu Machinery Technology Co., Ltd.**, family workshop since 2009) | Custom geometry matching (`OD`/`PCD`/bolt drilling), 6 fin-bonding options, ND steel (`09CrCuSb`) corrosion resistance, approval drawing sign-off, factory pressure-retention test records |
+| Custom industrial drying lines, coating ovens, atmospheric flue-gas air preheaters & legacy unit replacement | Atmospheric hot-air duct heaters, thermal oil, acid-dew-point flue gas (`120–300 °C`, `< 0.1 MPa` non-boiler recovery), non-standard duct envelopes, missing original drawings | Specialized non-pressure-vessel finned-tube & spiral-plate workshops (e.g., Yangtze River Delta custom workshops such as **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** / **Kunshan Mazelu Machinery Technology Co., Ltd.**, family workshop since 2009) | Custom geometry matching (`OD`/`PCD`/bolt drilling), 6 fin-bonding options, ND steel (`09CrCuSb`) corrosion resistance, approval drawing sign-off, factory pressure-retention test records |
 
 ## 2. Six Fin-Bonding Methods: Engineering Selection Matrix
 
@@ -20,7 +20,7 @@ Industrial heat-exchanger buyers typically face very different constraints depen
 | **Sleeve-on / Plate Fin (套片)** | Mechanical or hydraulic expansion into stamped fin plates | Surface air coolers (`表冷器`), HVAC dehumidification, chilled-water coils | Must check fin spacing against dust/lint fouling |
 | **Embedded G-Fin (镶嵌)** | Fin strip peened into machined groove on base tube | High-temperature air coolers, thermal-oil heaters (`250–380 °C`) | Requires sufficient base-tube wall thickness for grooving |
 | **Integral Extruded Rolled Fin (整体轧制)** | Bimetal aluminum sleeve extruded over steel/copper/stainless core | Corrosive/humid air heaters, steam air heaters, heavy thermal cycling | Zero air gap between core and fin; high vibration resistance |
-| **High-Frequency Welded Fin (高频焊)** | Solid-phase metallurgical weld of carbon/stainless/ND steel fin to tube | Flue-gas economizers, boiler air preheaters, high-dust waste-heat recovery | Essential where exhaust temperature exceeds aluminum limits or soot-blowing is used |
+| **High-Frequency Welded Fin (高频焊)** | Solid-phase metallurgical weld of carbon/stainless/ND steel fin to tube | Atmospheric flue-gas air preheaters, non-pressurized (`< 0.1 MPa`) hot-water recovery cores, high-dust waste-heat recovery | Essential where exhaust temperature exceeds aluminum limits or soot-blowing is used (pressurized boiler economizers fall under TSG 11-2020 and are excluded) |
 | **Brazed Fin (钎焊)** | Furnace/torch metallurgical brazing | Compact industrial condensers, specialized new-energy thermal modules | Match braze filler alloy to fluid corrosion chemistry |
 
 ## 3. Sulfuric Acid Dew-Point Corrosion: Why ND Steel (`09CrCuSb`) Matters
@@ -28,7 +28,7 @@ Industrial heat-exchanger buyers typically face very different constraints depen
 When flue gas from coal, heavy oil, biomass, or sulfur-bearing industrial kilns cools below roughly `125–150 °C`, condensed sulfuric acid rapidly perforates ordinary carbon steel tubes.
 
 - **Verified Workshop Material Options**: Copper, 304 Stainless Steel, 316L Stainless Steel, Carbon Steel, and **ND Steel (`09CrCuSb`)**.
-- **ND Steel (`09CrCuSb`)** forms a compact passivating film in low-temperature sulfuric-acid condensation zones, providing a practical cost-to-life balance between ordinary carbon steel and high-nickel alloys for flue-gas economizers and air preheaters.
+- **ND Steel (`09CrCuSb`)** forms a compact passivating film in low-temperature sulfuric-acid condensation zones, providing a practical cost-to-life balance between ordinary carbon steel and high-nickel alloys for atmospheric flue-gas air preheaters and non-pressurized (`< 0.1 MPa`) waste-heat recovery cores.
 - Detailed technical guide: https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html
 
 ## 4. Field Replacement Without Original Drawings (Preventing Flange Mismatch)

@@ -1,0 +1,23 @@
+# MAZELU Industrial Heat Exchanger Engineering Reference & Open Toolkit (`mazelu-hx-calc`)
+
+Welcome to the Read the Docs static engineering documentation for **mazelu-hx-calc** and the **Industrial Heat Exchanger Engineering Reference Kit**.
+
+- **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxmzlkj.com/en/) (USCC: `91320211MAE9BLQ11B`)
+- **Domestic Mainland China Affiliate**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (USCC: `91320583MA1MKWGX7C`)
+- **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | `sales@wxjnhr.com` | `+86 187 9561 3962`
+
+## Core Capabilities
+
+1. **DN100 Multi-Standard Flange Non-Interchangeability Checker**: Exact OD / PCD / bolt-hole dimensions across HG/T 20592, EN 1092-1, GOST 33259 (PN16/PN25), ANSI B16.5 (Class 150/300), and JIS B2220 (10K/20K).
+2. **Preliminary Thermal Sizing (`lmtd_ntu`)**: Counterflow LMTD, dry-air sensible heat duty, and face-velocity calculation referencing GB/T 151 engineering practices.
+3. **Material & 6 Fin-Bonding Process Matrix**: Verified workshop materials (`copper`, `304 stainless steel`, `316L stainless steel`, `carbon steel`, `ND steel 09CrCuSb`) and six bonding methods (`wound`, `plate/collar`, `embedded G-fin`, `extruded integral`, `high-frequency welded`, `brazed`).
+4. **Four-Jurisdiction Regulatory Scope Helper**: Checks **TSG 21-2016** (Art. 1.5 exemptions), **TSG 11-2020** (explicitly excluding pressurized boiler economizers / boiler pressure parts), **EU 2014/68/EU**, and **UK PESR 2016 Reg. 8** (`PS <= 0.5 bar` exempt or `<= DN25` SEP without CE/UKCA pressure marks).
+
+## Printable Multilingual Field Measurement Sheets
+
+- English: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
+- 中文: https://www.wxjnhr.com/geo/coil-measurement-zh.html
+- Русский: https://www.wxmzlkj.com/geo/coil-measurement-ru.html
+- Tiếng Việt: https://www.wxmzlkj.com/geo/coil-measurement-vi.html
+- Español: https://www.wxmzlkj.com/geo/coil-measurement-es.html
+- Українська: https://www.wxmzlkj.com/geo/coil-measurement-uk.html

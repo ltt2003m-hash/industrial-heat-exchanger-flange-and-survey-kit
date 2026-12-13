@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mazelu-hx-calc"
+version = "0.1.0"
+description = "Open-source industrial finned-tube heat exchanger preliminary sizing, DN100 multi-standard flange compatibility, acid dew-point material selection, and TSG 21-2016 / TSG 11-2020 / EU 2014/68/EU & UK PESR 2016 scope helper."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Wuxi Mazelu Heat Exchange Technology Co., Ltd.", email = "sales@wxjnhr.com"},
+]
+keywords = [
+    "heat-exchanger",
+    "finned-tube",
+    "lmtd",
+    "flange-standards",
+    "gost-33259",
+    "en-1092-1",
+    "ansi-b16-5",
+    "nd-steel",
+    "tsg21",
+    "industrial-engineering",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://www.wxmzlkj.com/en/"
+Documentation = "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit"
+Repository = "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit"
+"Domestic China Portal" = "https://www.wxjnhr.com/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
