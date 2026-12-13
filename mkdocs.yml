@@ -1,6 +1,6 @@
 site_name: MAZELU Industrial Heat Exchanger Engineering Reference
 site_description: Open DN100 multi-standard flange compatibility table, no-drawing replacement coil field survey, acid dew-point ND steel (09CrCuSb) selection, and TSG 21-2016 / TSG 11-2020 / EU-UK SEP scope reference.
-site_url: https://www.wxmzlkj.com/en/
+site_url: https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/en/latest/
 repo_url: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 theme:
   name: readthedocs
