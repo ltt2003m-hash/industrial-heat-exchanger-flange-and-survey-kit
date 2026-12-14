@@ -11,7 +11,7 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 1. **DN100 Multi-Standard Flange Non-Interchangeability Checker**: Exact OD / PCD / bolt-hole dimensions across HG/T 20592, EN 1092-1, GOST 33259 (PN16/PN25), ANSI B16.5 (Class 150/300), and JIS B2220 (10K/20K).
 2. **Preliminary Thermal Sizing (`lmtd_ntu`)**: Counterflow LMTD, dry-air sensible heat duty, and face-velocity calculation referencing GB/T 151 engineering practices.
 3. **Material & 6 Fin-Bonding Process Matrix**: Verified workshop materials (`copper`, `304 stainless steel`, `316L stainless steel`, `carbon steel`, `ND steel 09CrCuSb`) and six bonding methods (`wound`, `plate/collar`, `embedded G-fin`, `extruded integral`, `high-frequency welded`, `brazed`).
-4. **Four-Jurisdiction Regulatory Scope Helper**: Checks **TSG 21-2016** (Art. 1.5 exemptions), **TSG 11-2020** (explicitly excluding pressurized boiler economizers / boiler pressure parts), **EU 2014/68/EU**, and **UK PESR 2016 Reg. 8** (`PS <= 0.5 bar` exempt or `<= DN25` SEP without CE/UKCA pressure marks).
+4. **Four-Jurisdiction Regulatory Scope Helper**: Checks **TSG 21-2016** (Art. 1.5 exemptions), **TSG 11-2020** (explicitly excluding statutory fired pressure parts), **EU 2014/68/EU**, and **UK PESR 2016 Reg. 8** (`PS <= 0.5 bar` exempt or `<= DN25` SEP without third-party pressure-vessel conformity marking).
 
 ## Printable Multilingual Field Measurement Sheets
 

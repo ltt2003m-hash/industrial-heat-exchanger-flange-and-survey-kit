@@ -58,7 +58,7 @@ When replacing legacy drying-line hot-air duct heaters, surface coolers, or atmo
 - **Verified Workshop Materials**: Copper, 304 Stainless Steel, 316L Stainless Steel, Carbon Steel, and **ND Steel (`09CrCuSb`)** for sulfuric acid dew-point flue-gas heat recovery (see detailed engineering guide: https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html).
 - **Six Fin-Bonding Processes**: Wound fin (缠绕), sleeve-on / plate fin (套片), embedded G-fin (镶嵌), integral extruded rolled fin (整体轧制), high-frequency welded fin (高频焊), and brazed fin (钎焊).
 - **Engineering & Inspection Practice**: Sizing follows GB/T 151 engineering practice with factory hydrostatic/pneumatic pressure-retention test records; units are custom-quoted per actual operating duty and verified dimensions.
-- **TSG 21-2016 & TSG 11-2020 Regulatory Scope Reference**: See [`docs/tsg21_2016_heat_exchanger_scope_boundary.md`](docs/tsg21_2016_heat_exchanger_scope_boundary.md) (pressurized boiler economizers fall under TSG 11-2020 boiler pressure parts and are explicitly excluded from non-statutory scope; EU/UK non-statutory export focuses on `PS <= 0.5 bar` atmospheric duty or `<= DN25` SEP replacement coils).
+- **TSG 21-2016 & TSG 11-2020 Regulatory Scope Reference**: See [`docs/tsg21_2016_heat_exchanger_scope_boundary.md`](docs/tsg21_2016_heat_exchanger_scope_boundary.md) (statutory fired pressure parts under TSG 11-2020 are explicitly excluded from non-statutory scope; EU/UK non-statutory export focuses on `PS <= 0.5 bar` atmospheric duty or `<= DN25` SEP replacement coils without third-party pressure-vessel conformity marking).
 
 ---
 
@@ -81,7 +81,8 @@ print(air_side_duty_kw(18000, 20.0, 120.0))
 print(check_flange_pair_compatibility("HG/T 20592 PN16", "ANSI B16.5 Class 150"))
 
 # 3. Verify TSG 21-2016 / TSG 11-2020 / EU-UK SEP scope boundary
-print(check_regulatory_scope("boiler_economizer", 1.6, market="CN"))  # -> eligible_non_statutory: False
+print(check_regulatory_scope("atmospheric_air_preheater", 0.05, market="CN"))  # -> eligible_non_statutory: True
+print(check_regulatory_scope("finned_air_heater", 0.8, market="EU", dn_mm=100))  # -> eligible_non_statutory: False
 print(check_regulatory_scope("finned_air_heater", 0.04, market="EU")) # -> eligible_non_statutory: True
 
 # 4. Sulfuric acid dew-point material check

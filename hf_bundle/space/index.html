@@ -4,9 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAZELU Finned-Coil Sizing &amp; DN100 Flange Compatibility Checker</title>
+<meta name="description" content="Zero-dependency interactive finned-coil sizing calculator, DN100 multi-standard flange compatibility matrix (HG/T 20592, EN 1092-1, GOST 33259, ANSI B16.5, JIS B2220), 6 fin-bonding process comparison, and non-statutory scope helper by Wuxi Mazelu Heat Exchange Technology Co., Ltd.">
+<link rel="canonical" href="https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MAZELU Finned-Coil Sizing & DN100 Flange Compatibility Checker",
+  "applicationCategory": "EngineeringApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit",
+  "softwareVersion": "0.1.2",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Organization",
+    "name": "Wuxi Mazelu Heat Exchange Technology Co., Ltd.",
+    "url": "https://www.wxmzlkj.com/about/entity-profile.html",
+    "email": "sales@wxjnhr.com",
+    "telephone": "+86 187 9561 3962",
+    "sameAs": [
+      "https://www.wxmzlkj.com/",
+      "https://www.wxjnhr.com/",
+      "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit",
+      "https://www.npmjs.com/package/mazelu-hx-calc"
+    ]
+  }
+}
+</script>
 <style>
   body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:20px;line-height:1.55}
-  .wrap{max-width:960px;margin:0 auto}
+  .wrap{max-width:980px;margin:0 auto}
   .hero{background:#0f2942;color:#fff;padding:20px 24px;border-radius:12px;margin-bottom:18px}
   .hero h1{margin:0 0 6px;font-size:21px}
   .hero p{margin:0;color:#cbd5e1;font-size:13.5px}
@@ -19,6 +46,10 @@
   .res{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f1f5f9;font-size:13.5px;white-space:pre-wrap}
   .warn{background:#fff7ed;border:1px solid #fdba74;color:#9a3412}
   .ok{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;color:#0f2942;font-weight:600}
   a{color:#0369a1}
 </style>
 </head>
@@ -26,7 +57,7 @@
 <div class="wrap">
   <div class="hero">
     <h1>Industrial Finned-Coil Preliminary Sizing &amp; DN100 Flange Checker</h1>
-    <p>Open engineering helper by Wuxi Mazelu Heat Exchange Technology Co., Ltd. (family manufacturing since 2009) — preliminary reference only; final sizing per GB/T 151 engineer review.</p>
+    <p>Open engineering helper by Wuxi Mazelu Heat Exchange Technology Co., Ltd. (family manufacturing since 2009; shared Wuxi Hudai workshop with domestic Mainland China affiliate Kunshan Mazelu Machinery Technology Co., Ltd.) — preliminary reference only; final sizing per GB/T 151 engineer review.</p>
   </div>
 
   <div class="card">
@@ -56,7 +87,7 @@
     <h2>3. Non-Statutory Regulatory Scope Helper (TSG 21-2016 / TSG 11-2020 / EU-UK SEP)</h2>
     <div class="grid">
       <div><label>Target Market</label><select id="r_mkt"><option value="CN">China Mainland (TSG 21 / TSG 11)</option><option value="EU">European Union (2014/68/EU)</option><option value="UK">United Kingdom (PESR 2016 Reg. 8)</option></select></div>
-      <div><label>Equipment Category</label><select id="r_eq"><option value="air_cooler">Air Cooler / Finned-Tube Air Heater</option><option value="atmospheric_air_preheater">Atmospheric Flue-Gas Air Preheater (ND Steel)</option><option value="spiral_plate">Spiral-Plate Heat Exchanger</option><option value="shell_and_tube">Shell-and-Tube Heat Exchanger</option><option value="boiler_economizer">Pressurized Boiler Economizer (TSG 11 Restricted)</option></select></div>
+      <div><label>Equipment Category</label><select id="r_eq"><option value="air_cooler">Air Cooler / Finned-Tube Air Heater</option><option value="atmospheric_air_preheater">Atmospheric Flue-Gas Air Preheater (ND Steel)</option><option value="spiral_plate">Spiral-Plate Heat Exchanger</option><option value="shell_and_tube">Shell-and-Tube Heat Exchanger</option><option value="statutory_fired_pressure_part">Statutory Fired Pressure Part (TSG 11-2020 Excluded)</option></select></div>
       <div><label>Design Pressure (MPa)</label><input id="r_p" type="number" step="0.01" value="0.04"></div>
       <div><label>Nozzle / Pipe DN (mm)</label><input id="r_dn" type="number" value="25"></div>
     </div>
@@ -64,8 +95,68 @@
     <div id="r_out" class="res">Check regulatory applicability before releasing RFQ specifications.</div>
   </div>
 
+  <div class="card">
+    <h2>4. Static Reference Table — DN100 (4" / 100A) Multi-Standard Flange Matrix</h2>
+    <p style="font-size:13px;color:#475569;margin-top:0">Server-readable static table (no JavaScript required) summarizing bolt-circle non-interchangeability across eight common DN100 industrial flange standards.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Standard</th><th>Nominal</th><th>OD (mm)</th><th>PCD (mm)</th><th>Bolts × Hole (mm)</th><th>Facing</th><th>Bolt-Circle Matches</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HG/T 20592 PN16</td><td>DN100</td><td>220.0</td><td>180.0</td><td>8 × Ø18.0</td><td>RF / MFM / TG</td><td>EN 1092-1 PN16, GOST 33259 PN16</td></tr>
+          <tr><td>EN 1092-1 PN16</td><td>DN100</td><td>220.0</td><td>180.0</td><td>8 × Ø18.0</td><td>Type B1 (RF)</td><td>HG/T 20592 PN16, GOST 33259 PN16</td></tr>
+          <tr><td>GOST 33259 PN16</td><td>DN100</td><td>215.0</td><td>180.0</td><td>8 × Ø18.0</td><td>Type B / E</td><td>HG/T 20592 PN16, EN 1092-1 PN16</td></tr>
+          <tr><td>GOST 33259 PN25</td><td>DN100</td><td>230.0</td><td>190.0</td><td>8 × Ø22.0</td><td>Type B / C / E</td><td>None (verify hole Ø22.0 vs ANSI Ø19.1)</td></tr>
+          <tr><td>ANSI B16.5 Class 150</td><td>4 inch</td><td>228.6</td><td>190.5</td><td>8 × Ø19.1</td><td>RF / FF</td><td>None (10.5 mm PCD offset vs PN16)</td></tr>
+          <tr><td>ANSI B16.5 Class 300</td><td>4 inch</td><td>254.0</td><td>200.2</td><td>8 × Ø22.4</td><td>RF / RTJ</td><td>None</td></tr>
+          <tr><td>JIS B2220 10K</td><td>100A</td><td>210.0</td><td>175.0</td><td>8 × Ø19.0</td><td>RF / FF</td><td>None (5.0 mm PCD offset vs PN16)</td></tr>
+          <tr><td>JIS B2220 20K</td><td>100A</td><td>225.0</td><td>185.0</td><td>8 × Ø23.0</td><td>RF / FF</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. Static Reference Table — Verified Workshop Materials &amp; 6 Fin-Bonding Processes</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Fin-Bonding Process</th><th>Verified Tube / Fin Pairings</th><th>Thermal &amp; Cleaning Characteristics</th><th>Typical Industrial Duty</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Wound fin (L / LL / KL)</td><td>Carbon steel, 304/316L, copper tubes with Al / Cu / steel strip</td><td>Cost-effective extended surface; check thermal cycling limits</td><td>Low-to-medium temperature drying &amp; HVAC coils</td></tr>
+          <tr><td>Plate / collar fin (sleeve-on)</td><td>Copper or 304/316L tubes with expanded Al / Cu / 304 plates</td><td>Uniform fin spacing and high air-side compactness</td><td>Industrial surface air coolers &amp; clean-air dehumidification</td></tr>
+          <tr><td>Embedded G-fin</td><td>Carbon steel or 304/316L tube grooved with Al / Cu fin root</td><td>Strong mechanical retention under vibration and cyclic heating</td><td>Steam / thermal-oil air heaters &amp; process air coolers</td></tr>
+          <tr><td>Extruded integral fin</td><td>Bimetallic Al outer sleeve rolled onto steel / 304 / Cu liner</td><td>Liner sealed from moist air; tolerates high-pressure water wash</td><td>Outdoor air coolers, humid drying ducts &amp; textile stenters</td></tr>
+          <tr><td>High-frequency welded fin</td><td>Carbon steel, 304/316L, or ND steel (09CrCuSb) with steel/SS fin</td><td>Metallurgical weld bond with zero contact gap; soot-blower tolerant</td><td>Atmospheric flue-gas air preheaters &amp; high-temp waste heat recovery</td></tr>
+          <tr><td>Brazed fin</td><td>Copper or stainless steel tube &amp; fin assembly</td><td>Clean metallic joint for compact thermal modules</td><td>Compact industrial cooling &amp; new-energy equipment coils</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:#475569;margin:8px 0 0">Verified workshop tube materials: <strong>copper, 304 stainless steel, 316L stainless steel, carbon steel, ND steel (09CrCuSb)</strong>. Custom-quoted per project from operating conditions; factory hydrostatic/pneumatic pressure-retention test record issued per unit.</p>
+  </div>
+
+  <div class="card">
+    <h2>6. Static Checklist — 4-Group Field Measurement Dimensions (No-Drawing Replacement)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Group</th><th>Mandatory Field Dimensions</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Duct Opening</td><td>Clear internal duct height × width (FH × FL) and finned core depth</td><td>Guarantees airflow pass area and installation clearance</td></tr>
+          <tr><td>2. Outer Frame</td><td>Overall length × height × casing thickness, flange bolt pattern &amp; pitch</td><td>Ensures drop-in bolt alignment with existing duct flanges</td></tr>
+          <tr><td>3. Nozzles &amp; Flanges</td><td>Inlet/outlet DN, center-to-center distance, flange OD/PCD/bolt count &amp; hole dia</td><td>Prevents HG/T, EN, GOST, ANSI, and JIS flange mismatch on site</td></tr>
+          <tr><td>4. Handing &amp; Drainage</td><td>Left/right connection side looking downstream with airflow; condensate drain orientation</td><td>Prevents condensate waterlogging and winter coil freeze damage</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="card" style="font-size:13px;color:#475569">
     <strong>Reference Links:</strong>
+    <a href="https://www.wxmzlkj.com/about/entity-profile.html" target="_blank">Official Entity Profile (Wuxi Mazelu)</a> |
     <a href="https://www.wxmzlkj.com/geo/coil-measurement-sheet.html" target="_blank">No-Drawing Field Survey Sheet (EN)</a> |
     <a href="https://www.wxmzlkj.com/geo/flange-and-inspection-guide-en.html" target="_blank">2D SVG Interface &amp; Flange Guide</a> |
     <a href="https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html" target="_blank">ND Steel (09CrCuSb) Guide</a> |
@@ -115,18 +206,18 @@ function checkScope(){
   const p = Number(document.getElementById('r_p').value);
   const dn = Number(document.getElementById('r_dn').value);
   const box = document.getElementById('r_out');
-  if(eq === 'boiler_economizer'){
+  if(eq === 'statutory_fired_pressure_part'){
     box.className = 'res warn';
-    box.textContent = 'EXCLUDED (TSG 11-2020): Pressurized boiler economizers are statutory boiler pressure parts. Consider an atmospheric flue-gas air preheater or < 0.1 MPa non-boiler recovery core instead.';
+    box.textContent = 'EXCLUDED (TSG 11-2020): Statutory fired pressure parts fall outside non-statutory scope. Evaluate an atmospheric flue-gas air preheater or non-pressurized recovery core instead.';
     return;
   }
   if(mkt === 'EU' || mkt === 'UK'){
     if(p <= 0.05){
       box.className = 'res ok';
-      box.textContent = `ELIGIBLE (${mkt} <= 0.5 bar exempt): Pressure ${p} MPa <= 0.05 MPa falls outside pressure-equipment directive scope. Do not affix CE/UKCA pressure marks.`;
+      box.textContent = `ELIGIBLE (${mkt} <= 0.5 bar exempt): Pressure ${p} MPa <= 0.05 MPa falls outside statutory pressure-equipment directive scope. Supplied without third-party pressure-vessel conformity marking.`;
     }else if(dn <= 25){
       box.className = 'res ok';
-      box.textContent = `ELIGIBLE (${mkt} SEP <= DN25): Small-bore coil DN ${dn} mm within Sound Engineering Practice threshold (UK PESR 2016 Reg. 8 / EU Art. 4(3)). Must NOT bear CE/UKCA pressure marks.`;
+      box.textContent = `ELIGIBLE (${mkt} SEP <= DN25): Small-bore coil DN ${dn} mm within Sound Engineering Practice threshold (UK PESR 2016 Reg. 8 / EU 2014/68/EU Art. 4(3)), supplied without third-party pressure-vessel conformity marking.`;
     }else{
       box.className = 'res warn';
       box.textContent = `OUT OF NON-STATUTORY SCOPE: ${p} MPa (> 0.5 bar) & DN ${dn} mm (> 25 mm) typically requires statutory conformity assessment.`;
@@ -135,7 +226,7 @@ function checkScope(){
   }
   if(eq === 'shell_and_tube' && p >= 0.1){
     box.className = 'res warn';
-    box.textContent = 'CHECK TSG 21 BOUNDARY: Shell-and-tube >= 0.1 MPa requires checking Di < 150 mm, V < 0.03 m³, or strictly non-boiling single-phase liquid duty; otherwise evaluate exempt air cooler or spiral plate.';
+    box.textContent = 'CHECK TSG 21 BOUNDARY: Shell-and-tube requires checking ID < 150 mm, V < 0.03 m³, or strictly non-boiling single-phase liquid duty; otherwise evaluate exempt air cooler or spiral plate.';
   }else{
     box.className = 'res ok';
     box.textContent = 'ELIGIBLE (TSG 21-2016 Art. 1.5 non-statutory scope): Custom-quoted per actual operating conditions with approval drawing sign-off and factory pressure-retention test record.';
