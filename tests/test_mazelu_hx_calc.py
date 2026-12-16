@@ -42,10 +42,17 @@ def test_dn100_flange_identify_and_conflict():
 
 
 def test_regulatory_scope_tsg11_tsg21_eu_uk():
-    # TSG 11-2020 必须硬拦截承压锅炉省煤器
+    # TSG 11-2020 必须硬拦截承压锅炉省煤器；显式非锅炉工业窑炉常压余热器（<0.1 MPa / EU <=0.5 bar）允许
     eco = check_regulatory_scope("boiler_economizer", 1.6, market="CN")
     assert not eco["eligible_non_statutory"]
     assert "TSG 11-2020" in eco["rule_basis"]
+
+    kiln_ok = check_regulatory_scope("non_boiler_kiln_economizer", 0.04, market="CN")
+    assert kiln_ok["eligible_non_statutory"]
+    kiln_over = check_regulatory_scope("non_boiler_kiln_economizer", 0.2, market="CN")
+    assert not kiln_over["eligible_non_statutory"]
+    kiln_eu = check_regulatory_scope("non_boiler_kiln_economizer", 0.04, dn_mm=100, market="EU")
+    assert kiln_eu["eligible_non_statutory"]
 
     # TSG 21 豁免空冷/翅片管空气加热器
     ac = check_regulatory_scope("air_cooler", 0.6, market="CN")

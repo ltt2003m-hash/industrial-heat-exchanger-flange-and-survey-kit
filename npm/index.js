@@ -54,7 +54,12 @@ export function checkFlangePairCompatibility(stdA, stdB) {
 export function checkRegulatoryScope({ equipmentType, designPressureMpa, dnMm = null, market = "CN" }) {
   const eq = String(equipmentType || "").trim().toLowerCase();
   const mkt = String(market || "CN").trim().toUpperCase();
-  if (eq.includes("economizer") || eq === "boiler_pressure_part") {
+  const nonBoilerEcon = new Set([
+    "non_boiler_kiln_economizer",
+    "industrial_kiln_economizer",
+    "non_boiler_flue_gas_economizer",
+  ]);
+  if (!nonBoilerEcon.has(eq) && (eq.includes("economizer") || eq === "boiler_pressure_part")) {
     return { eligible_non_statutory: false, rule_basis: "TSG 11-2020", reason: "Boiler pressure part excluded." };
   }
   if (mkt === "EU" || mkt === "UK" || mkt === "EEA") {
@@ -65,6 +70,12 @@ export function checkRegulatoryScope({ equipmentType, designPressureMpa, dnMm = 
       return { eligible_non_statutory: true, rule_basis: "EU 2014/68/EU Art. 4(3) & UK PESR 2016 Reg. 8 (SEP <= DN25)" };
     }
     return { eligible_non_statutory: false, rule_basis: "EU 2014/68/EU & UK PESR 2016", reason: "Exceeds <=0.5 bar / <=DN25 boundary." };
+  }
+  if (nonBoilerEcon.has(eq)) {
+    return {
+      eligible_non_statutory: designPressureMpa < 0.1,
+      rule_basis: designPressureMpa < 0.1 ? "TSG 21-2016 Art. 1.5 (<0.1 MPa non-boiler kiln scope)" : "TSG 21-2016 & TSG 11-2020 boundary",
+    };
   }
   if (["air_cooler", "finned_air_heater", "atmospheric_air_preheater", "spiral_plate"].includes(eq)) {
     return { eligible_non_statutory: true, rule_basis: "TSG 21-2016 Art. 1.5" };

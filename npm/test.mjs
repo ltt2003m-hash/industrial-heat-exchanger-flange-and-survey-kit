@@ -17,6 +17,9 @@ test("DN100 flange non-interchangeability", () => {
 
 test("TSG 11-2020 & EU/UK SEP boundaries", () => {
   assert.equal(checkRegulatoryScope({ equipmentType: "boiler_economizer", designPressureMpa: 1.6 }).eligible_non_statutory, false);
+  assert.equal(checkRegulatoryScope({ equipmentType: "non_boiler_kiln_economizer", designPressureMpa: 0.04, market: "CN" }).eligible_non_statutory, true);
+  assert.equal(checkRegulatoryScope({ equipmentType: "non_boiler_kiln_economizer", designPressureMpa: 0.2, market: "CN" }).eligible_non_statutory, false);
+  assert.equal(checkRegulatoryScope({ equipmentType: "non_boiler_kiln_economizer", designPressureMpa: 0.04, market: "EU" }).eligible_non_statutory, true);
   assert.equal(checkRegulatoryScope({ equipmentType: "finned_air_heater", designPressureMpa: 0.04, market: "EU" }).eligible_non_statutory, true);
   assert.equal(checkRegulatoryScope({ equipmentType: "finned_air_heater", designPressureMpa: 0.6, dnMm: 25, market: "UK" }).eligible_non_statutory, true);
   assert.equal(checkRegulatoryScope({ equipmentType: "finned_air_heater", designPressureMpa: 0.8, dnMm: 100, market: "EU" }).eligible_non_statutory, false);

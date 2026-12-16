@@ -22,15 +22,23 @@ def check_regulatory_scope(
     判定目标设备是否落在非特种设备压力容器/非高压认证的合法定制承接边界内。
     equipment_type 支持:
       - air_cooler / finned_air_heater / atmospheric_air_preheater / atmospheric_waste_heat_core
+      - non_boiler_kiln_economizer / industrial_kiln_economizer / non_boiler_flue_gas_economizer (工业窑炉/烘干尾气非锅炉常压余热回收)
       - spiral_plate
       - shell_and_tube
       - boiler_economizer (强制拦截，属 TSG 11—2020 锅炉受压元件)
     """
     eq = equipment_type.strip().lower()
     mkt = market.strip().upper()
+    non_boiler_econ_types = {
+        "non_boiler_kiln_economizer",
+        "industrial_kiln_economizer",
+        "non_boiler_flue_gas_economizer",
+    }
 
-    # 1. 硬拦截：TSG 11—2020 承压锅炉省煤器 / 锅炉本体受压元件
-    if eq in ("boiler_economizer", "boiler_pressure_part") or "economizer" in eq:
+    # 1. 硬拦截：TSG 11—2020 承压锅炉省煤器 / 锅炉本体受压元件（显式声明的非锅炉窑炉常压余热器除外）
+    if eq not in non_boiler_econ_types and (
+        eq in ("boiler_economizer", "boiler_pressure_part") or "economizer" in eq
+    ):
         return {
             "eligible_non_statutory": False,
             "rule_basis": "TSG 11-2020 (Boiler Safety Technical Regulation)",
@@ -62,6 +70,20 @@ def check_regulatory_scope(
         }
 
     # 3. 中国大陆市场：核验 TSG 21—2016 第 1.5(5) 条豁免与列管四边界
+    if eq in non_boiler_econ_types:
+        if design_pressure_mpa >= 0.1:
+            return {
+                "eligible_non_statutory": False,
+                "rule_basis": "TSG 21-2016 & TSG 11-2020 boundary",
+                "reason": "Non-boiler kiln/dryer economizer core must remain strictly < 0.1 MPa and separated from any statutory boiler pressure part.",
+                "suggested_alternative": "Use atmospheric open-loop recovery (< 0.1 MPa) or flue-gas air preheater.",
+            }
+        return {
+            "eligible_non_statutory": True,
+            "rule_basis": "TSG 21-2016 Article 1.5(5) (Non-Boiler Industrial Exhaust Scope, < 0.1 MPa)",
+            "reason": "Non-boiler industrial kiln/dryer atmospheric waste-heat recovery core (< 0.1 MPa) is outside stationary pressure vessel and TSG 11-2020 boiler licensing scope.",
+        }
+
     if eq in ("air_cooler", "finned_air_heater", "atmospheric_air_preheater", "atmospheric_waste_heat_core", "cooling_pipe_bank"):
         if eq == "atmospheric_waste_heat_core" and design_pressure_mpa >= 0.1:
             return {
