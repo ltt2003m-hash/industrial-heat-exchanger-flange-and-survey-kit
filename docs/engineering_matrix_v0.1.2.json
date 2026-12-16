@@ -1,0 +1,603 @@
+{
+  "metadata": {
+    "generator_module": "prototype.engineering_matrix_generator",
+    "generator_version": "0.1.0",
+    "kit_package_version": "0.1.2",
+    "kit_module_version": "0.1.0",
+    "generated_at_utc": "2026-12-16T06:59:14Z",
+    "entities": {
+      "wuxi_export": {
+        "name_en": "Wuxi Mazelu Heat Exchange Technology Co., Ltd.",
+        "name_zh": "无锡玛泽路换热科技有限公司",
+        "taxID": "91320211MAE9BLQ11B",
+        "url": "https://www.wxmzlkj.com/",
+        "email": "sales@wxmzlkj.com",
+        "areaServed": "Global",
+        "sameAs": []
+      },
+      "kunshan_domestic": {
+        "name_zh": "昆山玛泽路机械科技有限公司",
+        "taxID": "91320583MA1MKWGX7C",
+        "url": "https://www.wxjnhr.com/",
+        "email": "sales@wxjnhr.com",
+        "areaServed": "CN",
+        "sameAs": []
+      }
+    }
+  },
+  "thermal_reference_cases": [
+    {
+      "case_id": "MZL-SRH",
+      "name_en": "Removable-Cover Steam Air Heater (MZL-SRH)",
+      "name_zh": "可拆盖蒸汽空气加热器 (MZL-SRH)",
+      "hot_medium_en": "Saturated steam (150 C -> 120 C)",
+      "hot_medium_zh": "饱和蒸汽（150 °C -> 120 °C）",
+      "t_hot_in_c": 150.0,
+      "t_hot_out_c": 120.0,
+      "t_cold_in_c": 20.0,
+      "t_cold_out_c": 100.0,
+      "airflow_m3_h": 18000.0,
+      "finned_height_mm": 1000.0,
+      "finned_length_mm": 1500.0,
+      "recommended_fin_en": "Extruded integral / high-frequency welded fin",
+      "recommended_fin_zh": "整体轧制 / 高频焊翅片",
+      "t_air_in_c": 20.0,
+      "t_air_out_c": 100.0,
+      "lmtd_c": 72.1348,
+      "air_side_duty": {
+        "mass_flow_kg_s": 6.0,
+        "delta_t_k": 80.0,
+        "duty_kw": 482.4,
+        "note": "Preliminary sensible-heat estimate only; final sizing requires engineer verification per GB/T 151 practice."
+      },
+      "face_velocity": {
+        "face_area_m2": 1.5,
+        "face_velocity_m_s": 3.333,
+        "assessment": "typical_industrial_range (2.0-5.5 m/s)"
+      }
+    },
+    {
+      "case_id": "MZL-SAC",
+      "name_en": "Industrial Surface Air Cooler (MZL-SAC)",
+      "name_zh": "工业表冷器与空冷器 (MZL-SAC)",
+      "hot_medium_en": "Process air cooled (32 C -> 16 C by chilled water 7 C -> 12 C)",
+      "hot_medium_zh": "工业湿热空气冷却（32 °C -> 16 °C，冷媒 7 °C -> 12 °C）",
+      "t_hot_in_c": 65.0,
+      "t_hot_out_c": 35.0,
+      "t_cold_in_c": 7.0,
+      "t_cold_out_c": 12.0,
+      "airflow_m3_h": 12000.0,
+      "t_air_in_c": 32.0,
+      "t_air_out_c": 16.0,
+      "finned_height_mm": 1000.0,
+      "finned_length_mm": 1200.0,
+      "recommended_fin_en": "Plate/collar or extruded integral fin",
+      "recommended_fin_zh": "套片 / 整体轧制翅片",
+      "lmtd_c": 39.1796,
+      "air_side_duty": {
+        "mass_flow_kg_s": 4.0,
+        "delta_t_k": 16.0,
+        "duty_kw": 64.32,
+        "note": "Preliminary sensible-heat estimate only; final sizing requires engineer verification per GB/T 151 practice."
+      },
+      "face_velocity": {
+        "face_area_m2": 1.2,
+        "face_velocity_m_s": 2.778,
+        "assessment": "typical_industrial_range (2.0-5.5 m/s)"
+      }
+    },
+    {
+      "case_id": "MZL-WHR",
+      "name_en": "Atmospheric Flue-Gas Air Preheater & Waste Heat Core (MZL-WHR / Non-Boiler)",
+      "name_zh": "常压烟气空气预热与低温余热回收单元 (MZL-WHR)",
+      "hot_medium_en": "Industrial kiln flue gas (220 C -> 130 C)",
+      "hot_medium_zh": "工业窑炉/烘干烟气（220 °C -> 130 °C）",
+      "t_hot_in_c": 220.0,
+      "t_hot_out_c": 130.0,
+      "t_cold_in_c": 25.0,
+      "t_cold_out_c": 95.0,
+      "airflow_m3_h": 24000.0,
+      "finned_height_mm": 1200.0,
+      "finned_length_mm": 1500.0,
+      "recommended_fin_en": "High-frequency welded fin (ND steel 09CrCuSb)",
+      "recommended_fin_zh": "高频焊翅片（ND钢 09CrCuSb）",
+      "t_air_in_c": 25.0,
+      "t_air_out_c": 95.0,
+      "lmtd_c": 114.7096,
+      "air_side_duty": {
+        "mass_flow_kg_s": 8.0,
+        "delta_t_k": 70.0,
+        "duty_kw": 562.8,
+        "note": "Preliminary sensible-heat estimate only; final sizing requires engineer verification per GB/T 151 practice."
+      },
+      "face_velocity": {
+        "face_area_m2": 1.8,
+        "face_velocity_m_s": 3.704,
+        "assessment": "typical_industrial_range (2.0-5.5 m/s)"
+      }
+    }
+  ],
+  "flange_matrix": {
+    "dn100_standards": [
+      {
+        "code": "HG/T 20592 PN16",
+        "od_mm": 220.0,
+        "pcd_mm": 180.0,
+        "bolt_count": 8,
+        "bolt_hole_mm": 18.0,
+        "facing": "RF / MFM / TG"
+      },
+      {
+        "code": "EN 1092-1 PN16",
+        "od_mm": 220.0,
+        "pcd_mm": 180.0,
+        "bolt_count": 8,
+        "bolt_hole_mm": 18.0,
+        "facing": "Type B1 (RF)"
+      },
+      {
+        "code": "GOST 33259 PN16",
+        "od_mm": 215.0,
+        "pcd_mm": 180.0,
+        "bolt_count": 8,
+        "bolt_hole_mm": 18.0,
+        "facing": "Type B (1) / E"
+      },
+      {
+        "code": "GOST 33259 PN25",
+        "od_mm": 230.0,
+        "pcd_mm": 190.0,
+        "bolt_count": 8,
+        "bolt_hole_mm": 22.0,
+        "facing": "Type B / C / E"
+      },
+      {
+        "code": "ANSI B16.5 Class 150",
+        "od_mm": 228.6,
+        "pcd_mm": 190.5,
+        "bolt_count": 8,
+        "bolt_hole_mm": 19.1,
+        "facing": "RF / FF"
+      },
+      {
+        "code": "ANSI B16.5 Class 300",
+        "od_mm": 254.0,
+        "pcd_mm": 200.2,
+        "bolt_count": 8,
+        "bolt_hole_mm": 22.4,
+        "facing": "RF / RTJ"
+      },
+      {
+        "code": "JIS B2220 10K",
+        "od_mm": 210.0,
+        "pcd_mm": 175.0,
+        "bolt_count": 8,
+        "bolt_hole_mm": 19.0,
+        "facing": "RF / FF"
+      },
+      {
+        "code": "JIS B2220 20K",
+        "od_mm": 225.0,
+        "pcd_mm": 185.0,
+        "bolt_count": 8,
+        "bolt_hole_mm": 23.0,
+        "facing": "RF / FF"
+      }
+    ],
+    "compatibility_checks": [
+      {
+        "standard_a": "HG/T 20592 PN16",
+        "standard_b": "ANSI B16.5 Class 150",
+        "pcd_diff_mm": 10.5,
+        "od_diff_mm": 8.6,
+        "verdict": "NON_INTERCHANGEABLE",
+        "note": "Incompatible: PCD differs by 10.5 mm and hole dia differs by 1.1 mm. Do not pair by DN100 alone."
+      },
+      {
+        "standard_a": "EN 1092-1 PN16",
+        "standard_b": "GOST 33259 PN16",
+        "pcd_diff_mm": 0.0,
+        "od_diff_mm": 5.0,
+        "verdict": "PCD_MATCH_BUT_OD_DIFFERS_VERIFY_FACING",
+        "note": "Bolt circle matches (PCD 180.0 mm), but OD differs by 5.0 mm; check mating facing type."
+      },
+      {
+        "standard_a": "HG/T 20592 PN16",
+        "standard_b": "EN 1092-1 PN16",
+        "pcd_diff_mm": 0.0,
+        "od_diff_mm": 0.0,
+        "verdict": "BOLT_CIRCLE_MATCH_VERIFY_FACING",
+        "note": "OD/PCD and bolt holes match; still verify raised-face height and gasket groove before assembly."
+      },
+      {
+        "standard_a": "ANSI B16.5 Class 150",
+        "standard_b": "JIS B2220 10K",
+        "pcd_diff_mm": 15.5,
+        "od_diff_mm": 18.6,
+        "verdict": "NON_INTERCHANGEABLE",
+        "note": "Incompatible: PCD differs by 15.5 mm and hole dia differs by 0.1 mm. Do not pair by DN100 alone."
+      }
+    ],
+    "reverse_lookup_example": [
+      {
+        "code": "ANSI B16.5 Class 150",
+        "od_mm": 228.6,
+        "pcd_mm": 190.5,
+        "bolt_count": 8,
+        "bolt_hole_mm": 19.1,
+        "facing": "RF / FF"
+      }
+    ],
+    "field_survey_validation": {
+      "required_fields": [
+        "tube_medium",
+        "finned_height_mm",
+        "finned_length_mm",
+        "casing_depth_mm",
+        "handing",
+        "flange_od_mm",
+        "flange_pcd_mm",
+        "bolt_spec",
+        "facing_type"
+      ],
+      "complete_sample_result": {
+        "ready_for_approval_drawing": true,
+        "missing_fields": [],
+        "reference_sheet_en": "https://www.wxmzlkj.com/geo/coil-measurement-sheet.html",
+        "reference_sheet_zh": "https://www.wxjnhr.com/geo/coil-measurement-zh.html"
+      },
+      "incomplete_sample_result": {
+        "ready_for_approval_drawing": false,
+        "missing_fields": [
+          "finned_length_mm",
+          "casing_depth_mm",
+          "handing",
+          "flange_od_mm",
+          "flange_pcd_mm",
+          "bolt_spec",
+          "facing_type"
+        ],
+        "reference_sheet_en": "https://www.wxmzlkj.com/geo/coil-measurement-sheet.html",
+        "reference_sheet_zh": "https://www.wxjnhr.com/geo/coil-measurement-zh.html"
+      }
+    }
+  },
+  "materials_and_fins": {
+    "verified_materials": [
+      "copper",
+      "304 stainless steel",
+      "316L stainless steel",
+      "carbon steel",
+      "ND steel (09CrCuSb)"
+    ],
+    "fin_bonding_methods": [
+      {
+        "method": "wound fin",
+        "zh": "缠绕",
+        "max_temp_c": 180,
+        "thermal_shock": "moderate",
+        "typical": "General drying & atmospheric air heating"
+      },
+      {
+        "method": "plate/collar fin",
+        "zh": "套片",
+        "max_temp_c": 200,
+        "thermal_shock": "good",
+        "typical": "Surface air coolers & HVAC dehumidification"
+      },
+      {
+        "method": "embedded G-fin",
+        "zh": "镶嵌",
+        "max_temp_c": 380,
+        "thermal_shock": "high",
+        "typical": "High-temp thermal oil & drying ovens"
+      },
+      {
+        "method": "extruded integral fin",
+        "zh": "整体轧制",
+        "max_temp_c": 280,
+        "thermal_shock": "very_high",
+        "typical": "Corrosive outdoor air coolers & steam air heaters"
+      },
+      {
+        "method": "high-frequency welded fin",
+        "zh": "高频焊",
+        "max_temp_c": 450,
+        "thermal_shock": "metallurgical",
+        "typical": "Atmospheric flue-gas air preheaters & high-dust waste-heat recovery"
+      },
+      {
+        "method": "brazed fin",
+        "zh": "钎焊",
+        "max_temp_c": 260,
+        "thermal_shock": "metallurgical",
+        "typical": "Compact industrial condensers & thermal modules"
+      }
+    ],
+    "dewpoint_evaluations": [
+      {
+        "scenario": "sulfur_flue_gas_130c",
+        "flue_gas_outlet_temp_c": 130.0,
+        "sulfur_bearing": true,
+        "chloride_present": false,
+        "result": {
+          "recommended_material": "ND steel (09CrCuSb)",
+          "alternative": "316L stainless steel (check chloride stress corrosion)",
+          "avoid": "Ordinary carbon steel (rapid sulfuric acid dew-point pitting)",
+          "guide_url": "https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html"
+        }
+      },
+      {
+        "scenario": "chloride_condensation_90c",
+        "flue_gas_outlet_temp_c": 90.0,
+        "sulfur_bearing": false,
+        "chloride_present": true,
+        "result": {
+          "recommended_material": "316L stainless steel",
+          "alternative": "Copper (clean non-ammonia water/air duty)",
+          "avoid": "Ordinary carbon steel and 304 stainless steel in elevated chloride condensation",
+          "guide_url": "https://www.wxmzlkj.com/en/products/finned-tube-materials-and-fin-types.html"
+        }
+      },
+      {
+        "scenario": "clean_dry_air_180c",
+        "flue_gas_outlet_temp_c": 180.0,
+        "sulfur_bearing": false,
+        "chloride_present": false,
+        "result": {
+          "recommended_material": "304 stainless steel or carbon steel",
+          "alternative": "Copper (high-conductivity clean air/water cooling)",
+          "avoid": "Unverified non-standard alloys outside workshop material scope",
+          "guide_url": "https://www.wxmzlkj.com/en/products/finned-tube-materials-and-fin-types.html"
+        }
+      }
+    ],
+    "fin_recommendations": [
+      {
+        "scenario": "high_dust_flue_gas_350c",
+        "operating_temp_c": 350.0,
+        "high_dust_or_flue_gas": true,
+        "outdoor_humid": false,
+        "result": [
+          {
+            "method": "embedded G-fin",
+            "zh": "镶嵌",
+            "max_temp_c": 380,
+            "thermal_shock": "high",
+            "typical": "High-temp thermal oil & drying ovens"
+          },
+          {
+            "method": "high-frequency welded fin",
+            "zh": "高频焊",
+            "max_temp_c": 450,
+            "thermal_shock": "metallurgical",
+            "typical": "Atmospheric flue-gas air preheaters & high-dust waste-heat recovery"
+          }
+        ]
+      },
+      {
+        "scenario": "outdoor_humid_85c",
+        "operating_temp_c": 85.0,
+        "high_dust_or_flue_gas": false,
+        "outdoor_humid": true,
+        "result": [
+          {
+            "method": "extruded integral fin",
+            "zh": "整体轧制",
+            "max_temp_c": 280,
+            "thermal_shock": "very_high",
+            "typical": "Corrosive outdoor air coolers & steam air heaters"
+          },
+          {
+            "method": "high-frequency welded fin",
+            "zh": "高频焊",
+            "max_temp_c": 450,
+            "thermal_shock": "metallurgical",
+            "typical": "Atmospheric flue-gas air preheaters & high-dust waste-heat recovery"
+          }
+        ]
+      },
+      {
+        "scenario": "general_drying_160c",
+        "operating_temp_c": 160.0,
+        "high_dust_or_flue_gas": false,
+        "outdoor_humid": false,
+        "result": [
+          {
+            "method": "wound fin",
+            "zh": "缠绕",
+            "max_temp_c": 180,
+            "thermal_shock": "moderate",
+            "typical": "General drying & atmospheric air heating"
+          },
+          {
+            "method": "plate/collar fin",
+            "zh": "套片",
+            "max_temp_c": 200,
+            "thermal_shock": "good",
+            "typical": "Surface air coolers & HVAC dehumidification"
+          },
+          {
+            "method": "embedded G-fin",
+            "zh": "镶嵌",
+            "max_temp_c": 380,
+            "thermal_shock": "high",
+            "typical": "High-temp thermal oil & drying ovens"
+          },
+          {
+            "method": "extruded integral fin",
+            "zh": "整体轧制",
+            "max_temp_c": 280,
+            "thermal_shock": "very_high",
+            "typical": "Corrosive outdoor air coolers & steam air heaters"
+          },
+          {
+            "method": "high-frequency welded fin",
+            "zh": "高频焊",
+            "max_temp_c": 450,
+            "thermal_shock": "metallurgical",
+            "typical": "Atmospheric flue-gas air preheaters & high-dust waste-heat recovery"
+          },
+          {
+            "method": "brazed fin",
+            "zh": "钎焊",
+            "max_temp_c": 260,
+            "thermal_shock": "metallurgical",
+            "typical": "Compact industrial condensers & thermal modules"
+          }
+        ]
+      }
+    ]
+  },
+  "regulatory_scope_matrix": [
+    {
+      "case_id": "REG_CN_AIR_COOLER",
+      "label_en": "CN Finned Air Cooler (TSG 21-2016 Art. 1.5)",
+      "label_zh": "国内空冷器/表冷器（TSG 21-2016 第 1.5 条）",
+      "inputs": {
+        "equipment_type": "air_cooler",
+        "design_pressure_mpa": 0.6,
+        "market": "CN"
+      },
+      "result": {
+        "eligible_non_statutory": true,
+        "rule_basis": "TSG 21-2016 Article 1.5(5)",
+        "reason": "Air-cooled heat exchangers, finned-tube air heaters, and cooling pipe banks are outside stationary pressure vessel licensing scope."
+      }
+    },
+    {
+      "case_id": "REG_CN_ATMOS_PREHEATER",
+      "label_en": "CN Atmospheric Flue-Gas Air Preheater (Non-Boiler)",
+      "label_zh": "国内常压烟气空气预热器（非锅炉受压本体）",
+      "inputs": {
+        "equipment_type": "atmospheric_air_preheater",
+        "design_pressure_mpa": 0.05,
+        "market": "CN"
+      },
+      "result": {
+        "eligible_non_statutory": true,
+        "rule_basis": "TSG 21-2016 Article 1.5(5)",
+        "reason": "Air-cooled heat exchangers, finned-tube air heaters, and cooling pipe banks are outside stationary pressure vessel licensing scope."
+      }
+    },
+    {
+      "case_id": "REG_CN_ATMOS_WHR",
+      "label_en": "CN Atmospheric Waste-Heat Recovery Core (Non-Pressurized)",
+      "label_zh": "国内常压低温余热回收芯体（< 0.1 MPa）",
+      "inputs": {
+        "equipment_type": "atmospheric_waste_heat_core",
+        "design_pressure_mpa": 0.04,
+        "market": "CN"
+      },
+      "result": {
+        "eligible_non_statutory": true,
+        "rule_basis": "TSG 21-2016 Article 1.5(5)",
+        "reason": "Air-cooled heat exchangers, finned-tube air heaters, and cooling pipe banks are outside stationary pressure vessel licensing scope."
+      }
+    },
+    {
+      "case_id": "REG_CN_SPIRAL_PLATE",
+      "label_en": "CN Standard Spiral-Plate Heat Exchanger",
+      "label_zh": "国内标准螺旋板式换热器（逐台核验非特设外压壳体）",
+      "inputs": {
+        "equipment_type": "spiral_plate",
+        "design_pressure_mpa": 0.4,
+        "market": "CN"
+      },
+      "result": {
+        "eligible_non_statutory": true,
+        "rule_basis": "TSG 21-2016 Art. 1.5 / NB/T 47004 (review external pressurized shell case by case)",
+        "reason": "Standard spiral-plate heat exchangers without statutory external pressurized shell fall in main custom scope; verify case by case."
+      }
+    },
+    {
+      "case_id": "REG_CN_SHELL_TUBE_SMALL",
+      "label_en": "CN Small-Bore Shell & Tube (Di < 150 mm, V < 0.03 m3)",
+      "label_zh": "国内小口径/小容积列管换热器（Di < 150 mm 且 V < 0.03 m³）",
+      "inputs": {
+        "equipment_type": "shell_and_tube",
+        "design_pressure_mpa": 0.4,
+        "inner_diameter_mm": 140.0,
+        "volume_m3": 0.02,
+        "market": "CN"
+      },
+      "result": {
+        "eligible_non_statutory": true,
+        "rule_basis": "TSG 21-2016 (Di < 150 mm or V < 0.03 m3)",
+        "reason": "Small-diameter / small-volume non-statutory boundary."
+      }
+    },
+    {
+      "case_id": "REG_EU_ATMOS_COIL",
+      "label_en": "EU Export Finned Air Heater (PS <= 0.5 bar / 0.04 MPa, DN100)",
+      "label_zh": "欧盟出口常压翅片空气加热器（0.04 MPa, DN100）",
+      "inputs": {
+        "equipment_type": "finned_air_heater",
+        "design_pressure_mpa": 0.04,
+        "dn_mm": 100.0,
+        "market": "EU"
+      },
+      "result": {
+        "eligible_non_statutory": true,
+        "rule_basis": "EU 2014/68/EU Art. 1(1) & UK PESR 2016 (SI 2016/1105): PS <= 0.5 bar exempt",
+        "reason": "Operating/design pressure <= 0.5 bar (0.05 MPa) falls outside pressure-equipment directive scope.",
+        "marking_rule": "Do NOT affix CE/UKCA pressure marks."
+      }
+    },
+    {
+      "case_id": "REG_UK_SEP_SMALL_DN",
+      "label_en": "UK Export Small-Bore Core (DN25 SEP Reg. 8)",
+      "label_zh": "英国出口小口径替换芯体（DN25 SEP 良好工程实践）",
+      "inputs": {
+        "equipment_type": "finned_air_heater",
+        "design_pressure_mpa": 0.6,
+        "dn_mm": 25.0,
+        "market": "UK"
+      },
+      "result": {
+        "eligible_non_statutory": true,
+        "rule_basis": "EU 2014/68/EU Art. 4(3) & UK PESR 2016 Reg. 8: Sound Engineering Practice (SEP)",
+        "reason": "Small-bore piping/coil (DN <= 25) within SEP threshold; review fluid group and full P*DN before contract.",
+        "marking_rule": "SEP equipment MUST NOT bear CE/UKCA pressure marking."
+      }
+    },
+    {
+      "case_id": "REG_NEG_CN_BOILER_ECON",
+      "label_en": "EXCLUDED (Non-Boiler Scope / Outside TSG 11-2020): Pressurized Boiler Steam-Drum Economizer (Not Supplied)",
+      "label_zh": "负例排除：承压锅炉受压本体部件（TSG 11-2020 强制监管）",
+      "inputs": {
+        "equipment_type": "boiler_economizer",
+        "design_pressure_mpa": 1.6,
+        "market": "CN"
+      },
+      "result": {
+        "eligible_non_statutory": false,
+        "rule_basis": "TSG 11-2020 (Boiler Safety Technical Regulation)",
+        "reason": "Pressurized boiler economizers are statutory boiler pressure parts and are NOT exempt under TSG 21-2016.",
+        "suggested_alternative": "Evaluate an atmospheric/micro-pressure flue-gas air preheater or non-pressurized hot-water recovery core (< 0.1 MPa) separated from the boiler pressure loop."
+      }
+    },
+    {
+      "case_id": "REG_NEG_EU_OVER_PRESSURE",
+      "label_en": "EXCLUDED: EU Export Over-Threshold (DN100 above 0.5 bar)",
+      "label_zh": "负例排除：超阈值出口（0.8 MPa 且 DN100，超 SEP 边界）",
+      "inputs": {
+        "equipment_type": "finned_air_heater",
+        "design_pressure_mpa": 0.8,
+        "dn_mm": 100.0,
+        "market": "EU"
+      },
+      "result": {
+        "eligible_non_statutory": false,
+        "rule_basis": "EU 2014/68/EU & UK PESR 2016",
+        "reason": "Design pressure > 0.5 bar (0.05 MPa) and DN > 25 typically requires Category I-IV conformity assessment.",
+        "suggested_alternative": "Restrict export scope to atmospheric hot-air duct coils, air coolers (<= 0.5 bar), or <= DN25 replacement cores."
+      }
+    }
+  ],
+  "templates_generated": {
+    "wuxi_en_template": "G:\\我的云端硬盘\\玛泽路GEO\\MAZELU_GEO_前沿升级蓝图与原型_20261216\\prototype\\templates\\wxmzlkj_productmodel_webmcp.html",
+    "kunshan_zh_template": "G:\\我的云端硬盘\\玛泽路GEO\\MAZELU_GEO_前沿升级蓝图与原型_20261216\\prototype\\templates\\wxjnhr_zh_matrix_schema.html",
+    "json_output": "G:\\我的云端硬盘\\玛泽路GEO\\MAZELU_GEO_前沿升级蓝图与原型_20261216\\prototype\\outputs\\generated_engineering_matrix.json"
+  }
+}
