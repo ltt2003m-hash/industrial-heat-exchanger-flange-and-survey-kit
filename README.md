@@ -102,4 +102,4 @@ print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 ### Краткая справка (Экспортное подразделение: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
 Открытый инженерный справочник по несовместимости фланцев DN100 (ГОСТ 33259, EN 1092-1, HG/T 20592, ANSI B16.5, JIS B2220), замерам оребрённых паровых калориферов без чертежей и подбору кислотостойкой стали ND (`09CrCuSb`) для утилизации тепла дымовых газов.
 - Русская версия сайта: https://www.wxmzlkj.com/ru/
-- Контакты и запрос расчёта: https://www.wxmzlkj.com/ru/contact.html | Email: `sales@wxjnhr.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)
+- Контакты и запрос расчёта: https://www.wxmzlkj.com/ru/contact.html | Email: `sales@wxmzlkj.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)

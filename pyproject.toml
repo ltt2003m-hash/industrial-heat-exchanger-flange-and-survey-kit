@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mazelu-hx-calc"
-version = "0.1.1"
+version = "0.1.2"
 description = "Open-source industrial finned-tube heat exchanger preliminary sizing, DN100 multi-standard flange compatibility, acid dew-point material selection, and TSG 21-2016 / TSG 11-2020 / EU 2014/68/EU & UK PESR 2016 scope helper."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
-    {name = "Wuxi Mazelu Heat Exchange Technology Co., Ltd.", email = "sales@wxjnhr.com"},
+    {name = "Wuxi Mazelu Heat Exchange Technology Co., Ltd.", email = "sales@wxmzlkj.com"},
 ]
 keywords = [
     "heat-exchanger",

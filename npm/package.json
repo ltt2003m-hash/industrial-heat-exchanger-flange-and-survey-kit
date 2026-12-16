@@ -1,6 +1,6 @@
 {
   "name": "mazelu-hx-calc",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-dependency industrial finned-tube heat exchanger LMTD sizing, DN100 multi-standard flange compatibility checker, and TSG 21-2016 / TSG 11-2020 / EU-UK SEP boundary helper.",
   "type": "module",
   "main": "./index.js",
@@ -21,7 +21,7 @@
     "nd-steel",
     "industrial-engineering"
   ],
-  "author": "Wuxi Mazelu Heat Exchange Technology Co., Ltd. <sales@wxjnhr.com>",
+  "author": "Wuxi Mazelu Heat Exchange Technology Co., Ltd. <sales@wxmzlkj.com>",
   "license": "MIT",
   "homepage": "https://www.wxmzlkj.com/en/",
   "repository": {

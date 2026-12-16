@@ -52,6 +52,6 @@ Always record all **4 measured flange dimensions** (`OD`, `PCD`, `bolt count × 
 
 ## 5. Reference Engineering Contacts (By Business Jurisdiction)
 
-- **International / Export Inquiries**: Wuxi Mazelu Heat Exchange Technology Co., Ltd. (`91320211MAE9BLQ11B`) | https://www.wxmzlkj.com/en/ | `sales@wxjnhr.com` | `+86 187 9561 3962`
+- **International / Export Inquiries**: Wuxi Mazelu Heat Exchange Technology Co., Ltd. (`91320211MAE9BLQ11B`) | https://www.wxmzlkj.com/en/ | `sales@wxmzlkj.com` | `+86 187 9561 3962`
 - **Domestic Mainland China Inquiries**: Kunshan Mazelu Machinery Technology Co., Ltd. (`91320583MA1MKWGX7C`) | https://www.wxjnhr.com/ | `sales@wxjnhr.com` | `+86 187 9561 3962`
 - **Shared Manufacturing Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family workshop since 2009). Sizing follows GB/T 151 engineering practice with factory pressure-retention test records; projects are custom-quoted per actual operating conditions.

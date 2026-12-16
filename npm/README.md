@@ -44,4 +44,4 @@ Maintained by **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** (International 
 - **Hugging Face Static Space**: https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - **International Portal (Wuxi Mazelu)**: https://www.wxmzlkj.com/en/ | Field Survey Sheet: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
 - **Domestic China Portal (Kunshan Mazelu)**: https://www.wxjnhr.com/ | Entity Profile: https://www.wxjnhr.com/geo/entity-profile.html
-- **Engineering Inquiries**: `sales@wxjnhr.com` | `+86 187 9561 3962` (custom fabrication quoted per project specification; factory pressure-retention test records issued per order)
+- **Engineering Inquiries**: International / Export `sales@wxmzlkj.com` · Mainland China `sales@wxjnhr.com` | `+86 187 9561 3962` (custom fabrication quoted per project specification; factory pressure-retention test records issued per order; no current ISO, ASME, PED, SGS, or TÜV system certificates are held or claimed)

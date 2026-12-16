@@ -41,4 +41,4 @@ Published as an open engineering reference by **Wuxi Mazelu Heat Exchange Techno
 - International Reference & ND Steel Guide: https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html
 - No-Drawing Field Survey Checklist: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
 - Domestic China Portal (Kunshan Mazelu Machinery Technology Co., Ltd.): https://www.wxjnhr.com/
-- Engineering Contact: `sales@wxjnhr.com` (custom fabrication quoted per project specification)
+- Engineering Contact (Export): `sales@wxmzlkj.com` (custom fabrication quoted per project specification; manufactured in Wuxi, Jiangsu, China `CN`; no current ISO, ASME, PED, SGS, or TÜV system certificates are held or claimed)

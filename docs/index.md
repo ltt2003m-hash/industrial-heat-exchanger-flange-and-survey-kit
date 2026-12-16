@@ -4,7 +4,8 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 
 - **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxmzlkj.com/en/) (USCC: `91320211MAE9BLQ11B`)
 - **Domestic Mainland China Affiliate**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (USCC: `91320583MA1MKWGX7C`)
-- **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | `sales@wxjnhr.com` | `+86 187 9561 3962`
+- **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export: `sales@wxmzlkj.com` · Mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
+- **Compliance Scope**: Sizing and interfaces follow `GB/T 151` engineering practice with factory hydrostatic/pneumatic pressure-retention test records issued per unit; neither entity holds or claims current ISO, ASME, PED, SGS, or TÜV system certificates.
 
 ## Core Capabilities
 
