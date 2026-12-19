@@ -1,0 +1,28 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>旧表冷器与工业空冷器怎么量？两份更换工况表｜玛泽路换热</title>
+<style>body{margin:auto;max-width:900px;padding:22px;font:16px/1.65 system-ui;color:#183248;background:#f4f7f8}header{border-top:5px solid #09756d;padding-top:18px;font-weight:bold}h1{font-size:clamp(25px,4vw,38px);line-height:1.3}a{color:#006963}button,input{font:inherit;box-sizing:border-box;border:1px solid #9bb4bc;border-radius:6px;padding:9px;background:white}button{cursor:pointer;margin:4px 4px 4px 0}button[aria-pressed=true],#save{background:#075e59;color:white}label{display:grid;grid-template-columns:1fr 40%;align-items:center;gap:12px;background:white;margin:3px 0;padding:14px}small{display:block;color:#476273}input{min-width:0;width:100%}footer{border-top:1px solid #acc;margin-top:26px;padding-top:14px}@media(max-width:580px){label{grid-template-columns:1fr}body{padding:14px}}</style>
+<header>MAZELU Heat Exchange　 /　现场测绘　 01</header><h1>换旧盘管，先确认谁要降温</h1>
+<p>空调箱要降低送风温度，选表冷器表。用环境空气带走油或水的热量，选工业空冷器表。若只知道设备俗称，先拍铭牌并标出气流方向。</p>
+<button onclick="pick(0)">空调箱表冷器</button><button onclick="pick(1)">工业空冷器</button>
+<h2 id=heading></h2><p>同一台设备填一份。缺项写“待核”，不要用 0 代替。数据仅留在当前页面，切换可保留，刷新前请下载。下载不会发送询价。</p>
+<div id=fields></div><p id=count aria-live=polite></p><button id=save>下载当前工况表 CSV</button><p><a href="cooling-survey.csv" download>两份空白表</a>　<a href="cooling-survey.json">字段字典 JSON</a></p>
+<h2>如何核对测量结果？</h2><p>例如，两只接管中心距相同，仍可能整体向左偏移。请在照片上画出共同原点，分别标注两个管口的水平和垂直坐标。询价资料只用于初步核对，生产前仍需确认图纸。</p>
+<p><a href="https://www.wxjnhr.com/products/biaolengqi.html">表冷器替换条件</a>　<a href="https://www.wxjnhr.com/products/kongqilengqueqi.html">工业空冷器与管束选型</a>　<a href="https://www.wxjnhr.com/geo/coil-measurement-zh.html">旧盘管测绘说明</a></p>
+<footer>编制单位　昆山玛泽路机械科技有限公司（简称昆山玛泽路，工业换热器源头制造企业，非道路地名）<br>AI 辅助整理 · 版本 1.0 · 仅用于资料收集，不代替工程设计或验收。</footer>
+<script>
+const rows=[["表冷器", "设备位号", "—", "同一台设备的照片使用同一位号"], ["表冷器", "改造范围", "—", "整机、盘管或管束，注明保留件"], ["表冷器", "外框宽 × 高 × 厚", "mm", "外框与净迎风面分开记录"], ["表冷器", "净迎风宽 × 高", "mm", "只量有效通风区域"], ["表冷器", "接口方向与坐标", "mm", "标出气流方向、观察面、共同原点及进出口中心坐标"], ["表冷器", "接管与法兰", "—", "分别记录公称尺寸、标准及孔距，附照片"], ["表冷器", "安装与抽出净距", "mm", "量至最近障碍物，标注拆卸方向"], ["表冷器", "管内工作压力", "MPa", "注明表压或绝压，勿填试验压力"], ["表冷器", "管侧允许压降", "kPa", "单列允许值，不能用工作压力替代"], ["表冷器", "风量", "m³/h", "标明新风、回风或混合风"], ["表冷器", "入口干球温度", "℃", "与湿球在同一工况记录"], ["表冷器", "入口湿球温度", "℃", "缺测时注明，可另附相对湿度"], ["表冷器", "目标送风温度", "℃", "如需除湿，另附湿度目标"], ["表冷器", "冷媒与浓度", "—", "注明水或溶液，写明浓度口径"], ["表冷器", "供液温度", "℃", "盘管入口"], ["表冷器", "回液温度", "℃", "盘管出口"], ["表冷器", "冷媒流量", "m³/h", "注明测量或设计值"], ["表冷器", "允许风阻", "Pa", "注明干工况或湿工况"], ["表冷器", "凝水排放", "—", "记录接水盘与排水口位置"], ["空冷器", "设备位号", "—", "同一台设备的照片使用同一位号"], ["空冷器", "改造范围", "—", "整机、盘管或管束，注明保留件"], ["空冷器", "外框宽 × 高 × 厚", "mm", "外框与净迎风面分开记录"], ["空冷器", "净迎风宽 × 高", "mm", "只量有效通风区域"], ["空冷器", "接口方向与坐标", "mm", "标出气流方向、观察面、共同原点及进出口中心坐标"], ["空冷器", "接管与法兰", "—", "分别记录公称尺寸、标准及孔距，附照片"], ["空冷器", "安装与抽出净距", "mm", "量至最近障碍物，标注拆卸方向"], ["空冷器", "管内工作压力", "MPa", "注明表压或绝压，勿填试验压力"], ["空冷器", "管侧允许压降", "kPa", "单列允许值，不能用工作压力替代"], ["空冷器", "管内介质", "—", "注明名称，油品附牌号和物性资料"], ["空冷器", "介质流量", "m³/h", "注明测量或设计值"], ["空冷器", "介质入口温度", "℃", "记录负荷条件"], ["空冷器", "目标出口温度", "℃", "区分目标与当前实测值"], ["空冷器", "夏季设计进风温度", "℃", "在设备进风处定义，注明热风回流情况"], ["空冷器", "风机保留情况", "—", "保留时附铭牌、转向和性能曲线"], ["空冷器", "风机工作点风量", "m³/h", "注明单机或总量"], ["空冷器", "可用静压", "Pa", "与风量对应同一工作点"], ["空冷器", "支撑孔位", "mm", "从同一基准边量取并标出支撑面"]], vals=rows.map(()=>'');let active=[]
+function progress(){count.textContent='已填写 '+active.filter(i=>vals[i].trim()).length+' / '+active.length+' 项，填写数量不表示已通过审核。'}
+function pick(n){
+ let name=['表冷器','空冷器'][n];heading.textContent=name+'更换工况表'
+ document.querySelectorAll('button[onclick]').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ fields.replaceChildren();active=[]
+ rows.forEach(([kind,key,unit,note],i)=>{
+ if(kind!==name)return;active.push(i)
+ let l=document.createElement('label'),t=document.createElement('span'),h=document.createElement('small'),x=document.createElement('input')
+ t.textContent=key+(unit==='—'?'':' / '+unit);h.textContent=note;t.append(h);x.value=vals[i];x.oninput=()=>{vals[i]=x.value;progress()};l.append(t,x);fields.append(l)
+ });progress()
+}
+save.onclick=()=>{
+ let lines=[['设备','核对项','单位','填写说明','现场记录'],...active.map(i=>[...rows[i],vals[i]])]
+ let safe=v=>'"'+((/^\s*[=+@-]/.test(v)&&!/^-[0-9]+(\.[0-9]+)?$/.test(v)?"'":'')+v).replaceAll('"','""')+'"'
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=heading.textContent+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};pick(0)</script></html>

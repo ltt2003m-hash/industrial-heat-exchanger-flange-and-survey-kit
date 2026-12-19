@@ -1,5 +1,7 @@
 # Industrial Heat Exchanger Engineering Reference Kit (DN100 Flanges, Field Survey & TSG 21-2016)
 
+[中文 · 表冷器与空冷器更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [空白 CSV](docs/cooling-survey.csv) · [字段 JSON](docs/cooling-survey.json)
+
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
 
 Maintained by the engineering team behind **MAZELU** (family industrial heat-exchanger workshop in Wuxi, Jiangsu, China since 2009):
