@@ -25,4 +25,6 @@ save.onclick=()=>{
  let lines=[['设备','核对项','单位','填写说明','现场记录'],...active.map(i=>[...rows[i],vals[i]])]
  let safe=v=>'"'+((/^\s*[=+@-]/.test(v)&&!/^-[0-9]+(\.[0-9]+)?$/.test(v)?"'":'')+v).replaceAll('"','""')+'"'
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=heading.textContent+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
-};pick(0)</script></html>
+};
+function selectFromUrl(){pick(location.hash==='#air-cooler'?1:0)}
+window.addEventListener('hashchange',selectFromUrl);selectFromUrl()</script></html>
