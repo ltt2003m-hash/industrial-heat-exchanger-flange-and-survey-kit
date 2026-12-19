@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" width="800" height="410" role="img" aria-labelledby="title desc">
+<title id="title">表冷器与空冷器管束更换测量图</title><desc id="desc">从进风侧观察，左下角为原点，分别记录两个管口中心的横纵坐标。侧视图沿气流方向测量框厚。法兰端面记录外径和孔中心圆直径。</desc>
+<defs><pattern id="fin" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M2 0V8" stroke="#8aa6b3" stroke-width="2"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#06776b"/></marker></defs>
+<rect width="800" height="410" rx="12" fill="#f2f7f8"/>
+<g fill="#18394e" font-family="Microsoft YaHei, sans-serif" font-size="17">
+<g font-weight="bold"><text x="22" y="31">01　进风侧正视</text><text x="407" y="31">02　侧视</text><text x="590" y="31">03　法兰端面</text></g>
+<g stroke="#294d60" stroke-width="2" fill="#dce8eb"><rect x="66" y="96" width="286" height="181"/><rect x="80" y="110" width="205" height="153" fill="url(#fin)"/><rect x="437" y="96" width="76" height="181"/><rect x="447" y="110" width="56" height="153" fill="url(#fin)"/>
+<circle cx="681" cy="186" r="90"/><circle cx="681" cy="186" r="39" fill="white"/></g>
+<circle cx="681" cy="186" r="68" stroke="#06776b" fill="none" stroke-dasharray="5 4"/>
+<g fill="white" stroke="#28495b" stroke-width="2"><circle cx="749.0" cy="186.0" r="6"/><circle cx="729.0832611206853" cy="234.08326112068522" r="6"/><circle cx="681.0" cy="254.0" r="6"/><circle cx="632.9167388793147" cy="234.08326112068522" r="6"/><circle cx="613.0" cy="186.0" r="6"/><circle cx="632.9167388793147" cy="137.91673887931478" r="6"/><circle cx="681.0" cy="118.0" r="6"/><circle cx="729.0832611206852" cy="137.91673887931475" r="6"/></g>
+<g stroke="#06776b" fill="white" stroke-width="3"><circle cx="318" cy="135" r="14"/><circle cx="318" cy="235" r="14"/></g>
+<path stroke="#567985" d="M66 96V58M352 96V58M66 96H28M66 277H28M437 96V58M513 96V58M591 186V64M771 186V64" fill="none"/>
+<path d="M66 135H340M66 235H340M318 112V277" stroke="#06776b" stroke-dasharray="5 4" fill="none"/>
+<g stroke="#06776b" stroke-width="1.7" marker-start="url(#a)" marker-end="url(#a)"><path d="M66 68H352"/><path d="M38 96V277"/><path d="M437 68H513"/><path d="M591 68H771"/><path d="M613 186H749"/></g>
+<g text-anchor="middle" fill="#05695e" font-weight="bold"><text x="209" y="60">A 外框长</text><text transform="translate(28 186) rotate(-90)">B 外框高</text><text x="475" y="60">C 框厚</text><text x="681" y="60">法兰外径</text><text x="681" y="177">PCD</text></g>
+<circle cx="66" cy="277" r="5" fill="#c7531d"/><text x="54" y="303">O</text><text x="360" y="142">P1</text><text x="360" y="241">P2</text>
+<path d="M75 290H157M53 269V202M405 189H548" fill="none" stroke="#06776b" stroke-width="3" marker-end="url(#a)"/>
+<text x="164" y="298">X</text><text x="48" y="194">Y</text><rect x="454" y="151" width="43" height="27" fill="white"/><text x="458" y="171">气流</text>
+<text x="22" y="332">O 为外框左下角，向右量 X，向上量 Y。</text><text x="412" y="332">沿气流量框厚。</text><text x="579" y="332">虚线为孔中心圆。</text>
+<path d="M22 349H778" stroke="#b7cbd1"/><text x="22" y="378" font-size="16">D 接管组　分别记录 P1、P2 口径与中心坐标，另量中心距。示意图不代表实际进出口或孔数。</text>
+<text x="22" y="399" font-size="13" fill="#486677">MAZELU Heat Exchange　·　测量示意，非生产图，禁止按图取数　·　AI 辅助绘制</text></g></svg>
