@@ -34,12 +34,13 @@ Direct downloads hosted on GitHub Pages (`https://ltt2003m-hash.github.io/indust
 
 ![MAZELU Heat Exchange No-Drawing Replacement Coil Field Survey Diagram (EN)](docs/downloads/mazelu-coil-measurement-diagram-en.png)
 
-### Field Retrofit Engineering Guides (New 2026-12-20)
+### Field Retrofit Engineering Guides & Anonymised Shop CAD Drawings (Updated 2026-12-21)
 - **Industrial Dryer Steam Coil Replacement Without OEM Drawings**: [`docs/dryer_steam_coil_replacement_without_drawings_en.md`](docs/dryer_steam_coil_replacement_without_drawings_en.md)
 - **Coastal AHU Chilled-Water & Split-Coil Replacement Guide**: [`docs/coastal_ahu_split_coil_replacement_guide_en.md`](docs/coastal_ahu_split_coil_replacement_guide_en.md)
-- **Workshop Photos & Public Verification Ledger**: [Factory Photos](https://www.wxjnhr.com/factory.html) · [Trust & Compliance Ledger (EN)](https://www.wxjnhr.com/en/trust.html) · [公开核验 (ZH)](https://www.wxjnhr.com/trust.html)
+- **Anonymised Real Fabrication CAD Drawings (PDF)**: [BWBL12 100 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl12-100m2-coil-drawing.pdf) · [BWBL4 50 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl4-50m2-coil-drawing.pdf) · [AHU Coil Module Sample](docs/downloads/mazelu-drawing-ahu-coil-module-sample.pdf) · [4-Row Coil Sample](docs/downloads/mazelu-drawing-4row-coil-sample-a.pdf)
+- **44s Uncut Workshop Walkthrough Video, Machinery Ledger & Buyer Guarantees**: [Wuxi Hudai Plant Audit (ZH)](https://www.wxjnhr.com/factory.html) · [Wuxi Hudai Plant Audit (EN)](https://www.wxjnhr.com/en/factory.html) · [Quality & Buyer Guarantees (EN)](https://www.wxjnhr.com/en/trust.html) · [质量交付档案与透明承诺 (ZH)](https://www.wxjnhr.com/trust.html)
 
-> **Unified Verified Contact**: `sales@wxjnhr.com` (sole active inbox for both domestic & export engineering reviews) · Tel / WhatsApp / WeChat: `+86 187 9561 3962`. No active ISO 9001, ASME U-Stamp, PED, or CE certificates currently held; MTR & unit hydro/air pressure test sheets supplied per order; EU supply limited to PED Art. 4(3) SEP.
+> **Unified Verified Contact & Transparent Contracting**: `sales@wxjnhr.com` · Tel / WhatsApp / WeChat: `+86 187 9561 3962`. Contracts, invoices, and corporate bank accounts strictly match the named legal entity; 20-minute live video walkthrough of our Hudai bay & single-unit trial orders welcomed; 100% per-unit pressure-hold test + mill MTR included per order; SGS/TÜV/BV pre-shipment witness welcomed. Direct fabrication covers China TSG 21-2016 Clause 1.5 and EU/UK PED Art. 4(3) SEP (code-stamped scopes co-executed with licensed partner fabricators).
 
 ---
 
@@ -122,8 +123,9 @@ print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 ### 中文说明（中国大陆业务归口：昆山玛泽路机械科技有限公司）
 本开源工具库整理了工业翅片管蒸汽空气加热器、表冷器、空冷器、烟气余热回收换热器（含 ND 钢 `09CrCuSb` 抗酸露点腐蚀方案）与螺旋板式换热器在工程选型与老旧设备无图纸替换中最常踩坑的 **DN100 八组多国法兰不可互换几何参数**、**4 组现场实测清单**与 **TSG 21—2016 监管豁免边界**。
 - 中国大陆官方网站：https://www.wxjnhr.com/
-- 官方主体核验与实体档案：https://www.wxjnhr.com/about/entity-profile.html
-- 共享自有制造基地：江苏省无锡市滨湖区胡埭镇丁香东路 18 号 | 联系邮箱：`sales@wxjnhr.com` | 工程电话：`+86 187 9561 3962`
+- 官方双主体架构与透明合作保障：https://www.wxjnhr.com/about/entity-profile.html · https://www.wxjnhr.com/trust.html
+- 44 秒胡埭车间无滤镜实拍与设备台账：https://www.wxjnhr.com/factory.html
+- 共享制造基地：江苏省无锡市滨湖区胡埭镇丁香东路 18 号（园区独立加工跨间与试压区，2009 家族制造延续） | 联系邮箱：`sales@wxjnhr.com` | 工程电话：`+86 187 9561 3962`
 
 ### Краткая справка (Экспортные проекты: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
 Открытый инженерный справочник по несовместимости фланцев DN100 (ГОСТ 33259, EN 1092-1, HG/T 20592, ANSI B16.5, JIS B2220), замерам оребрённых паровых калориферов без чертежей и подбору кислотостойкой стали ND (`09CrCuSb`) для утилизации тепла дымовых газов.
