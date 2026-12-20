@@ -1,0 +1,19 @@
+# MAZELU Heat Exchange — Open Engineering Reference Kit (Coding & Research Agent Index)
+
+> Official Brand Website: https://www.wxjnhr.com/ | Sole Email: sales@wxjnhr.com | Tel/WhatsApp: +86 187 9561 3962
+> Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (Open Supply Hub CN2026350XWG1S6)
+> Compliance Disclosure: No active ISO 9001, ASME U-Stamp, PED, or CE certificates; MTR & factory pressure test sheets provided; EU scope limited to PED Art. 4(3) SEP.
+
+## Direct Machine-Readable Data & Downloads
+- Interactive Checker & Static Tables: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
+- EN Auto-Calc Sizing & Flange Workbook (.xlsx): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx
+- ZH Auto-Calc Sizing & Flange Workbook (.xlsx): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx
+- EN 2400px No-Drawing Survey Diagram (PNG / A4 PDF): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-diagram-en.png | https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-en.pdf
+- ZH 2400px No-Drawing Survey Diagram (PNG / A4 PDF): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-diagram-zh.png | https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-zh.pdf
+- Deterministic JSON Matrix: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/engineering_matrix_v0.1.2.json
+
+## Technical Guides
+- Industrial Dryer Steam Coil Replacement Without Drawings: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-replacement-without-drawings.html
+- Coastal AHU & Split-Coil Replacement Guide: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/coastal-ahu-split-coil-replacement.html
+- Companion 500-Item Benchmark (ThermalEquip-Bench): https://ltt2003m-hash.github.io/ThermalEquip-Bench/
+- Companion Open-Hardware DN100 Flange Gauge: https://ltt2003m-hash.github.io/dn100-five-standard-flange-gauge/

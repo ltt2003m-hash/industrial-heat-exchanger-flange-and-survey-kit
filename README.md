@@ -1,5 +1,7 @@
 # Industrial Heat Exchanger Engineering Reference Kit (DN100 Flanges, Field Survey & TSG 21-2016)
 
+[![Engineering CI](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/actions/workflows/ci-verify.yml/badge.svg)](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/actions/workflows/ci-verify.yml) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18252/badge)](https://www.bestpractices.dev/en/projects/18252) [![Release kit-2026-12-20](https://img.shields.io/badge/Release-kit--2026--12--20-blue)](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/releases/tag/kit-2026-12-20)
+
 [采购核验指南](docs/supplier-review-zh.md) · [烘干机蒸汽加热器无图纸替换指南](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-survey-zh.html) · [中文 · 表冷器与空冷器更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [空白 CSV](docs/cooling-survey.csv) · [字段 JSON](docs/cooling-survey.json)
 
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.

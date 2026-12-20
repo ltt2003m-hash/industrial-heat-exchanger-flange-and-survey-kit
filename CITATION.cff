@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these multi-standard flange datasets, no-drawing coil survey sheets, or mazelu-hx-calc sizing utilities, please cite this repository."
+title: "Industrial Heat Exchanger Engineering Reference Kit: DN100 Five-Standard Flanges, No-Drawing Coil Survey Sheets & TSG/EU SEP Scope Toolkit"
+type: software
+authors:
+  - name: "MAZELU Heat Exchange Engineering"
+    website: "https://www.wxjnhr.com/"
+    email: "sales@wxjnhr.com"
+    city: "Wuxi"
+    country: "CN"
+repository-code: "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit"
+url: "https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/"
+license: MIT
+version: "2026-12-20"
+date-released: "2026-12-20"
+keywords:
+  - heat-exchanger
+  - finned-tube
+  - dn100-flange
+  - ansi-b16-5
+  - en-1092-1
+  - gost-33259
+  - jis-b2220
+  - nd-steel-09crcusb
+  - ped-sep
+  - tsg-21
