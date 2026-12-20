@@ -1,0 +1,9 @@
+﻿standard,region,nominal_size,pressure_class,od_mm,pcd_mm,bolt_count,bolt_hole_mm,facing,interchangeability_note
+HG/T 20592-2009,China (European series),DN100,PN16,220.0,180.0,8,18.0,RF / MFM / TG,Bolt circle matches EN 1092-1 PN16; NOT interchangeable with ANSI B16.5 or JIS B2220.
+EN 1092-1,Europe / Ukraine,DN100,PN16,220.0,180.0,8,18.0,Type B1 (RF),Verify raised-face height before pairing with HG/T 20592.
+GOST 33259,CIS / Russia,DN100,PN16 (1.6 MPa),215.0,180.0,8,18.0,Type B (1) / E,OD is 215 mm (5 mm smaller than EN 1092-1); verify facing type B/C/D/E/F.
+GOST 33259,CIS / Russia,DN100,PN25 (2.5 MPa),230.0,190.0,8,22.0,Type B / C / E,Different PCD (190 mm) and bolt holes (22 mm) from PN16; never pair by DN alone.
+ANSI B16.5,North America / Global Petrochemical,4 inch (DN100),Class 150,228.6,190.5,8,19.1,RF / FF,PCD 190.5 mm differs by 10.5 mm from PN16 (180 mm); strictly non-interchangeable.
+ANSI B16.5,North America / Global Petrochemical,4 inch (DN100),Class 300,254.0,200.2,8,22.4,RF / RTJ,"Strictly non-interchangeable with Class 150, PN16, PN25 or JIS flanges."
+JIS B2220,Japan / East & Southeast Asia,100A (DN100),10K,210.0,175.0,8,19.0,RF / FF,PCD 175 mm is 5 mm smaller than PN16 (180 mm); common in legacy East/SE Asia drying lines.
+JIS B2220,Japan / East & Southeast Asia,100A (DN100),20K,225.0,185.0,8,23.0,RF / FF,"Strictly non-interchangeable with 10K, PN16 or ANSI B16.5; measure all 4 dimensions on site."
