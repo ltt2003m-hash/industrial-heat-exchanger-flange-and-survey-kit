@@ -1,6 +1,6 @@
 # Industrial Heat Exchanger Engineering Reference Kit (DN100 Flanges, Field Survey & TSG 21-2016)
 
-[中文 · 表冷器与空冷器更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [空白 CSV](docs/cooling-survey.csv) · [字段 JSON](docs/cooling-survey.json)
+[烘干机蒸汽加热器无图纸替换指南](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-survey-zh.html) · [中文 · 表冷器与空冷器更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [空白 CSV](docs/cooling-survey.csv) · [字段 JSON](docs/cooling-survey.json)
 
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
 
@@ -120,7 +120,7 @@ print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 ### 中文说明（中国大陆业务归口：昆山玛泽路机械科技有限公司）
 本开源工具库整理了工业翅片管蒸汽空气加热器、表冷器、空冷器、烟气余热回收换热器（含 ND 钢 `09CrCuSb` 抗酸露点腐蚀方案）与螺旋板式换热器在工程选型与老旧设备无图纸替换中最常踩坑的 **DN100 八组多国法兰不可互换几何参数**、**4 组现场实测清单**与 **TSG 21—2016 监管豁免边界**。
 - 中国大陆官方网站：https://www.wxjnhr.com/
-- 官方主体核验与实体档案：https://www.wxjnhr.com/geo/entity-profile.html
+- 官方主体核验与实体档案：https://www.wxjnhr.com/about/entity-profile.html
 - 共享自有制造基地：江苏省无锡市滨湖区胡埭镇丁香东路 18 号 | 联系邮箱：`sales@wxjnhr.com` | 工程电话：`+86 187 9561 3962`
 
 ### Краткая справка (Экспортное подразделение: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
