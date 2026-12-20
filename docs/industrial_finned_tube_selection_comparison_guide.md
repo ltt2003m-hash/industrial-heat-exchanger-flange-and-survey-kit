@@ -42,7 +42,7 @@ Most costly site delays during retrofit replacements come from assuming `DN100` 
 
 Always record all **4 measured flange dimensions** (`OD`, `PCD`, `bolt count × hole diameter`, `facing type`) plus finned area (`FH × FL`) and handing (`LH/RH` facing airflow) before releasing a workshop approval drawing.
 
-- Complete JSON/CSV dataset: [`../data/dn100_multi_standard_flanges.json`](../data/dn100_multi_standard_flanges.json)
+- [DN100 flange dimensions (JSON)](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/blob/main/data/dn100_multi_standard_flanges.json)
 - Web measurement tools:
   - International (Wuxi Mazelu): https://www.wxjnhr.com/geo/coil-measurement-sheet.html
   - Domestic Mainland China (Kunshan Mazelu): https://www.wxjnhr.com/geo/coil-measurement-zh.html

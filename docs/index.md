@@ -1,5 +1,7 @@
 # MAZELU Industrial Heat Exchanger Engineering Reference & Open Toolkit (`mazelu-hx-calc`)
 
+[中文采购指南 · 翅片管换热器厂家核验与报价对照](supplier-review-zh.md)
+
 Welcome to the Read the Docs static engineering documentation for **mazelu-hx-calc** and the **Industrial Heat Exchanger Engineering Reference Kit**.
 
 - **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxjnhr.com/en/) (USCC: `91320211MAE9BLQ11B`)

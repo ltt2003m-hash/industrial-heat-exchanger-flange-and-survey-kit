@@ -4,8 +4,11 @@ site_url: https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io
 repo_url: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 theme:
   name: readthedocs
+exclude_docs: |
+  /index.html
 nav:
   - Engineering Overview: index.md
+  - 中文采购指南 · 厂家核验与报价对照: supplier-review-zh.md
   - Finned-Tube Selection & Process Matrix: industrial_finned_tube_selection_comparison_guide.md
   - TSG 21-2016 & TSG 11-2020 Scope Boundary: tsg21_2016_heat_exchanger_scope_boundary.md
   - No-Drawing Dryer Steam Coil Survey (EN): dryer_steam_coil_replacement_without_drawings_en.md
