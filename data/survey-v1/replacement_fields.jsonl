@@ -1,0 +1,37 @@
+{"equipment": "AHU cooling coil", "position": 1, "field": "Equipment tag", "unit": "—", "instruction": "Use this tag on every photo of the unit."}
+{"equipment": "AHU cooling coil", "position": 2, "field": "Replacement scope", "unit": "—", "instruction": "Identify the complete unit, coil or bundle and list retained parts."}
+{"equipment": "AHU cooling coil", "position": 3, "field": "Frame width × height × depth", "unit": "mm", "instruction": "Record overall dimensions separately from the clear face."}
+{"equipment": "AHU cooling coil", "position": 4, "field": "Clear face width × height", "unit": "mm", "instruction": "Measure only the active airflow area."}
+{"equipment": "AHU cooling coil", "position": 5, "field": "Connection orientation and coordinates", "unit": "mm", "instruction": "Mark airflow, viewing side and a common origin. Locate inlet and outlet centres from that origin."}
+{"equipment": "AHU cooling coil", "position": 6, "field": "Connections and flanges", "unit": "—", "instruction": "Record nominal size, standard and bolt spacing for each connection. Include photos."}
+{"equipment": "AHU cooling coil", "position": 7, "field": "Installation and withdrawal clearance", "unit": "mm", "instruction": "Measure to the nearest obstruction and mark the removal direction."}
+{"equipment": "AHU cooling coil", "position": 8, "field": "Tube operating pressure", "unit": "MPa", "instruction": "Specify gauge or absolute. Exclude test pressure."}
+{"equipment": "AHU cooling coil", "position": 9, "field": "Allowable tube-side pressure drop", "unit": "kPa", "instruction": "Record the allowable differential separately from operating pressure."}
+{"equipment": "AHU cooling coil", "position": 10, "field": "Airflow", "unit": "m³/h", "instruction": "Identify outdoor, return or mixed air."}
+{"equipment": "AHU cooling coil", "position": 11, "field": "Entering dry-bulb temperature", "unit": "℃", "instruction": "Record at the same conditions as the wet bulb."}
+{"equipment": "AHU cooling coil", "position": 12, "field": "Entering wet-bulb temperature", "unit": "℃", "instruction": "Flag missing readings. Include relative humidity if available."}
+{"equipment": "AHU cooling coil", "position": 13, "field": "Target supply air temperature", "unit": "℃", "instruction": "Include a humidity target if dehumidification is required."}
+{"equipment": "AHU cooling coil", "position": 14, "field": "Coolant and concentration", "unit": "—", "instruction": "Specify water or solution and the concentration basis."}
+{"equipment": "AHU cooling coil", "position": 15, "field": "Supply fluid temperature", "unit": "℃", "instruction": "At the coil inlet."}
+{"equipment": "AHU cooling coil", "position": 16, "field": "Return fluid temperature", "unit": "℃", "instruction": "At the coil outlet."}
+{"equipment": "AHU cooling coil", "position": 17, "field": "Coolant flow", "unit": "m³/h", "instruction": "Label measured or design flow."}
+{"equipment": "AHU cooling coil", "position": 18, "field": "Allowable air pressure drop", "unit": "Pa", "instruction": "Specify wet or dry coil."}
+{"equipment": "AHU cooling coil", "position": 19, "field": "Condensate drainage", "unit": "—", "instruction": "Locate the drain pan and outlet."}
+{"equipment": "Industrial air cooler bundle", "position": 1, "field": "Equipment tag", "unit": "—", "instruction": "Use this tag on every photo of the unit."}
+{"equipment": "Industrial air cooler bundle", "position": 2, "field": "Replacement scope", "unit": "—", "instruction": "Identify the complete unit, coil or bundle and list retained parts."}
+{"equipment": "Industrial air cooler bundle", "position": 3, "field": "Frame width × height × depth", "unit": "mm", "instruction": "Record overall dimensions separately from the clear face."}
+{"equipment": "Industrial air cooler bundle", "position": 4, "field": "Clear face width × height", "unit": "mm", "instruction": "Measure only the active airflow area."}
+{"equipment": "Industrial air cooler bundle", "position": 5, "field": "Connection orientation and coordinates", "unit": "mm", "instruction": "Mark airflow, viewing side and a common origin. Locate inlet and outlet centres from that origin."}
+{"equipment": "Industrial air cooler bundle", "position": 6, "field": "Connections and flanges", "unit": "—", "instruction": "Record nominal size, standard and bolt spacing for each connection. Include photos."}
+{"equipment": "Industrial air cooler bundle", "position": 7, "field": "Installation and withdrawal clearance", "unit": "mm", "instruction": "Measure to the nearest obstruction and mark the removal direction."}
+{"equipment": "Industrial air cooler bundle", "position": 8, "field": "Tube operating pressure", "unit": "MPa", "instruction": "Specify gauge or absolute. Exclude test pressure."}
+{"equipment": "Industrial air cooler bundle", "position": 9, "field": "Allowable tube-side pressure drop", "unit": "kPa", "instruction": "Record the allowable differential separately from operating pressure."}
+{"equipment": "Industrial air cooler bundle", "position": 10, "field": "Tube-side fluid", "unit": "—", "instruction": "For oil, include grade and property data."}
+{"equipment": "Industrial air cooler bundle", "position": 11, "field": "Fluid flow", "unit": "m³/h", "instruction": "Label measured or design flow."}
+{"equipment": "Industrial air cooler bundle", "position": 12, "field": "Fluid inlet temperature", "unit": "℃", "instruction": "State the load condition."}
+{"equipment": "Industrial air cooler bundle", "position": 13, "field": "Target outlet temperature", "unit": "℃", "instruction": "Record the current reading separately."}
+{"equipment": "Industrial air cooler bundle", "position": 14, "field": "Summer design inlet air temperature", "unit": "℃", "instruction": "Define at the unit intake and note hot air recirculation."}
+{"equipment": "Industrial air cooler bundle", "position": 15, "field": "Fan retention", "unit": "—", "instruction": "If retained, include nameplate, rotation and performance curve."}
+{"equipment": "Industrial air cooler bundle", "position": 16, "field": "Airflow at fan operating point", "unit": "m³/h", "instruction": "Specify per fan or total."}
+{"equipment": "Industrial air cooler bundle", "position": 17, "field": "Available static pressure", "unit": "Pa", "instruction": "Use the same operating point as the airflow."}
+{"equipment": "Industrial air cooler bundle", "position": 18, "field": "Support hole positions", "unit": "mm", "instruction": "Measure from a common reference edge and mark the support plane."}

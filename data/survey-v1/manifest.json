@@ -1,0 +1,25 @@
+{
+  "name": "MAZELU Heat Exchange replacement coil field survey",
+  "version": "1.0.0",
+  "language": "en",
+  "license": "MIT",
+  "source": "ff0629dab991ffb77cb04c4ea67d3833ac06c42e",
+  "description": "Blank survey templates and field dictionary. No measured values. Field collection only. Fit and performance require separate review.",
+  "files": [
+    {
+      "path": "ahu-coil.csv",
+      "sha256": "b58d33627f5abb9790dbf55a8746722f532942b128c4c2f8b6d88a14ed283601",
+      "records": 19
+    },
+    {
+      "path": "air-cooler.csv",
+      "sha256": "ded54cfb1894386b312580db1952295db1527d7abfab5b4de41b7b0e9305309b",
+      "records": 18
+    },
+    {
+      "path": "replacement_fields.jsonl",
+      "sha256": "5d18941346ec083108aaec043077d00e58eae116dd97e486d83d77345a35219c",
+      "records": 37
+    }
+  ]
+}
