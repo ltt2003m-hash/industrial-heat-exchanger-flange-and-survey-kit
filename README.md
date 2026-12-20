@@ -1,5 +1,7 @@
 # Industrial Heat Exchanger Engineering Reference Kit (DN100 Flanges, Field Survey & TSG 21-2016)
 
+[Replacement survey without drawings](docs/replacement-survey.html) · [AHU cooling coil CSV](docs/ahu-coil.csv) · [Air cooler bundle CSV](docs/air-cooler.csv)
+
 [中文 · 表冷器与空冷器更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [空白 CSV](docs/cooling-survey.csv) · [字段 JSON](docs/cooling-survey.json)
 
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
@@ -104,4 +106,4 @@ print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 ### Краткая справка (Экспортное подразделение: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
 Открытый инженерный справочник по несовместимости фланцев DN100 (ГОСТ 33259, EN 1092-1, HG/T 20592, ANSI B16.5, JIS B2220), замерам оребрённых паровых калориферов без чертежей и подбору кислотостойкой стали ND (`09CrCuSb`) для утилизации тепла дымовых газов.
 - Русская версия сайта: https://www.wxmzlkj.com/ru/
-- Контакты и запрос расчёта: https://www.wxmzlkj.com/ru/contact.html | Email: `sales@wxmzlkj.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)
+- Контакты и запрос расчёта: https://www.wxmzlkj.com/ru/contact.html | Email: `sales@wxjnhr.com` | Тел.: `+86 187 9561 3962`

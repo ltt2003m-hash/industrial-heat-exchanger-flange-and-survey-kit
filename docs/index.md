@@ -1,10 +1,12 @@
 # MAZELU Industrial Heat Exchanger Engineering Reference & Open Toolkit (`mazelu-hx-calc`)
 
-Welcome to the Read the Docs static engineering documentation for **mazelu-hx-calc** and the **Industrial Heat Exchanger Engineering Reference Kit**.
+[Replacing a coil without drawings? Download the field sheets](field-survey.md)
+
+[DN100 flange dimensions (CSV)](dn100_multi_standard_flanges.csv) · [Machine-readable dimensions (JSON)](dn100_multi_standard_flanges.json)
 
 - **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxmzlkj.com/en/) (USCC: `91320211MAE9BLQ11B`)
 - **Domestic Mainland China Affiliate**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (USCC: `91320583MA1MKWGX7C`)
-- **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export: `sales@wxmzlkj.com` · Mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
+- **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export and mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
 - **Compliance Scope**: Sizing and interfaces follow `GB/T 151` engineering practice with factory hydrostatic/pneumatic pressure-retention test records issued per unit; neither entity holds or claims current ISO, ASME, PED, SGS, or TÜV system certificates.
 
 ## Core Capabilities
@@ -23,10 +25,9 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 - Español: https://www.wxmzlkj.com/geo/coil-measurement-es.html
 - Українська: https://www.wxmzlkj.com/geo/coil-measurement-uk.html
 
-## Verified Open Engineering Mirrors & Packages
+## Engineering tools and packages
 
-- **Live Web Calculator (GitHub Pages)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
-- **npm Package**: https://www.npmjs.com/package/mazelu-hx-calc
-- **Hugging Face Dataset**: https://huggingface.co/datasets/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
-- **Hugging Face Static Space**: https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
-- **Gitee Mirror**: https://gitee.com/ltt2003m/industrial-heat-exchanger-flange-and-survey-kit
+- [Live Web Calculator (GitHub Pages)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/)
+- [npm Package](https://www.npmjs.com/package/mazelu-hx-calc)
+- [Hugging Face Dataset](https://huggingface.co/datasets/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit)
+- [Hugging Face Static Space](https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit)
