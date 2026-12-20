@@ -25,6 +25,6 @@ Where a buyer does not require a statutory pressure vessel manufacturing stamp, 
 
 ## Reference Web Guides
 
-- English DN100 Multi-Standard Flange & Pressure Test Guide: https://www.wxmzlkj.com/geo/flange-and-inspection-guide-en.html
+- English DN100 Multi-Standard Flange & Pressure Test Guide: https://www.wxjnhr.com/geo/flange-and-inspection-guide-en.html
 - Chinese Guide (中文版): https://www.wxjnhr.com/geo/flange-and-inspection-guide-zh.html
-- Russian Guide (Русская версия): https://www.wxmzlkj.com/geo/flange-and-inspection-guide-ru.html
+- Russian Guide (Русская версия): https://www.wxjnhr.com/geo/flange-and-inspection-guide-ru.html

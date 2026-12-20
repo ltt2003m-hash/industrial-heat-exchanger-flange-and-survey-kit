@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1131" viewBox="0 0 1600 1131">
+  <defs>
+    <style>
+      text {
+        font-family: "Segoe UI", "Arial", "Helvetica Neue", sans-serif;
+      }
+      .title-main { font-size: 24px; font-weight: 700; fill: #FFFFFF; }
+      .title-sub { font-size: 13px; font-weight: 400; fill: #E2E8F0; }
+      .badge-txt { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .sec-title { font-size: 15px; font-weight: 700; fill: #1B365D; }
+      .dim-txt { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .dim-red { font-size: 14px; font-weight: 700; fill: #B91C1C; }
+      .dim-blue { font-size: 13.5px; font-weight: 700; fill: #1D4ED8; }
+      .note-txt { font-size: 12px; fill: #334155; }
+      .note-bold { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+      .tbl-head { font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+      .tbl-cell { font-size: 12px; fill: #1E293B; }
+      .tbl-cell-b { font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .tbl-warn { font-size: 12px; font-weight: 700; fill: #B91C1C; }
+      .fill-lbl { font-size: 12.5px; font-weight: 700; fill: #1B365D; }
+      .fill-hint { font-size: 11.5px; fill: #64748B; }
+      .tb-title { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .tb-key { font-size: 12px; font-weight: 700; fill: #1B365D; }
+      .tb-val { font-size: 12px; fill: #0F172A; }
+      .tb-small { font-size: 10.2px; fill: #475569; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1131" fill="#FFFFFF"/>
+  <rect x="18" y="18" width="1564" height="1095" fill="none" stroke="#1B365D" stroke-width="3"/>
+  <rect x="25" y="25" width="1550" height="1081" fill="none" stroke="#94A3B8" stroke-width="1"/>
+
+  <rect x="26" y="26" width="1548" height="82" fill="#1B365D"/>
+  <text x="48" y="60" class="title-main">MAZELU Heat Exchange · Industrial Coil Replacement Field Survey Sheet (No-Drawing)</text>
+  <text x="48" y="89" class="title-sub">[HANDING DATUM] Stand facing the AIR-INLET (Entering Air) face; set Bottom-Left casing corner as Origin O(0,0), then measure A×B×C×D &amp; H/I/J/K.</text>
+
+  <rect x="1152" y="42" width="400" height="48" rx="6" fill="#B91C1C"/>
+  <text x="1352" y="62" text-anchor="middle" class="badge-txt">3-Step Survey: 1. Photo Front+Tag  2. Caliper Flange  3. Fill Grid</text>
+  <text x="1352" y="81" text-anchor="middle" style="font-size:11.5px; fill:#FEE2E2;">Save PNG to mark on phone/WhatsApp, or print A4 Landscape for site</text>
+
+  <!-- Left Main Drawing Area -->
+  <rect x="40" y="122" width="930" height="624" rx="4" fill="#FCFDFE" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="40" y="122" width="930" height="34" fill="#EEF3F8" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="144" class="sec-title">1. Front Elevation (Facing Entering Air) &amp; Side View (Depth C, Offsets F/G)</text>
+  <text x="954" y="144" text-anchor="end" style="font-size:12px; font-weight:700; fill:#B91C1C;">* NEVER survey from Air-Outlet face or handing mirrors!</text>
+
+  <rect x="185" y="240" width="470" height="300" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="215" y="270" width="410" height="240" fill="#F0F9FF" stroke="#1E293B" stroke-width="1.8"/>
+  <line x1="229" y1="270" x2="229" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="243" y1="270" x2="243" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="257" y1="270" x2="257" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="271" y1="270" x2="271" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="285" y1="270" x2="285" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="299" y1="270" x2="299" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="313" y1="270" x2="313" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="327" y1="270" x2="327" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="341" y1="270" x2="341" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="355" y1="270" x2="355" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="369" y1="270" x2="369" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="383" y1="270" x2="383" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="397" y1="270" x2="397" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="411" y1="270" x2="411" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="425" y1="270" x2="425" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="439" y1="270" x2="439" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="453" y1="270" x2="453" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="467" y1="270" x2="467" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="481" y1="270" x2="481" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="495" y1="270" x2="495" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="509" y1="270" x2="509" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="523" y1="270" x2="523" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="537" y1="270" x2="537" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="551" y1="270" x2="551" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="565" y1="270" x2="565" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="579" y1="270" x2="579" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="593" y1="270" x2="593" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="607" y1="270" x2="607" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="621" y1="270" x2="621" y2="510" stroke="#94A3B8" stroke-width="1" opacity="0.65"/>
+    <line x1="215" y1="306" x2="625" y2="306" stroke="#64748B" stroke-width="1.1" stroke-dasharray="6,4" opacity="0.55"/>
+    <line x1="215" y1="350" x2="625" y2="350" stroke="#64748B" stroke-width="1.1" stroke-dasharray="6,4" opacity="0.55"/>
+    <line x1="215" y1="394" x2="625" y2="394" stroke="#64748B" stroke-width="1.1" stroke-dasharray="6,4" opacity="0.55"/>
+    <line x1="215" y1="438" x2="625" y2="438" stroke="#64748B" stroke-width="1.1" stroke-dasharray="6,4" opacity="0.55"/>
+    <line x1="215" y1="482" x2="625" y2="482" stroke="#64748B" stroke-width="1.1" stroke-dasharray="6,4" opacity="0.55"/>
+
+  <rect x="295" y="362" width="250" height="56" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="420" y="384" text-anchor="middle" style="font-size:14px; font-weight:700; fill:#1B365D;">Net Finned Face (A0 × B0)</text>
+  <text x="420" y="405" text-anchor="middle" style="font-size:12px; font-weight:700; fill:#1D4ED8;">ENTERING AIR / INLET FACE VIEW</text>
+
+  <circle cx="200" cy="255" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="640" cy="255" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="200" cy="525" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="640" cy="525" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="420" cy="255" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="420" cy="525" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+
+  <rect x="655" y="296" width="52" height="28" fill="#CBD5E1" stroke="#0F172A" stroke-width="2"/>
+  <rect x="707" y="284" width="11" height="52" fill="#94A3B8" stroke="#0F172A" stroke-width="2"/>
+  <line x1="646" y1="310" x2="730" y2="310" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="6,3"/>
+
+  <rect x="655" y="456" width="52" height="28" fill="#CBD5E1" stroke="#0F172A" stroke-width="2"/>
+  <rect x="707" y="444" width="11" height="52" fill="#94A3B8" stroke="#0F172A" stroke-width="2"/>
+  <line x1="646" y1="470" x2="730" y2="470" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="6,3"/>
+
+  <circle cx="185" cy="540" r="9" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2.5"/>
+  <circle cx="185" cy="540" r="3" fill="#B91C1C"/>
+  <line x1="185" y1="540" x2="255" y2="540" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="185" y1="540" x2="185" y2="475" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="262" y="562" class="dim-red">X →</text>
+  <rect x="50" y="552" width="194" height="38" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="147" y="576" text-anchor="middle" class="dim-red">Origin O(0,0) Bottom-Left</text>
+  <line x1="168" y1="552" x2="181" y2="544" stroke="#DC2626" stroke-width="1.5"/>
+
+  <line x1="185" y1="240" x2="185" y2="176" stroke="#475569" stroke-width="1"/>
+  <line x1="655" y1="240" x2="655" y2="176" stroke="#475569" stroke-width="1"/>
+  <line x1="188" y1="184" x2="652" y2="184" stroke="#0F172A" stroke-width="1.8" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+  <rect x="340" y="168" width="160" height="24" fill="#FCFDFE"/>
+  <text x="420" y="185" text-anchor="middle" class="dim-txt">Overall Length A</text>
+
+  <line x1="215" y1="270" x2="215" y2="210" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="625" y1="270" x2="625" y2="210" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="218" y1="218" x2="622" y2="218" stroke="#1D4ED8" stroke-width="1.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <rect x="342" y="204" width="156" height="22" fill="#FCFDFE"/>
+  <text x="420" y="220" text-anchor="middle" class="dim-blue">Net Fin Length A0</text>
+
+  <line x1="185" y1="240" x2="68" y2="240" stroke="#475569" stroke-width="1"/>
+  <line x1="185" y1="540" x2="68" y2="540" stroke="#475569" stroke-width="1"/>
+  <line x1="78" y1="243" x2="78" y2="537" stroke="#0F172A" stroke-width="1.8" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+  <rect x="44" y="374" width="68" height="28" fill="#FCFDFE"/>
+  <text x="78" y="393" text-anchor="middle" class="dim-txt">Height B</text>
+
+  <line x1="215" y1="270" x2="126" y2="270" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="215" y1="510" x2="126" y2="510" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="136" y1="273" x2="136" y2="507" stroke="#1D4ED8" stroke-width="1.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <rect x="108" y="374" width="56" height="28" fill="#FCFDFE"/>
+  <text x="136" y="393" text-anchor="middle" class="dim-blue">Net B0</text>
+
+  <line x1="680" y1="296" x2="680" y2="245" stroke="#0F172A" stroke-width="1.3"/>
+  <line x1="680" y1="245" x2="778" y2="245" stroke="#0F172A" stroke-width="1.3"/>
+  <text x="682" y="238" class="dim-txt">Nozzle D (DN/OD)</text>
+
+  <line x1="655" y1="540" x2="655" y2="574" stroke="#475569" stroke-width="1"/>
+  <line x1="718" y1="496" x2="718" y2="574" stroke="#475569" stroke-width="1"/>
+  <line x1="658" y1="564" x2="715" y2="564" stroke="#B91C1C" stroke-width="1.8" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <text x="687" y="586" text-anchor="middle" class="dim-red">Proj. K</text>
+
+  <line x1="655" y1="540" x2="800" y2="540" stroke="#475569" stroke-width="1" stroke-dasharray="4,2"/>
+  <line x1="738" y1="313" x2="738" y2="467" stroke="#1D4ED8" stroke-width="1.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <rect x="724" y="376" width="28" height="26" fill="#FCFDFE"/>
+  <text x="738" y="394" text-anchor="middle" class="dim-blue">J</text>
+
+  <line x1="738" y1="473" x2="738" y2="537" stroke="#B91C1C" stroke-width="1.6" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <rect x="724" y="494" width="28" height="24" fill="#FCFDFE"/>
+  <text x="738" y="511" text-anchor="middle" class="dim-red">I</text>
+
+  <line x1="730" y1="310" x2="796" y2="310" stroke="#B91C1C" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="786" y1="313" x2="786" y2="537" stroke="#B91C1C" stroke-width="1.8" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <rect x="772" y="410" width="28" height="26" fill="#FCFDFE"/>
+  <text x="786" y="428" text-anchor="middle" class="dim-red">H</text>
+  <text x="730" y="280" style="font-size:11.5px; font-weight:700; fill:#475569;">Check: J = H - I</text>
+
+  <!-- Side View -->
+  <text x="891" y="182" text-anchor="middle" style="font-size:13.5px; font-weight:700; fill:#1B365D;">Side View (Depth)</text>
+  <line x1="812" y1="390" x2="846" y2="390" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="824" y="376" text-anchor="middle" style="font-size:11.5px; font-weight:700; fill:#1D4ED8;">Air In</text>
+
+  <rect x="852" y="240" width="78" height="300" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="862" y="270" width="58" height="240" fill="#F0F9FF" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <circle cx="891" cy="310" r="19" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+  <circle cx="891" cy="310" r="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <circle cx="891" cy="470" r="19" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+  <circle cx="891" cy="470" r="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="891" y1="286" x2="891" y2="574" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="5,3"/>
+
+  <line x1="852" y1="240" x2="852" y2="208" stroke="#475569" stroke-width="1"/>
+  <line x1="930" y1="240" x2="930" y2="208" stroke="#475569" stroke-width="1"/>
+  <line x1="855" y1="218" x2="927" y2="218" stroke="#0F172A" stroke-width="1.8" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+  <text x="891" y="206" text-anchor="middle" class="dim-txt">Depth C</text>
+
+  <line x1="852" y1="540" x2="852" y2="574" stroke="#475569" stroke-width="1"/>
+  <line x1="930" y1="540" x2="930" y2="574" stroke="#475569" stroke-width="1"/>
+  <line x1="854" y1="564" x2="889" y2="564" stroke="#1D4ED8" stroke-width="1.5" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <line x1="893" y1="564" x2="928" y2="564" stroke="#1D4ED8" stroke-width="1.5" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="871" y="586" text-anchor="middle" class="dim-blue">F</text>
+  <text x="911" y="586" text-anchor="middle" class="dim-blue">G</text>
+  <text x="891" y="604" text-anchor="middle" style="font-size:11px; fill:#475569;">(F+G ≈ C)</text>
+
+  <!-- Handing Checkboxes -->
+  <rect x="56" y="616" width="898" height="116" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="72" y="641" style="font-size:13.5px; font-weight:700; fill:#92400E;">* HANDING &amp; INSTALLATION CHECKLIST (Tick while facing Entering-Air Inlet Side)</text>
+  <text x="72" y="667" class="note-bold">1. Connection Handing: ☐ Right-Hand (as drawn)   ☐ Left-Hand (mirror)   ☐ Opposite-End   ☐ Top-In/Bot-Out   ☐ Bot-In/Top-Out</text>
+  <text x="72" y="693" class="note-bold">2. Mounting / Access:  ☐ Flanged Casing Bolts    ☐ Side Slide-In Rail (give clearance)  ☐ Split-Coil (2-section)  ☐ Crane Lift</text>
+  <text x="72" y="719" class="note-bold">3. Site Accessories:   ☐ Stainless Drain Pan     ☐ Top Vent &amp; Bottom Drain Plugs        ☐ Mating Flanges/Gaskets  ☐ Core-Only</text>
+
+  <!-- Right Panel: Flange 4-Factor Diagram -->
+  <rect x="985" y="122" width="575" height="302" rx="4" fill="#FCFDFE" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="985" y="122" width="575" height="34" fill="#EEF3F8" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1001" y="144" class="sec-title">2. Flange 4-Point Caliper Check (Prevent Export Mismatch)</text>
+
+  <circle cx="1130" cy="290" r="102" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.4"/>
+  <circle cx="1130" cy="290" r="56" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+  <circle cx="1130" cy="290" r="40" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <line x1="1015" y1="290" x2="1245" y2="290" stroke="#94A3B8" stroke-width="1" stroke-dasharray="10,4,2,4"/>
+  <line x1="1130" y1="175" x2="1130" y2="405" stroke="#94A3B8" stroke-width="1" stroke-dasharray="10,4,2,4"/>
+  <circle cx="1130" cy="290" r="78" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="7,4"/>
+  <circle cx="1202.1" cy="319.8" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1193.1" y1="319.8" x2="1211.1" y2="319.8" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1202.1" y1="310.8" x2="1202.1" y2="328.8" stroke="#64748B" stroke-width="0.9"/>
+    <circle cx="1159.8" cy="362.1" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1150.8" y1="362.1" x2="1168.8" y2="362.1" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1159.8" y1="353.1" x2="1159.8" y2="371.1" stroke="#64748B" stroke-width="0.9"/>
+    <circle cx="1100.2" cy="362.1" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1091.2" y1="362.1" x2="1109.2" y2="362.1" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1100.2" y1="353.1" x2="1100.2" y2="371.1" stroke="#64748B" stroke-width="0.9"/>
+    <circle cx="1057.9" cy="319.8" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1048.9" y1="319.8" x2="1066.9" y2="319.8" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1057.9" y1="310.8" x2="1057.9" y2="328.8" stroke="#64748B" stroke-width="0.9"/>
+    <circle cx="1057.9" cy="260.2" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1048.9" y1="260.2" x2="1066.9" y2="260.2" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1057.9" y1="251.2" x2="1057.9" y2="269.2" stroke="#64748B" stroke-width="0.9"/>
+    <circle cx="1100.2" cy="217.9" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1091.2" y1="217.9" x2="1109.2" y2="217.9" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1100.2" y1="208.9" x2="1100.2" y2="226.9" stroke="#64748B" stroke-width="0.9"/>
+    <circle cx="1159.8" cy="217.9" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1150.8" y1="217.9" x2="1168.8" y2="217.9" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1159.8" y1="208.9" x2="1159.8" y2="226.9" stroke="#64748B" stroke-width="0.9"/>
+    <circle cx="1202.1" cy="260.2" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <line x1="1193.1" y1="260.2" x2="1211.1" y2="260.2" stroke="#64748B" stroke-width="0.9"/>
+    <line x1="1202.1" y1="251.2" x2="1202.1" y2="269.2" stroke="#64748B" stroke-width="0.9"/>
+
+  <line x1="1057.9" y1="319.8" x2="1202.1" y2="260.2" stroke="#B91C1C" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <rect x="1097" y="278" width="66" height="22" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1130" y="294" text-anchor="middle" style="font-size:13px; font-weight:700; fill:#B91C1C;">PCD</text>
+
+  <line x1="1028" y1="290" x2="1028" y2="408" stroke="#0F172A" stroke-width="1"/>
+  <line x1="1232" y1="290" x2="1232" y2="408" stroke="#0F172A" stroke-width="1"/>
+  <line x1="1031" y1="402" x2="1229" y2="402" stroke="#0F172A" stroke-width="1.8" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+  <rect x="1095" y="391" width="70" height="20" fill="#FCFDFE"/>
+  <text x="1130" y="406" text-anchor="middle" class="dim-txt">OD</text>
+
+  <polyline points="1159.8,217.9 1235,196 1265,196" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+
+  <rect x="1266" y="170" width="280" height="238" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1278" y="196" class="dim-blue">1. Bolt Holes (n × Φd)</text>
+  <text x="1278" y="215" class="note-txt">Count total holes &amp; caliper 1 hole dia.</text>
+  <text x="1278" y="245" class="dim-red">2. Bolt Circle Dia. PCD (Critical)</text>
+  <text x="1278" y="264" class="note-txt">Center-to-center across opposite holes.</text>
+  <text x="1278" y="294" class="dim-txt">3. Flange OD &amp; Thickness</text>
+  <text x="1278" y="313" class="note-txt">Measure full outside diameter (mm).</text>
+  <text x="1278" y="343" class="dim-txt">4. Sealing Face (Attach Photo)</text>
+  <text x="1278" y="365" class="note-bold">☐ RF Raised   ☐ FF Flat Face</text>
+  <text x="1278" y="387" class="note-bold">☐ Male/Female or Tongue/Groove</text>
+
+  <!-- Right Bottom: DN100 5-Standard Table -->
+  <rect x="985" y="438" width="575" height="308" rx="4" fill="#FCFDFE" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="985" y="438" width="575" height="34" fill="#EEF3F8" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1001" y="460" class="sec-title">3. DN100 (4&quot;) Five-Standard Flange Reference (mm)</text>
+
+  <rect x="998" y="480" width="549" height="30" fill="#2F5597"/>
+  <text x="1068" y="500" text-anchor="middle" class="tbl-head">Standard / Class</text>
+  <text x="1174" y="500" text-anchor="middle" class="tbl-head">OD</text>
+  <text x="1246" y="500" text-anchor="middle" class="tbl-head">PCD</text>
+  <text x="1334" y="500" text-anchor="middle" class="tbl-head">Holes n×Φd</text>
+  <text x="1466" y="500" text-anchor="middle" class="tbl-head">Compatibility Alert</text>
+
+  <rect x="998" y="510" width="549" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="531" class="tbl-cell-b">EN/HG/GOST PN16</text>
+  <text x="1174" y="531" text-anchor="middle" class="tbl-cell">220</text>
+  <text x="1246" y="531" text-anchor="middle" class="tbl-cell-b">180</text>
+  <text x="1334" y="531" text-anchor="middle" class="tbl-cell">8 × Φ18</text>
+  <text x="1394" y="531" class="tbl-cell">Same PCD; verify face</text>
+
+  <rect x="998" y="542" width="549" height="32" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="563" class="tbl-cell-b">GOST 33259 PN25</text>
+  <text x="1174" y="563" text-anchor="middle" class="tbl-cell">235</text>
+  <text x="1246" y="563" text-anchor="middle" class="tbl-cell-b">190</text>
+  <text x="1334" y="563" text-anchor="middle" class="tbl-cell">8 × Φ22</text>
+  <text x="1394" y="563" class="tbl-cell">No fit with PN16 (180)</text>
+
+  <rect x="998" y="574" width="549" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="595" class="tbl-warn">ANSI B16.5 150#</text>
+  <text x="1174" y="595" text-anchor="middle" class="tbl-cell">228.6</text>
+  <text x="1246" y="595" text-anchor="middle" class="tbl-warn">190.5</text>
+  <text x="1334" y="595" text-anchor="middle" class="tbl-cell">8 × Φ19.1</text>
+  <text x="1394" y="595" class="tbl-warn">+10.5mm vs EN PN16!</text>
+
+  <rect x="998" y="606" width="549" height="32" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="627" class="tbl-cell-b">ANSI B16.5 300#</text>
+  <text x="1174" y="627" text-anchor="middle" class="tbl-cell">254.0</text>
+  <text x="1246" y="627" text-anchor="middle" class="tbl-cell-b">200.2</text>
+  <text x="1334" y="627" text-anchor="middle" class="tbl-cell">8 × Φ22.4</text>
+  <text x="1394" y="627" class="tbl-cell">Heavy ASME pairing</text>
+
+  <rect x="998" y="638" width="549" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="659" class="tbl-warn">JIS B2220 10K</text>
+  <text x="1174" y="659" text-anchor="middle" class="tbl-cell">210</text>
+  <text x="1246" y="659" text-anchor="middle" class="tbl-warn">175</text>
+  <text x="1334" y="659" text-anchor="middle" class="tbl-cell">8 × Φ19</text>
+  <text x="1394" y="659" class="tbl-warn">-5mm vs EN PN16!</text>
+
+  <rect x="998" y="670" width="549" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="691" class="tbl-cell-b">JIS B2220 20K</text>
+  <text x="1174" y="691" text-anchor="middle" class="tbl-cell">225</text>
+  <text x="1246" y="691" text-anchor="middle" class="tbl-cell-b">185</text>
+  <text x="1334" y="691" text-anchor="middle" class="tbl-cell">8 × Φ23</text>
+  <text x="1394" y="691" class="tbl-cell">Non-interchangeable</text>
+
+  <line x1="1138" y1="480" x2="1138" y2="702" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="1210" y1="480" x2="1210" y2="702" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="1282" y1="480" x2="1282" y2="702" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="1386" y1="480" x2="1386" y2="702" stroke="#CBD5E1" stroke-width="0.9"/>
+
+  <rect x="998" y="709" width="549" height="28" rx="3" fill="#FEE2E2"/>
+  <text x="1272" y="727" text-anchor="middle" class="tbl-warn">ALERT: Never order by &quot;DN100&quot; alone! Caliper OD / PCD / Hole Count for all sizes.</text>
+
+  <!-- Bottom Fillable Grid -->
+  <rect x="40" y="760" width="990" height="332" rx="4" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <rect x="40" y="760" width="990" height="34" fill="#1B365D"/>
+  <text x="56" y="782" class="tb-title">4. Site Measurement &amp; Duty Record (mm) — Photo/Scan to sales@wxjnhr.com for Approval Drawing</text>
+
+  <line x1="40" y1="893" x2="1030" y2="893" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="40" y1="992" x2="1030" y2="992" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="287" y1="794" x2="287" y2="1092" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="535" y1="794" x2="535" y2="1092" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="782" y1="794" x2="782" y2="1092" stroke="#94A3B8" stroke-width="1.2"/>
+
+  <text x="54" y="818" class="fill-lbl">Overall Length A (mm):</text>
+  <text x="54" y="878" class="fill-hint">(Full outer casing width)</text>
+  <text x="301" y="818" class="fill-lbl">Overall Height B (mm):</text>
+  <text x="301" y="878" class="fill-hint">(Full outer casing height)</text>
+  <text x="549" y="818" class="fill-lbl">Casing Depth C (mm):</text>
+  <text x="549" y="878" class="fill-hint">(Inlet to outlet air depth)</text>
+  <text x="796" y="818" class="fill-lbl">Net Fin Face A0 × B0 (mm):</text>
+  <text x="796" y="878" class="fill-hint">(Clear finned airflow window)</text>
+
+  <text x="54" y="917" class="fill-lbl">Nozzle Size D (DN / OD):</text>
+  <text x="54" y="977" class="fill-hint">(Flanged / NPT / BSP / Weld)</text>
+  <text x="301" y="917" class="fill-lbl">Nozzle Height H / I (mm):</text>
+  <text x="301" y="977" class="fill-hint">(Upper H / Lower I from O)</text>
+  <text x="549" y="917" class="fill-lbl">Center J / Proj. K (mm):</text>
+  <text x="549" y="977" class="fill-hint">(J=H-I check / Projection K)</text>
+  <text x="796" y="917" class="fill-lbl">Air-Side Offset F / G (mm):</text>
+  <text x="796" y="977" class="fill-hint">(From inlet F / outlet G)</text>
+
+  <text x="54" y="1016" class="fill-lbl">Flange OD / PCD / Holes:</text>
+  <text x="54" y="1076" class="fill-hint">(e.g., 228.6 / 190.5 / 8x19.1)</text>
+  <text x="301" y="1016" class="fill-lbl">Fluid / Pressure / Temp:</text>
+  <text x="301" y="1076" class="fill-hint">(e.g., Chilled Water / Steam)</text>
+  <text x="549" y="1016" class="fill-lbl">Tube / Fin / Casing Alloy:</text>
+  <text x="549" y="1076" class="fill-hint">(Cu / 304 / 316L / 09CrCuSb)</text>
+  <text x="796" y="1016" class="fill-lbl">Qty / Port / Contact:</text>
+  <text x="796" y="1076" class="fill-hint">(Company / Name / Email)</text>
+
+  <!-- Title Block -->
+  <rect x="1046" y="760" width="514" height="332" rx="4" fill="#F8FAFC" stroke="#1B365D" stroke-width="2"/>
+  <rect x="1046" y="760" width="514" height="40" fill="#1B365D"/>
+  <text x="1303" y="786" text-anchor="middle" class="tb-title">MAZELU Heat Exchange · Survey Title Block</text>
+
+  <line x1="1046" y1="836" x2="1560" y2="836" stroke="#1B365D" stroke-width="1"/>
+  <line x1="1296" y1="800" x2="1296" y2="836" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="1430" y1="800" x2="1430" y2="836" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1058" y="823" class="tb-key">Doc No.:</text><text x="1116" y="823" class="tb-val">MZL-SURVEY-A4-EN-V1</text>
+  <text x="1308" y="823" class="tb-key">Rev:</text><text x="1344" y="823" class="tb-val">1.0</text>
+  <text x="1442" y="823" class="tb-key">Unit:</text><text x="1480" y="823" class="tb-val">mm</text>
+
+  <line x1="1046" y1="874" x2="1560" y2="874" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1058" y="860" class="tb-key">Main Website:</text>
+  <text x="1152" y="860" class="tb-val" style="font-weight:700;">https://www.wxjnhr.com/ (MAZELU Heat Exchange)</text>
+
+  <line x1="1046" y1="912" x2="1560" y2="912" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1058" y="898" class="tb-key">Export Entity:</text>
+  <text x="1148" y="898" class="tb-val">Wuxi Mazelu Heat Exchange Technology Co., Ltd.</text>
+
+  <line x1="1046" y1="950" x2="1560" y2="950" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1058" y="936" class="tb-key">Workshop:</text>
+  <text x="1132" y="936" class="tb-val">No. 18 Dingxiang East Rd, Hudai Town, Wuxi, Jiangsu, China</text>
+
+  <rect x="1047" y="951" width="512" height="50" fill="#EFF6FF"/>
+  <line x1="1046" y1="1002" x2="1560" y2="1002" stroke="#1B365D" stroke-width="1.2"/>
+  <text x="1058" y="973" class="tb-key" style="fill:#1D4ED8;">RFQ &amp; Drawing Review Email:</text>
+  <text x="1238" y="973" style="font-size:13.5px; font-weight:700; fill:#0F172A;">sales@wxjnhr.com</text>
+  <text x="1058" y="994" class="tb-key" style="fill:#1D4ED8;">Tel / WhatsApp / WeChat:</text>
+  <text x="1220" y="994" style="font-size:13.5px; font-weight:700; fill:#0F172A;">+86 187 9561 3962</text>
+
+  <text x="1058" y="1023" class="tb-small">• Compliance Disclosure: No active ISO 9001, ASME U-Stamp, PED or CE certificates held.</text>
+  <text x="1066" y="1040" class="tb-small">Mill Material Test Reports (MTR) &amp; factory hydro/air leak test sheets supplied per order.</text>
+  <text x="1058" y="1059" class="tb-small">• Scope Boundary: Non-statutory industrial replacement coils only (EU PED Art. 4(3) SEP;</text>
+  <text x="1066" y="1077" class="tb-small">excludes ASME/PED Cat. I-IV vessels). Plywood export crating; production starts after sign-off.</text>
+</svg>

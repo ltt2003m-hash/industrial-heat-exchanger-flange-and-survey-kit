@@ -2,9 +2,9 @@
 
 Welcome to the Read the Docs static engineering documentation for **mazelu-hx-calc** and the **Industrial Heat Exchanger Engineering Reference Kit**.
 
-- **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxmzlkj.com/en/) (USCC: `91320211MAE9BLQ11B`)
+- **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxjnhr.com/en/) (USCC: `91320211MAE9BLQ11B`)
 - **Domestic Mainland China Affiliate**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (USCC: `91320583MA1MKWGX7C`)
-- **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export: `sales@wxmzlkj.com` · Mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
+- **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export: `sales@wxjnhr.com` · Mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
 - **Compliance Scope**: Sizing and interfaces follow `GB/T 151` engineering practice with factory hydrostatic/pneumatic pressure-retention test records issued per unit; neither entity holds or claims current ISO, ASME, PED, SGS, or TÜV system certificates.
 
 ## Core Capabilities
@@ -16,12 +16,12 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 
 ## Printable Multilingual Field Measurement Sheets
 
-- English: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
+- English: https://www.wxjnhr.com/geo/coil-measurement-sheet.html
 - 中文: https://www.wxjnhr.com/geo/coil-measurement-zh.html
-- Русский: https://www.wxmzlkj.com/geo/coil-measurement-ru.html
-- Tiếng Việt: https://www.wxmzlkj.com/geo/coil-measurement-vi.html
-- Español: https://www.wxmzlkj.com/geo/coil-measurement-es.html
-- Українська: https://www.wxmzlkj.com/geo/coil-measurement-uk.html
+- Русский: https://www.wxjnhr.com/geo/coil-measurement-ru.html
+- Tiếng Việt: https://www.wxjnhr.com/geo/coil-measurement-vi.html
+- Español: https://www.wxjnhr.com/geo/coil-measurement-es.html
+- Українська: https://www.wxjnhr.com/geo/coil-measurement-uk.html
 
 ## Verified Open Engineering Mirrors & Packages
 

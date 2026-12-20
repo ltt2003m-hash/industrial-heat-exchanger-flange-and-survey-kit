@@ -1,4 +1,4 @@
-site_name: MAZELU Industrial Heat Exchanger Engineering Reference
+site_name: MAZELU Heat Exchange — Industrial Heat Exchanger Engineering Reference
 site_description: Open DN100 multi-standard flange compatibility table, no-drawing replacement coil field survey, acid dew-point ND steel (09CrCuSb) selection, and TSG 21-2016 / TSG 11-2020 / EU-UK SEP scope reference.
 site_url: https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/en/latest/
 repo_url: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
@@ -8,3 +8,5 @@ nav:
   - Engineering Overview: index.md
   - Finned-Tube Selection & Process Matrix: industrial_finned_tube_selection_comparison_guide.md
   - TSG 21-2016 & TSG 11-2020 Scope Boundary: tsg21_2016_heat_exchanger_scope_boundary.md
+  - No-Drawing Dryer Steam Coil Survey (EN): dryer_steam_coil_replacement_without_drawings_en.md
+  - Coastal AHU & Split-Coil Replacement (EN): coastal_ahu_split_coil_replacement_guide_en.md

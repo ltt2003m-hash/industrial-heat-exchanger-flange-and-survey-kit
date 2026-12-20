@@ -1,0 +1,36 @@
+# Coastal AHU Chilled-Water & Split-Coil Replacement Guide (Salt-Spray Corrosion, Face Velocity & Export Compliance)
+
+> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd., USCC `91320211MAE9BLQ11B` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Wuxi, Jiangsu, China | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-20**.
+
+HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commercial Air Handling Units (AHUs) in coastal or tropical salt-spray climates (e.g., Singapore, Caribbean, Australia, UK, Middle East) face three recurring retrofit challenges:
+1. **Accelerated aluminium-fin galvanic corrosion** under chloride-laden intake air;
+2. **Tight mechanical-room doorways and elevators** preventing single-piece replacement of wide AHU coils;
+3. **Condensate carryover or fan overload** when replacement coils keep the outer frame but change fin density or row count.
+
+---
+
+## 1. Key Engineering Checks Before Ordering an AHU Replacement Coil
+
+| Check Parameter | Target / Field Boundary | Risk If Ignored |
+| :--- | :--- | :--- |
+| **Air Face Velocity (`vf`)** | Keep **≤ 2.6–2.8 m/s** for chilled-water dehumidification coils | Above `2.8–3.0 m/s`, condensate blows off fins into downstream ductwork without mist eliminators |
+| **Tube & Fin Corrosion Pairing** | Copper tube + **Copper fin** (eliminates Cu-Al galvanic couple), **316L stainless steel**, or coated fins + `304/316L` casing & drain pan | Bare aluminium fins on copper tubes crumble within 18–36 months in coastal salt spray |
+| **Split-Coil (2-Section) Retrofit** | Divide oversized coils into upper/lower or left/right bolted modules with intermediate drain pan & site-accessible headers | Avoids crane permits and demolishing plant-room walls during hotel/building retrofits |
+| **Existing Fan Static Pressure** | Verify clean air-side ΔP ≤ remaining fan ESP at actual site airflow | Adding extra rows or tighter FPI starves airflow and lowers cooling capacity |
+| **Export Flange / Thread Match** | Caliper actual `OD`, `PCD`, `n × Φd` (`ANSI 150#` vs `EN PN16` vs `JIS 10K`) or verify `BSP` / `NPT` threads | 5–10.5 mm PCD mismatch halts weekend AHU changeouts |
+
+---
+
+## 2. Download Auto-Calc AHU & Split-Coil Retrofit Tools
+
+- **Live Auto-Calc Sizing, Face-Velocity & DN100 Flange Workbook (`.xlsx`)**: [mazelu-hx-selection-and-replacement-workbook-en.xlsx](downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx) (4 sheets, 13 native Excel formulas, zero macros)
+- **No-Drawing Field Survey Sheet with Split-Coil Checkbox**: [High-Res PNG (2400px)](downloads/mazelu-coil-measurement-diagram-en.png) · [Printable A4 PDF](downloads/mazelu-coil-measurement-sheet-a4-en.pdf) · [Vector SVG](downloads/mazelu-coil-measurement-diagram-en.svg)
+
+---
+
+## 3. Non-Statutory Export Scope & QA Documentation (MAZELU Heat Exchange)
+
+- **Workshop Verification**: [Wuxi Hudai Workshop Photos](https://www.wxjnhr.com/factory.html) · [Public Trust & Entity Ledger](https://www.wxjnhr.com/en/trust.html) · [Open Supply Hub `CN2026350XWG1S6`](https://opensupplyhub.org/production-locations/CN2026350XWG1S6)
+- **Packaging & Inspection**: ISPM-free export plywood crating; mill Material Test Reports (MTR) and unit factory hydrostatic/pneumatic leak test records supplied per shipment.
+- **Compliance Transparency**: No active ISO 9001, ASME U-Stamp, PED, or CE certificates are held. EU/UK deliveries apply strictly to chilled-water/hot-water/low-pressure air coils falling inside **PED 2014/68/EU Article 4(3) SEP** (or UK PESR 2016 Reg. 8 SEP), supplied without CE/UKCA pressure-vessel marking. Production commences only after buyer sign-off on MAZELU approval CAD drawings.
+- **Direct Engineering RFQ**: **`sales@wxjnhr.com`** | Tel / WhatsApp: **`+86 187 9561 3962`**

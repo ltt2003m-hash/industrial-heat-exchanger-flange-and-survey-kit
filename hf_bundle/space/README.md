@@ -10,7 +10,7 @@ license: mit
 
 # Finned-Coil Preliminary Sizing, DN100 Flange Checker & Regulatory Scope Helper
 
-Zero-dependency interactive static engineering tool and server-readable specification reference published by **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** (`https://www.wxmzlkj.com/about/entity-profile.html`, USCC `91320211MAE9BLQ11B`, family heat-exchanger manufacturing since 2009; shared Wuxi Hudai workshop with domestic Mainland China affiliate **Kunshan Mazelu Machinery Technology Co., Ltd.**, `https://www.wxjnhr.com/`).
+Zero-dependency interactive static engineering tool and server-readable specification reference published by **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** (`https://www.wxjnhr.com/about/entity-profile.html`, USCC `91320211MAE9BLQ11B`, family heat-exchanger manufacturing since 2009; shared Wuxi Hudai workshop with domestic Mainland China affiliate **Kunshan Mazelu Machinery Technology Co., Ltd.**, `https://www.wxjnhr.com/`).
 
 ## DN100 (4" / 100A) Multi-Standard Flange Reference Matrix
 
@@ -33,9 +33,9 @@ Zero-dependency interactive static engineering tool and server-readable specific
 
 ## Engineering Resources
 
-- **Official Export Site**: https://www.wxmzlkj.com/
-- **No-Drawing 4-Group Field Measurement Sheet**: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
+- **Official Export Site**: https://www.wxjnhr.com/
+- **No-Drawing 4-Group Field Measurement Sheet**: https://www.wxjnhr.com/geo/coil-measurement-sheet.html
 - **GitHub Repository**: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - **Live GitHub Pages Mirror**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
 - **npm Package**: https://www.npmjs.com/package/mazelu-hx-calc
-- **Engineering Contact (Export)**: `sales@wxmzlkj.com` | `+86 187 9561 3962` (manufactured in Wuxi, Jiangsu, China `CN`; no current ISO, ASME, PED, SGS, or TÜV system certificates are held or claimed)
+- **Engineering Contact (Export)**: `sales@wxjnhr.com` | `+86 187 9561 3962` (manufactured in Wuxi, Jiangsu, China `CN`; no current ISO, ASME, PED, SGS, or TÜV system certificates are held or claimed)

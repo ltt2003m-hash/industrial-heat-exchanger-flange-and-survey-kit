@@ -4,8 +4,8 @@
 
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
 
-Maintained by the engineering team behind **MAZELU** (family industrial heat-exchanger workshop in Wuxi, Jiangsu, China since 2009):
-- **International / Export Entity**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxmzlkj.com/en/) (无锡玛泽路换热科技有限公司, USCC: `91320211MAE9BLQ11B`)
+Maintained by the engineering team behind **MAZELU Heat Exchange** (Brand Main Website: https://www.wxjnhr.com/ | Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China) (family industrial heat-exchanger workshop in Wuxi, Jiangsu, China since 2009):
+- **International / Export Entity**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxjnhr.com/en/) (无锡玛泽路换热科技有限公司, USCC: `91320211MAE9BLQ11B`)
 - **Domestic Mainland China Entity**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`)
 
 ### Open Multi-Platform Mirrors & Interactive Tools (7-Source Verified Ecosystem)
@@ -16,6 +16,28 @@ Maintained by the engineering team behind **MAZELU** (family industrial heat-exc
 - **Hugging Face Interactive Space**: https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - **Gitee Mirror (Mainland China)**: https://gitee.com/ltt2003m/industrial-heat-exchanger-flange-and-survey-kit
 - **GitHub Release & Source**: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/releases/tag/v0.1.0
+
+---
+
+## 0. Downloadable Bilingual Engineering Kit (`kit-2026-12-20` · Zero Macros)
+
+Direct downloads hosted on GitHub Pages (`https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/`) and official GitHub Release `kit-2026-12-20`:
+
+| Engineering Asset | Language | Format | Direct Download |
+| :--- | :---: | :---: | :--- |
+| **Auto-Calc Industrial Coil Sizing, Face Velocity, DN100 Flange & SEP Workbook** | EN | `.xlsx` (4 sheets, 13 native formulas) | [`mazelu-hx-selection-and-replacement-workbook-en.xlsx`](docs/downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx) |
+| **工业换热器选型、空冷管束与无图替换自动校核工作簿** | ZH | `.xlsx` (5 sheets, 21 native formulas) | [`mazelu-hx-selection-and-replacement-workbook-zh.xlsx`](docs/downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx) |
+| **No-Drawing Replacement Coil Field Survey Sheet (`MZL-SURVEY-A4-EN-V1`)** | EN | `PNG (2400px)` / `A4 PDF` / `SVG` | [PNG](docs/downloads/mazelu-coil-measurement-diagram-en.png) · [A4 PDF](docs/downloads/mazelu-coil-measurement-sheet-a4-en.pdf) · [SVG](docs/downloads/mazelu-coil-measurement-diagram-en.svg) |
+| **工业翅片盘管/表冷器无图替换现场测绘模板图（`MZL-SURVEY-A4-ZH-V1`）** | ZH | `PNG (2400px)` / `A4 PDF` / `SVG` | [PNG](docs/downloads/mazelu-coil-measurement-diagram-zh.png) · [A4 PDF](docs/downloads/mazelu-coil-measurement-sheet-a4-zh.pdf) · [SVG](docs/downloads/mazelu-coil-measurement-diagram-zh.svg) |
+
+![MAZELU Heat Exchange No-Drawing Replacement Coil Field Survey Diagram (EN)](docs/downloads/mazelu-coil-measurement-diagram-en.png)
+
+### Field Retrofit Engineering Guides (New 2026-12-20)
+- **Industrial Dryer Steam Coil Replacement Without OEM Drawings**: [`docs/dryer_steam_coil_replacement_without_drawings_en.md`](docs/dryer_steam_coil_replacement_without_drawings_en.md)
+- **Coastal AHU Chilled-Water & Split-Coil Replacement Guide**: [`docs/coastal_ahu_split_coil_replacement_guide_en.md`](docs/coastal_ahu_split_coil_replacement_guide_en.md)
+- **Workshop Photos & Public Verification Ledger**: [Factory Photos](https://www.wxjnhr.com/factory.html) · [Trust & Compliance Ledger (EN)](https://www.wxjnhr.com/en/trust.html) · [公开核验 (ZH)](https://www.wxjnhr.com/trust.html)
+
+> **Unified Verified Contact**: `sales@wxjnhr.com` (sole active inbox for both domestic & export engineering reviews) · Tel / WhatsApp / WeChat: `+86 187 9561 3962`. No active ISO 9001, ASME U-Stamp, PED, or CE certificates currently held; MTR & unit hydro/air pressure test sheets supplied per order; EU supply limited to PED Art. 4(3) SEP.
 
 ---
 
@@ -36,9 +58,9 @@ Never order replacement industrial heat exchangers by nominal pipe size (`DN100`
 
 - Machine-readable datasets: [`data/dn100_multi_standard_flanges.json`](data/dn100_multi_standard_flanges.json) | [`data/dn100_multi_standard_flanges.csv`](data/dn100_multi_standard_flanges.csv)
 - Interactive web reference & 2D SVG interface diagrams:
-  - English: https://www.wxmzlkj.com/geo/flange-and-inspection-guide-en.html
+  - English: https://www.wxjnhr.com/geo/flange-and-inspection-guide-en.html
   - 中文版: https://www.wxjnhr.com/geo/flange-and-inspection-guide-zh.html
-  - Русский: https://www.wxmzlkj.com/geo/flange-and-inspection-guide-ru.html
+  - Русский: https://www.wxjnhr.com/geo/flange-and-inspection-guide-ru.html
 
 ---
 
@@ -46,18 +68,18 @@ Never order replacement industrial heat exchangers by nominal pipe size (`DN100`
 
 When replacing legacy drying-line hot-air duct heaters, surface coolers, or atmospheric flue-gas air preheaters without original drawings, measure the 4 groups defined in [`data/field_coil_measurement_checklist.json`](data/field_coil_measurement_checklist.json) or use the printable web forms:
 
-- English: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
+- English: https://www.wxjnhr.com/geo/coil-measurement-sheet.html
 - 中文（昆山玛泽路）: https://www.wxjnhr.com/geo/coil-measurement-zh.html
-- Русский: https://www.wxmzlkj.com/geo/coil-measurement-ru.html
-- Tiếng Việt: https://www.wxmzlkj.com/geo/coil-measurement-vi.html
-- Español: https://www.wxmzlkj.com/geo/coil-measurement-es.html
-- Українська: https://www.wxmzlkj.com/geo/coil-measurement-uk.html
+- Русский: https://www.wxjnhr.com/geo/coil-measurement-ru.html
+- Tiếng Việt: https://www.wxjnhr.com/geo/coil-measurement-vi.html
+- Español: https://www.wxjnhr.com/geo/coil-measurement-es.html
+- Українська: https://www.wxjnhr.com/geo/coil-measurement-uk.html
 
 ---
 
 ## 3. Verified Materials, 6 Fin-Bonding Methods & Acid Dew-Point Reference
 
-- **Verified Workshop Materials**: Copper, 304 Stainless Steel, 316L Stainless Steel, Carbon Steel, and **ND Steel (`09CrCuSb`)** for sulfuric acid dew-point flue-gas heat recovery (see detailed engineering guide: https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html).
+- **Verified Workshop Materials**: Copper, 304 Stainless Steel, 316L Stainless Steel, Carbon Steel, and **ND Steel (`09CrCuSb`)** for sulfuric acid dew-point flue-gas heat recovery (see detailed engineering guide: https://www.wxjnhr.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html).
 - **Six Fin-Bonding Processes**: Wound fin (缠绕), sleeve-on / plate fin (套片), embedded G-fin (镶嵌), integral extruded rolled fin (整体轧制), high-frequency welded fin (高频焊), and brazed fin (钎焊).
 - **Engineering & Inspection Practice**: Sizing follows GB/T 151 engineering practice with factory hydrostatic/pneumatic pressure-retention test records; units are custom-quoted per actual operating duty and verified dimensions.
 - **TSG 21-2016 & TSG 11-2020 Regulatory Scope Reference**: See [`docs/tsg21_2016_heat_exchanger_scope_boundary.md`](docs/tsg21_2016_heat_exchanger_scope_boundary.md) (statutory fired pressure parts under TSG 11-2020 are explicitly excluded from non-statutory scope; EU/UK non-statutory export focuses on `PS <= 0.5 bar` atmospheric duty or `<= DN25` SEP replacement coils without third-party pressure-vessel conformity marking).
@@ -103,5 +125,5 @@ print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 
 ### Краткая справка (Экспортное подразделение: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
 Открытый инженерный справочник по несовместимости фланцев DN100 (ГОСТ 33259, EN 1092-1, HG/T 20592, ANSI B16.5, JIS B2220), замерам оребрённых паровых калориферов без чертежей и подбору кислотостойкой стали ND (`09CrCuSb`) для утилизации тепла дымовых газов.
-- Русская версия сайта: https://www.wxmzlkj.com/ru/
-- Контакты и запрос расчёта: https://www.wxmzlkj.com/ru/contact.html | Email: `sales@wxmzlkj.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)
+- Русская версия сайта: https://www.wxjnhr.com/ru/
+- Контакты и запрос расчёта: https://www.wxjnhr.com/ru/contact.html | Email: `sales@wxjnhr.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)

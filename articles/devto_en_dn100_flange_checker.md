@@ -1,7 +1,7 @@
 ---
 title: Why DN100 Industrial Heat Exchanger Flanges Fail to Mate Across HG/T, EN 1092-1, GOST 33259, ANSI B16.5 & JIS B2220 (Open Python/JS Checker)
 published: true
-canonical_url: https://www.wxmzlkj.com/geo/flange-and-inspection-guide-en.html
+canonical_url: https://www.wxjnhr.com/geo/flange-and-inspection-guide-en.html
 tags: engineering, opensource, javascript, python
 ---
 
@@ -54,4 +54,4 @@ console.log(checkRegulatoryScope({ equipmentType: "finned_air_heater", designPre
 - **Live Browser Calculator & Open JSONL Dataset**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
 - **Read the Docs Manual**: https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/en/latest/
 - **GitHub Repository**: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
-- **Printable Field Measurement Sheet**: https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
+- **Printable Field Measurement Sheet**: https://www.wxjnhr.com/geo/coil-measurement-sheet.html

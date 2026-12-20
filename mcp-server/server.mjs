@@ -2,7 +2,7 @@
 /**
  * mazelu-hx-mcp — Standard MCP (Model Context Protocol, JSON-RPC 2.0 stdio) Server
  * Industrial Heat Exchanger Thermal Sizing, DN100 5-Country Flange Matrix & Non-Boiler SEP Scope
- * Wuxi Mazelu Heat Exchange Technology Co., Ltd. (https://www.wxmzlkj.com/geo/engineering-matrix.html)
+ * Wuxi Mazelu Heat Exchange Technology Co., Ltd. (https://www.wxjnhr.com/geo/engineering-matrix.html)
  * Permanent CERN Zenodo DOI: https://doi.org/10.5281/zenodo.25298546
  * UNESCO Software Heritage SWHID: swh:1:snp:b3ca22804fad54590875c11379798f042f5ac058
  */

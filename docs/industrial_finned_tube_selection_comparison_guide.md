@@ -29,7 +29,7 @@ When flue gas from coal, heavy oil, biomass, or sulfur-bearing industrial kilns 
 
 - **Verified Workshop Material Options**: Copper, 304 Stainless Steel, 316L Stainless Steel, Carbon Steel, and **ND Steel (`09CrCuSb`)**.
 - **ND Steel (`09CrCuSb`)** forms a compact passivating film in low-temperature sulfuric-acid condensation zones, providing a practical cost-to-life balance between ordinary carbon steel and high-nickel alloys for atmospheric flue-gas air preheaters and non-pressurized (`< 0.1 MPa`) waste-heat recovery cores.
-- Detailed technical guide: https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html
+- Detailed technical guide: https://www.wxjnhr.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html
 
 ## 4. Field Replacement Without Original Drawings (Preventing Flange Mismatch)
 
@@ -44,14 +44,14 @@ Always record all **4 measured flange dimensions** (`OD`, `PCD`, `bolt count × 
 
 - Complete JSON/CSV dataset: [`../data/dn100_multi_standard_flanges.json`](../data/dn100_multi_standard_flanges.json)
 - Web measurement tools:
-  - International (Wuxi Mazelu): https://www.wxmzlkj.com/geo/coil-measurement-sheet.html
+  - International (Wuxi Mazelu): https://www.wxjnhr.com/geo/coil-measurement-sheet.html
   - Domestic Mainland China (Kunshan Mazelu): https://www.wxjnhr.com/geo/coil-measurement-zh.html
-  - Russian: https://www.wxmzlkj.com/geo/coil-measurement-ru.html | Ukrainian: https://www.wxmzlkj.com/geo/coil-measurement-uk.html
+  - Russian: https://www.wxjnhr.com/geo/coil-measurement-ru.html | Ukrainian: https://www.wxjnhr.com/geo/coil-measurement-uk.html
 
 ---
 
 ## 5. Reference Engineering Contacts (By Business Jurisdiction)
 
-- **International / Export Inquiries**: Wuxi Mazelu Heat Exchange Technology Co., Ltd. (`91320211MAE9BLQ11B`) | https://www.wxmzlkj.com/en/ | `sales@wxmzlkj.com` | `+86 187 9561 3962`
+- **International / Export Inquiries**: Wuxi Mazelu Heat Exchange Technology Co., Ltd. (`91320211MAE9BLQ11B`) | https://www.wxjnhr.com/en/ | `sales@wxjnhr.com` | `+86 187 9561 3962`
 - **Domestic Mainland China Inquiries**: Kunshan Mazelu Machinery Technology Co., Ltd. (`91320583MA1MKWGX7C`) | https://www.wxjnhr.com/ | `sales@wxjnhr.com` | `+86 187 9561 3962`
 - **Shared Manufacturing Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family workshop since 2009). Sizing follows GB/T 151 engineering practice with factory pressure-retention test records; projects are custom-quoted per actual operating conditions.
