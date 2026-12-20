@@ -1,0 +1,176 @@
+{
+  "publisher": "MAZELU Heat Exchange",
+  "title": "蒸汽盘管替换询价表 | Steam coil replacement RFQ",
+  "version": "1.0",
+  "scope": "Blank inquiry fields only. No customer observations or performance ratings.",
+  "fields": [
+    {
+      "id": 1,
+      "zh": "项目交付地",
+      "en": "Delivery country or region",
+      "unit": "—",
+      "note": "按交付地分流 / Route by delivery market"
+    },
+    {
+      "id": 2,
+      "zh": "设备位号",
+      "en": "Equipment tag",
+      "unit": "—",
+      "note": "照片沿用同一位号 / Match photo labels"
+    },
+    {
+      "id": 3,
+      "zh": "更换范围",
+      "en": "Scope of replacement",
+      "unit": "—",
+      "note": "盘管或整机，注明保留件 / Coil or unit, retained parts"
+    },
+    {
+      "id": 4,
+      "zh": "数量",
+      "en": "Quantity",
+      "unit": "台 / units",
+      "note": "按位号分列 / Separate by tag"
+    },
+    {
+      "id": 5,
+      "zh": "风量",
+      "en": "Airflow",
+      "unit": "m³/h",
+      "note": "注明实际或标准状态 / State actual or standard basis"
+    },
+    {
+      "id": 6,
+      "zh": "进风温度",
+      "en": "Entering air temperature",
+      "unit": "°C",
+      "note": "注明负荷条件 / State load condition"
+    },
+    {
+      "id": 7,
+      "zh": "目标出风温度",
+      "en": "Target leaving air temperature",
+      "unit": "°C",
+      "note": "与现状分开 / Separate target from current reading"
+    },
+    {
+      "id": 8,
+      "zh": "允许风阻",
+      "en": "Allowable air pressure drop",
+      "unit": "Pa",
+      "note": "盘管段 / Across coil"
+    },
+    {
+      "id": 9,
+      "zh": "蒸汽入口工作压力",
+      "en": "Steam inlet operating pressure",
+      "unit": "MPa",
+      "note": "注明表压或绝压 / Specify gauge or absolute"
+    },
+    {
+      "id": 10,
+      "zh": "蒸汽状态",
+      "en": "Steam condition",
+      "unit": "—",
+      "note": "饱和或过热 / Saturated or superheated"
+    },
+    {
+      "id": 11,
+      "zh": "蒸汽入口温度",
+      "en": "Steam inlet temperature",
+      "unit": "°C",
+      "note": "注明测点 / Identify measurement point"
+    },
+    {
+      "id": 12,
+      "zh": "凝水回收方式",
+      "en": "Condensate return arrangement",
+      "unit": "—",
+      "note": "附回路简图 / Attach return sketch"
+    },
+    {
+      "id": 13,
+      "zh": "凝水回水背压",
+      "en": "Condensate return backpressure",
+      "unit": "MPa",
+      "note": "注明压力基准 / Identify pressure reference"
+    },
+    {
+      "id": 14,
+      "zh": "外框宽 × 高 × 厚",
+      "en": "Casing W × H × D",
+      "unit": "mm",
+      "note": "厚度沿气流方向 / Depth along airflow"
+    },
+    {
+      "id": 15,
+      "zh": "净迎风宽 × 高",
+      "en": "Clear face W × H",
+      "unit": "mm",
+      "note": "只量有效区域 / Active opening only"
+    },
+    {
+      "id": 16,
+      "zh": "气流及观察方向",
+      "en": "Airflow and viewing side",
+      "unit": "—",
+      "note": "附箭头及共同原点 / Mark arrow and origin"
+    },
+    {
+      "id": 17,
+      "zh": "蒸汽入口中心",
+      "en": "Steam inlet centre X / Y",
+      "unit": "mm",
+      "note": "从共同原点量 / Use common origin"
+    },
+    {
+      "id": 18,
+      "zh": "凝水出口中心",
+      "en": "Condensate outlet centre X / Y",
+      "unit": "mm",
+      "note": "从共同原点量 / Use common origin"
+    },
+    {
+      "id": 19,
+      "zh": "接口规格",
+      "en": "Connection details",
+      "unit": "—",
+      "note": "进出口分列 / List inlet and outlet separately"
+    },
+    {
+      "id": 20,
+      "zh": "法兰几何",
+      "en": "Flange geometry",
+      "unit": "mm",
+      "note": "外径、孔中心圆、孔数及孔径 / OD, PCD, count and bore"
+    },
+    {
+      "id": 21,
+      "zh": "抽出净距",
+      "en": "Withdrawal clearance",
+      "unit": "mm",
+      "note": "注明拆卸方向 / Mark removal direction"
+    },
+    {
+      "id": 22,
+      "zh": "安装孔位",
+      "en": "Mounting hole coordinates",
+      "unit": "mm",
+      "note": "附基准边草图 / Attach datum sketch"
+    },
+    {
+      "id": 23,
+      "zh": "管排与管外径",
+      "en": "Tube rows and OD",
+      "unit": "排 / mm",
+      "note": "注明测量来源 / Note source"
+    },
+    {
+      "id": 24,
+      "zh": "翅片间距",
+      "en": "Fin pitch",
+      "unit": "mm",
+      "note": "注明测量来源 / Note source"
+    }
+  ]
+}
