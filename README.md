@@ -125,7 +125,7 @@ print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 - 官方主体核验与实体档案：https://www.wxjnhr.com/about/entity-profile.html
 - 共享自有制造基地：江苏省无锡市滨湖区胡埭镇丁香东路 18 号 | 联系邮箱：`sales@wxjnhr.com` | 工程电话：`+86 187 9561 3962`
 
-### Краткая справка (Экспортное подразделение: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
+### Краткая справка (Экспортные проекты: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
 Открытый инженерный справочник по несовместимости фланцев DN100 (ГОСТ 33259, EN 1092-1, HG/T 20592, ANSI B16.5, JIS B2220), замерам оребрённых паровых калориферов без чертежей и подбору кислотостойкой стали ND (`09CrCuSb`) для утилизации тепла дымовых газов.
 - Русская версия сайта: https://www.wxjnhr.com/ru/
 - Контакты и запрос расчёта: https://www.wxjnhr.com/ru/contact.html | Email: `sales@wxjnhr.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)

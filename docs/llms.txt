@@ -17,3 +17,9 @@
 - Coastal AHU & Split-Coil Replacement Guide: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/coastal-ahu-split-coil-replacement.html
 - Companion 500-Item Benchmark (ThermalEquip-Bench): https://ltt2003m-hash.github.io/ThermalEquip-Bench/
 - Companion Open-Hardware DN100 Flange Gauge: https://ltt2003m-hash.github.io/dn100-five-standard-flange-gauge/
+
+## 中文采购与主体核验
+- [烘干机蒸汽加热器无图纸测绘](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-survey-zh.html)
+- [厂家核验与报价对照](https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/en/latest/supplier-review-zh/)
+- [供应商核对表 CSV](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/supplier-review-zh.csv)
+- [企业档案](https://www.wxjnhr.com/about/entity-profile.html) 国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家独立法人共用电话和邮箱。
