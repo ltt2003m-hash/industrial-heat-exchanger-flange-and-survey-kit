@@ -1,6 +1,13 @@
 # Coastal AHU Chilled-Water & Split-Coil Replacement Guide (Salt-Spray Corrosion, Face Velocity & Export Compliance)
 
-> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd., USCC `91320211MAE9BLQ11B` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Wuxi, Jiangsu, China | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-20**.
+> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd., USCC `91320211MAE9BLQ11B` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Wuxi, Jiangsu, China | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-21**.
+
+## Prepare a chilled-water coil enquiry
+
+Send the existing coil dimensions and the narrowest doorway, turn and access opening separately. Include chilled-water temperatures, airflow and photos of the drain pan. Ask for a one-piece and a split option if access is uncertain.
+
+[Prepare your request](https://www.wxjnhr.com/en/contact.html#steam-rfq) · [Email Wuxi Mazelu for overseas projects](mailto:sales@wxjnhr.com?subject=%5BDOCS-AHU%5D%20Replacement%20AHU%20coil) · [Verify the contracting company](https://www.wxjnhr.com/en/about/entity-profile.html)
+
 
 HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commercial Air Handling Units (AHUs) in coastal or tropical salt-spray climates (e.g., Singapore, Caribbean, Australia, UK, Middle East) face three recurring retrofit challenges:
 1. **Accelerated aluminium-fin galvanic corrosion** under chloride-laden intake air;
@@ -13,7 +20,7 @@ HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commerc
 
 | Check Parameter | Target / Field Boundary | Risk If Ignored |
 | :--- | :--- | :--- |
-| **Air Face Velocity (`vf`)** | Keep **≤ 2.6–2.8 m/s** for chilled-water dehumidification coils | Above `2.8–3.0 m/s`, condensate blows off fins into downstream ductwork without mist eliminators |
+| **Air face velocity** | Record the airflow and net fin face dimensions | Have the supplier check carryover at the specified duty and drainage conditions |
 | **Tube & Fin Corrosion Pairing** | Copper tube + **Copper fin** (eliminates Cu-Al galvanic couple), **316L stainless steel**, or coated fins + `304/316L` casing & drain pan | Bare aluminium fins on copper tubes crumble within 18–36 months in coastal salt spray |
 | **Split-Coil (2-Section) Retrofit** | Divide oversized coils into upper/lower or left/right bolted modules with intermediate drain pan & site-accessible headers | Avoids crane permits and demolishing plant-room walls during hotel/building retrofits |
 | **Existing Fan Static Pressure** | Verify clean air-side ΔP ≤ remaining fan ESP at actual site airflow | Adding extra rows or tighter FPI starves airflow and lowers cooling capacity |

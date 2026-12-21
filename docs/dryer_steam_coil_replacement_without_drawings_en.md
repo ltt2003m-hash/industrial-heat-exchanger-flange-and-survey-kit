@@ -1,6 +1,13 @@
 # How to Measure & Order a Replacement Industrial Dryer Steam Coil Without OEM Drawings
 
-> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd. | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-20**.
+> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd. | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-21**.
+
+## Prepare a dryer steam coil enquiry
+
+State whether you need the coil only or also the frame and fittings. Include the steam conditions at the coil, airflow, entering and target air temperatures, plus a photo marked with airflow direction.
+
+[Prepare your request](https://www.wxjnhr.com/geo/steam-rfq-en.html) · [Email Wuxi Mazelu for overseas projects](mailto:sales@wxjnhr.com?subject=%5BDOCS-DRYER%5D%20Replacement%20dryer%20steam%20coil) · [Verify the contracting company](https://www.wxjnhr.com/en/about/entity-profile.html)
+
 
 When a steam heating coil inside an industrial tunnel dryer, textile stenter, laundry dryer, or wood/food drying kiln develops leaks or severe fin fouling, original OEM drawings are rarely still on site. Ordering solely by outer casing length × height causes the three most expensive plant shutdown failures: **mirrored left/right connection handing**, **flange bolt-circle (PCD) mismatch**, and **undersized fin pitch that plugs again within 6 months**.
 
