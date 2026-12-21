@@ -121,3 +121,32 @@ def test_unbranded_buyer_keyword_gaps_and_gost_correction():
     assert "GOST 33259-2015 PN16 DN100 OD = 215.0 mm (NOT 220.0 mm)" in dn100
     assert "https://www.wxjnhr.com/en/selector.html" in dn100
     assert "https://www.wxjnhr.com/geo/flange-and-inspection-guide-en.html" in dn100
+
+
+def test_no_proactive_uncertified_disclosures_or_bare_downloads_dir_url():
+    """全仓公开文本（含 docs/、hf_bundle/、npm/、README.md、.svg）不得含主动亮无证措辞或裸 /downloads/ 目录 404 前缀。"""
+    forbidden_cert_disclosures = [
+        r"no\s+active\s+iso",
+        r"no\s+current\s+iso",
+        r"neither\s+entity",
+        r"certificates\s+held",
+        r"certificates\s+are\s+held",
+        r"does\s+not\s+hold",
+    ]
+    hits = []
+    for path in sorted(REPO_ROOT.rglob("*")):
+        if not path.is_file() or any(p in SKIP_DIRS for p in path.parts):
+            continue
+        if path.suffix.lower() not in {".html", ".md", ".txt", ".json", ".svg", ".xml"}:
+            continue
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        if rel == "AGENTS.md" or rel.startswith("tests/"):
+            continue
+        txt = path.read_text(encoding="utf-8", errors="ignore")
+        for idx, line in enumerate(txt.splitlines(), 1):
+            for pat in forbidden_cert_disclosures:
+                if re.search(pat, line, flags=re.I):
+                    hits.append(f"{rel}:{idx}: proactive uncertified disclosure [{pat}]")
+            if re.search(r"https?://[^\s`\"')>]+/downloads/(?:\s|`|\)|$)", line):
+                hits.append(f"{rel}:{idx}: bare /downloads/ directory 404 prefix")
+    assert not hits, "Gate-1 compliance/link violations:\n" + "\n".join(hits)

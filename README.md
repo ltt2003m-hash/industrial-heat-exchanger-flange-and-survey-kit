@@ -23,7 +23,7 @@ Maintained by the engineering team behind **MAZELU Heat Exchange** (Brand Main W
 
 ## 0. Downloadable Bilingual Engineering Kit (`kit-2026-12-20` · Zero Macros)
 
-Direct downloads hosted on GitHub Pages (`https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/`) and official GitHub Release `kit-2026-12-20`:
+Direct downloads hosted on GitHub Pages ([Live Engineering Kit Portal](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/), e.g. [EN A4 Survey PDF](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-en.pdf)) and official GitHub Release `kit-2026-12-20`:
 
 | Engineering Asset | Language | Format | Direct Download |
 | :--- | :---: | :---: | :--- |

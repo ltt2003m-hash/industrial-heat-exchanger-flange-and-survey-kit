@@ -38,4 +38,4 @@ Zero-dependency interactive static engineering tool and server-readable specific
 - **GitHub Repository**: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - **Live GitHub Pages Mirror**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
 - **npm Package**: https://www.npmjs.com/package/mazelu-hx-calc
-- **Engineering Contact (Export)**: `sales@wxjnhr.com` | `+86 187 9561 3962` (manufactured in Wuxi, Jiangsu, China `CN`; no current ISO, ASME, PED, SGS, or TÜV system certificates are held or claimed)
+- **Engineering Contact (Export)**: `sales@wxjnhr.com` | `+86 187 9561 3962` (Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication; EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking; manufactured in Wuxi, Jiangsu, China `CN`).
