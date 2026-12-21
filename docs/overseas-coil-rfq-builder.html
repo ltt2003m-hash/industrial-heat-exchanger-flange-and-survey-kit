@@ -35,7 +35,7 @@
         "name": "What is the minimum data needed to request a budgetary quote and 2D confirmation drawing for a custom replacement coil?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Provide 5 core parameters: (1) finned length x finned height (mm or inches), (2) tube rows and fin spacing (mm or FPI), (3) fluid medium and operating pressure/temperature, (4) tube/fin metallurgy (TP2 copper, 304, 316L, 20# carbon steel, or 09CrCuSb ND steel), and (5) quantity (MOQ 1 unit). We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication."
+          "text": "Provide 5 core parameters: (1) finned length x finned height (mm or inches), (2) tube rows and fin spacing (mm or FPI), (3) fluid medium and operating pressure/temperature, (4) tube/fin metallurgy (TP2 copper, 304, 316L, 20# carbon steel, or 09CrCuSb ND steel), and (5) quantity. Confirm scope, drawing requirements and timing with the project contact."
         }
       },
       {
@@ -151,12 +151,12 @@
 <div class="wrap">
   <div class="hero">
     <h1>Custom Replacement Coil DFM, CAD &amp; RFQ Builder</h1>
-    <p>Configure replacement coils in <strong>Metric (mm)</strong> or <strong>US Imperial (inch / FPI)</strong>, run a 7-rule ProDesk manufacturability &amp; flange pre-check, download client-side <code>.SCAD</code> / <code>.DXF</code> / <code>.STL</code> / <code>.JSON</code> envelopes, and submit your RFQ. We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication.</p>
+    <p>Configure replacement coils in <strong>Metric (mm)</strong> or <strong>US Imperial (inch / FPI)</strong>, run a 7-rule ProDesk manufacturability &amp; flange pre-check, download client-side <code>.SCAD</code> / <code>.DXF</code> / <code>.STL</code> / <code>.JSON</code> envelopes, and prepare an email draft. Review all example dimensions before sending. Only atmospheric and micro-positive-pressure inquiries are in scope. Confirm scope, drawing requirements and timing with the project contact.</p>
     <div class="badges">
-      <span class="badge">MOQ: 1 Unit Accepted</span>
+      <span class="badge">Preliminary inquiry</span>
       <span class="badge">No-Drawing Site Replication</span>
       <span class="badge">2D Approval Drawing (Included Before Cutting)</span>
-      <span class="badge">Pressure-Hold Log / MTR / PMI-SGS (Per Project Spec)</span>
+      <span class="badge">Test records and material reports</span>
       <span class="badge">EXW / FOB / CIF / Air Freight (On Request)</span>
     </div>
     <div class="nav-links">
@@ -169,9 +169,9 @@
   </div>
 
   <div class="workflow-strip">
-    <div class="wf-step"><strong>1. 1-Working-Day Quote Target</strong><span>We aim to return a budgetary quote within 1 working day from 5 core inputs.</span></div>
+    <div class="wf-step"><strong>1. Operating conditions</strong><span>Supply the medium, pressure basis and temperatures. Flag missing measurements.</span></div>
     <div class="wf-step"><strong>2. 2D Confirmation Drawing</strong><span>A–B–C envelope, O(0,0) handedness &amp; flange PCD signed prior to steel cut.</span></div>
-    <div class="wf-step"><strong>3. Optional QA &amp; Witness</strong><span>Pressure-hold photo log, heat-number MTR &amp; PMI/SGS/TÜV/BV available per project spec.</span></div>
+    <div class="wf-step"><strong>3. Optional QA &amp; Witness</strong><span>List required records and witness conditions for review.</span></div>
     <div class="wf-step"><strong>4. Export Packaging &amp; Dispatch</strong><span>Export plywood crating &amp; EXW/FOB/CIF/Air terms arranged per project specification.</span></div>
   </div>
 
@@ -186,7 +186,7 @@
   <div class="grid">
     <div>
       <div class="card">
-        <h2>Step 1 — Core Series, Metallurgy &amp; Sizing (1-Working-Day Quote Target)</h2>
+        <h2>Step 1 — Core Series, Metallurgy &amp; Sizing</h2>
         <div class="unit-bar">
           <div class="unit-toggle" role="group" aria-label="Measurement unit system">
             <button type="button" id="btn-metric" class="active">Metric (mm / m³/h / ℃)</button>
@@ -219,7 +219,7 @@
             </select>
           </div>
           <div>
-            <label for="qty">Order Quantity (MOQ = 1)</label>
+            <label for="qty">Order Quantity</label>
             <input type="number" id="qty" min="1" max="500" value="1">
           </div>
         </div>
@@ -294,16 +294,16 @@
           <div>
             <label for="medium">Tube-Side Medium</label>
             <select id="medium">
-              <option value="Saturated Steam (0.4–0.8 MPa)">Saturated Steam (0.4–0.8 MPa)</option>
-              <option value="Chilled Water (7/12 ℃ or 45/55 ℉)">Chilled Water (7/12 ℃ / 45/55 ℉)</option>
-              <option value="Hot Water / Glycol (60–90 ℃)">Hot Water / Glycol</option>
-              <option value="Thermal Oil (150–260 ℃)">Thermal Oil (Non-Statutory)</option>
+<option value="">Select medium or leave pending</option><option value="Saturated Steam">Saturated Steam</option>
+<option value="Chilled Water">Chilled Water</option>
+<option value="Hot Water / Glycol">Hot Water / Glycol</option>
+<option value="Thermal Oil">Thermal Oil</option>
               <option value="Atmospheric Flue Gas / Air-to-Air">Atmospheric Flue Gas / Exhaust Air</option>
             </select>
           </div>
           <div>
             <label for="pressure">Max Working Pressure (bar / MPa)</label>
-            <input type="text" id="pressure" value="0.6 MPa (6 bar)">
+          <input type="text" id="pressure" placeholder="Enter value, units and gauge or absolute basis">
           </div>
           <div>
             <label for="incoterm">Shipping / Incoterms (On Request)</label>
@@ -391,7 +391,7 @@
           </label>
           <label class="ctq-item">
             <input type="checkbox" id="ctq-witness">
-            <span>Third-Party PMI / SGS / TÜV / BV Witness Inspection <em>[Request — Available on Request]</em></span>
+<span>Third-party witness required by buyer <em>[Subject to review]</em></span>
           </label>
           <label class="ctq-item">
             <input type="checkbox" id="ctq-crating">
@@ -424,7 +424,7 @@
 
         <div class="progress-wrap">
           <div class="progress-head">
-            <span id="readiness-label">8 / 8 ready for 2D approval drawing</span>
+            <span id="readiness-label">8 / 8 input groups complete</span>
             <span id="readiness-missing" style="font-weight:500;color:#475569">All core fields filled</span>
           </div>
           <div class="progress-track"><div class="progress-fill" id="readiness-fill" style="width:100%"></div></div>
@@ -434,7 +434,7 @@
         <div id="dfm-list" class="dfm-list"></div>
 
         <div class="neutral-note">
-          <strong>Equipment Scope Notice:</strong> Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and specifications are confirmed on the 2D approval drawing prior to fabrication.
+          <strong>Equipment Scope Notice:</strong> For atmospheric and micro-positive-pressure inquiries only. This preliminary tool does not approve operating conditions or establish compliance.
           <span style="display:block;margin-top:4px">Reference: <a href="https://www.wxjnhr.com/en/trust.html" target="_blank" rel="noopener">Public QA &amp; Trust Ledger (wxjnhr.com)</a> · <a href="eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html">EU/UK PED Art. 4(3) SEP Guide</a></span>
         </div>
 
@@ -483,7 +483,7 @@
     </table>
     <div class="neutral-note" style="margin-top:12px">
       <strong>No tag? No problem / Obsolete unit?</strong> Download our printable <a href="downloads/mazelu-coil-measurement-sheet-a4-en.pdf" download>Blank Coil Measurement Sheet (A4 PDF)</a> and enter casing <strong>FPI / inch</strong> or mm dimensions above (no OEM drawing required).<br>
-      <strong>Commercial Dryer Steam Coil Reference (100–150 psig / 0.69–1.03 MPa, .035" / .049" [0.89 / 1.24 mm] Wall):</strong> Field-measured replacement cores with 6–8 FPI anti-lint spacing can match dimensional footprints comparable to <em>Huebsch, Cissell, Speed Queen, ADC / American Dryer, Alliance, and Challenge-Cook</em> steam dryers. <em>Disclaimer: Listed brand names are solely dimensional field-measurement replacement references — MAZELU Heat Exchange supplies independent custom aftermarket coils and is not an OEM-authorized manufacturer or distributor.</em>
+      <strong>Dryer steam coil replacement:</strong> Mark the air inlet, connection side and mounting holes on the same sketch. Record measured fin pitch and the units. Confirm the operating conditions separately. <a href="quote-scope.html">Compare quote coverage</a>.
     </div>
   </div>
 
@@ -715,7 +715,7 @@
         level: 'ok',
         code: 'ND09_ACID_DEWPOINT',
         title: 'DFM-5 Sulfur Flue-Gas 09CrCuSb ND Steel Boundary (70–150 °C)',
-        detail: 'For 70–150 °C sulfuric-acid dew-point duty, prioritize HF-welded 09CrCuSb ND steel. Strictly atmospheric / micro-positive-pressure non-boiler recovery (TSG 11-2020 fired boiler pressure parts are excluded).'
+          detail: 'For atmospheric flue gas recovery, provide gas composition and temperatures for a corrosion review before specifying tube material.'
       });
     }
 
@@ -773,7 +773,7 @@
       { id: '2D_APPROVAL_DRAWING', label: '2D Approval Drawing [Included — Signed Before Steel Cut]', checked: true, required: true },
       { id: 'PRESSURE_TEST_LOG', label: 'Factory Pressure-Hold Test Record & Serial Photo Log [Request — Available per Project Spec]', checked: cfg.ctqPressure, required: false },
       { id: 'MILL_MTR', label: 'Heat-Number Mill Material Test Report (MTR) [Request — Available per Project Spec]', checked: cfg.ctqMtr, required: false },
-      { id: 'THIRD_PARTY_WITNESS', label: 'Third-Party PMI / SGS / TÜV / BV Witness Inspection [Request — Available on Request]', checked: cfg.ctqWitness, required: false },
+      { id: 'THIRD_PARTY_WITNESS', label: 'Third-party witness required by buyer [Subject to review]', checked: cfg.ctqWitness, required: false },
       { id: 'EXPORT_CRATING_INCOTERMS', label: 'Export Plywood Crating & Selected Incoterms [Request — Per Project Spec]', checked: cfg.ctqCrating, required: false }
     ];
   }
@@ -1062,7 +1062,7 @@
         : 'Finned-Tube Heat Exchanger Coil',
       buyerName: cfg.buyerName,
       buyerCountry: cfg.buyerCountry,
-      pressure: cfg.pressure,
+      medium: cfg.medium || '[Pending confirmation]', pressure: cfg.pressure.trim() || '[Pending confirmation]',
       notes: cfg.notes,
       fin_process: { code: cfg.finProcess, label: FIN_LABELS[cfg.finProcess] },
       metallurgy: {
@@ -1106,8 +1106,8 @@
       dfm_checks: cfg.dfmChecks,
       readiness: cfg.readiness,
       ctq_requirements: getSelectedCtq(cfg),
-      compliance_notice: 'Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and specifications are confirmed on the 2D approval drawing prior to fabrication.',
-      quote_target: 'We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication.',
+      compliance_notice: 'For atmospheric and micro-positive-pressure inquiries only. This preliminary tool does not approve operating conditions or establish compliance.',
+      quote_target: 'Confirm scope, drawing requirements and timing with the project contact.',
       supplier: {
         brand: 'MAZELU Heat Exchange',
         export_entity: 'Wuxi Mazelu Heat Exchange Technology Co., Ltd.',
@@ -1454,7 +1454,7 @@
 
     // Readiness progress
     const pct = Math.round((cfg.readiness.done / cfg.readiness.total) * 100);
-    els.readinessLabel.textContent = cfg.readiness.done + ' / ' + cfg.readiness.total + ' ready for 2D approval drawing';
+    els.readinessLabel.textContent = cfg.readiness.done + ' / ' + cfg.readiness.total + ' input groups complete';
     els.readinessMissing.textContent = cfg.readiness.missing.length ? ('Missing: ' + cfg.readiness.missing.join(', ')) : 'All core survey fields complete';
     els.readinessFill.style.width = pct + '%';
 
@@ -1472,7 +1472,7 @@
       els.statusBox.textContent = 'ProDesk DFM Check passed with engineering advisories — review notes below.';
     } else {
       els.statusBox.className = 'dfm-item dfm-ok';
-      els.statusBox.textContent = 'ProDesk DFM Check clear. Ready for 1-working-day budgetary quote & 2D approval drawing.';
+els.statusBox.textContent = cfg.pressure.trim() && cfg.medium ? 'Preliminary checks complete. Engineering review required.' : 'Medium or working pressure pending. Complete these fields before technical review.';
     }
 
     els.dfmList.innerHTML = cfg.dfmChecks.map(c => {
@@ -1539,13 +1539,13 @@
       '[1] CORE PRICING & PROCESS SPECS',
       '- Series & Fin Process: ' + cfg.series + (cfg.series === 'SPHE' ? ' — Reference Envelope Only (Spiral-Plate Unit — No Air-Side Fins)' : (' / ' + FIN_LABELS[cfg.finProcess])),
       '- Application: ' + cfg.appType,
-      '- Quantity: ' + cfg.qty + ' unit(s) (MOQ 1 supported)',
+      '- Quantity: ' + cfg.qty + ' unit(s)',
       '- Active Finned Face (FL x FH): ' + Math.round(flMm) + ' x ' + Math.round(fhMm) + ' mm (' + (flMm / 25.4).toFixed(1) + '" x ' + (fhMm / 25.4).toFixed(1) + '", Area ' + areaM2.toFixed(2) + ' m²)',
       '- Overall Casing Depth C: ' + Math.round(depMm) + ' mm (' + (depMm / 25.4).toFixed(1) + '")',
       '- Tube Rows: ' + cfg.rows,
       '- Fin Spacing: ' + pitchMm.toFixed(2) + ' mm (' + fpi.toFixed(1) + ' FPI)',
       '- Metallurgy: ' + MAT_LABELS[cfg.tubeMat] + ' + ' + FIN_MAT_LABELS[cfg.finMat],
-      '- Medium & Max Working Pressure: ' + cfg.medium + ' | ' + cfg.pressure,
+      '- Medium & Max Working Pressure: ' + (cfg.medium || '[Pending confirmation]') + ' | ' + (cfg.pressure.trim() || '[Pending confirmation]'),
       '- Airflow (if known): ' + (flowM3h > 0 ? (Math.round(flowM3h) + ' m³/h (' + Math.round(flowCfm) + ' CFM), Face Vel ' + velMs.toFixed(2) + ' m/s') : 'Not specified'),
       '',
       '[2] HANDEDNESS, FLANGE & SITE ACCESS',
@@ -1558,8 +1558,8 @@
       ctqLines.join('\n'),
       '',
       '[4] COMPLIANCE & RESPONSE TARGET',
-      '- Scope: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and specifications are confirmed on the 2D approval drawing prior to fabrication.',
-      '- Target Response: We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication.'
+      '- Scope: For atmospheric and micro-positive-pressure inquiries only. This preliminary tool does not approve operating conditions or establish compliance.',
+      '- Target Response: Confirm scope, drawing requirements and timing with the project contact.'
     ].join('\n');
 
     els.rfqPreview.textContent = rfqText;
