@@ -2,7 +2,7 @@
 
 > Official Brand Website: https://www.wxjnhr.com/ | Sole Email: sales@wxjnhr.com | Tel/WhatsApp: +86 187 9561 3962
 > Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (Open Supply Hub CN2026350XWG1S6)
-> Scope & QA Disclosure: Custom non-statutory industrial replacement equipment (no active ISO 9001, ASME U-Stamp, PED Cat. I-IV, or CE certificates; EU scope limited to PED 2014/68/EU Art. 4(3) SEP). 2D approval drawing is signed prior to fabrication; factory pressure-hold records, heat-numbered MTR, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request.
+> Supply & QA Scope: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication (EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking). 2D approval drawing is signed prior to fabrication; factory pressure-hold records, heat-numbered MTR, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request.
 
 ## Direct Machine-Readable Data & Downloads
 - Interactive Checker & Static Tables: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
@@ -24,8 +24,8 @@
 - [供应商核对表 CSV](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/supplier-review-zh.csv)
 - [企业档案](https://www.wxjnhr.com/about/entity-profile.html) 国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家独立法人共用电话和邮箱。
 - [DN100 Flange Comparison (2026): ANSI B16.5 Class 150 vs EN 1092-1 PN16 vs JIS B2220 10K vs GOST 33259 — MAZELU Heat Exchange](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dn100-ansi-vs-en-jis-gost-flange-comparison-2026.html)
-- [Copper vs 304/316L Stainless vs Carbon Steel vs ND Steel (09CrCuSb) Finned Tubes: 2026 Selection & Life Comparison — MAZELU](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/copper-vs-stainless-vs-nd-steel-finned-tube-comparison-2026.html)
-- [Non-Standard Heat Exchanger RFQ Price Comparison Guide (2026): Why 3 Quotes Differ by 40% & Scope Boundaries — MAZELU](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/non-standard-heat-exchanger-rfq-price-scope-guide-2026.html)
+- [Copper vs 304/316L Stainless vs Carbon Steel vs ND Steel (09CrCuSb) Finned Tubes: 2026 Selection & Life Comparison — MAZELU Heat Exchange](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/copper-vs-stainless-vs-nd-steel-finned-tube-comparison-2026.html)
+- [Non-Standard Heat Exchanger RFQ Price Comparison Guide (2026): Why 3 Quotes Differ by 40% & Scope Boundaries — MAZELU Heat Exchange](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/non-standard-heat-exchanger-rfq-price-scope-guide-2026.html)
 
 ## Overseas Interactive RFQ Tool, Open CAD & 2026 Regional Buyer Guides
 - [Custom Replacement Coil DFM, CAD & RFQ Builder (Inch/FPI <-> mm + 7-Rule ProDesk DFM + .SCAD/.DXF/.STL/.JSON)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html)

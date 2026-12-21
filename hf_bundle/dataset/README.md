@@ -41,11 +41,11 @@ Published as an open engineering reference by **Wuxi Mazelu Heat Exchange Techno
 - International Reference & ND Steel Guide: https://www.wxjnhr.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html
 - No-Drawing Field Survey Checklist: https://www.wxjnhr.com/geo/coil-measurement-sheet.html
 - Domestic China Portal (Kunshan Mazelu Machinery Technology Co., Ltd.): https://www.wxjnhr.com/
-- Engineering Contact (Export): `sales@wxjnhr.com` (custom fabrication quoted per project specification; manufactured in Wuxi, Jiangsu, China `CN`; no current ISO, ASME, PED, SGS, or TÜV system certificates are held or claimed)
+- Engineering Contact (Export): `sales@wxjnhr.com` · WhatsApp / Tel: `+86 187 9561 3962` (Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication; EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking; manufactured in Wuxi, Jiangsu, China `CN`).
 
 ## Bilingual Engineering Workbooks & No-Drawing Survey Sheets (`downloads/`)
 - `downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx` — Native Excel coil sizing, face velocity, DN100 caliper matcher & EU PED Art. 4(3) SEP checker
 - `downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx` — 中文5表21公式工业换热器选型与无图替换自动校核表
 - `downloads/mazelu-coil-measurement-diagram-en.png` / `.svg` / `mazelu-coil-measurement-sheet-a4-en.pdf` — English no-drawing replacement coil field survey template
 - `downloads/mazelu-coil-measurement-diagram-zh.png` / `.svg` / `mazelu-coil-measurement-sheet-a4-zh.pdf` — 中文无图替换测绘模板图套件
-- Main Website: https://www.wxjnhr.com/ | Workshop Photos: https://www.wxjnhr.com/factory.html | Public Ledger: https://www.wxjnhr.com/en/trust.html | Sole Verified Email: `sales@wxjnhr.com`
+- Main Website: https://www.wxjnhr.com/ | Workshop Photos: https://www.wxjnhr.com/en/factory.html | Public Ledger: https://www.wxjnhr.com/en/trust.html | Sole Verified Email: `sales@wxjnhr.com`
