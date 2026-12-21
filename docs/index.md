@@ -1,5 +1,7 @@
 # MAZELU Heat Exchange — Industrial Heat Exchanger Engineering Reference & Open Toolkit (`mazelu-hx-calc`)
 
+[Tiếng Việt · Thay dàn sấy hơi nước khi mất bản vẽ](dan-say-hoi-nuoc-vi.md)
+
 [Español · Cómo medir un serpentín de vapor de secadora sin plano](serpentin-vapor-secadora-es.md)
 
 [中文现场交接单 · 蒸汽盘管和表冷器没有图纸怎么量](coil-survey-handover-zh.md)
