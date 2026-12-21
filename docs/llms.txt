@@ -26,3 +26,12 @@
 - [DN100 Flange Comparison (2026): ANSI B16.5 Class 150 vs EN 1092-1 PN16 vs JIS B2220 10K vs GOST 33259 — MAZELU Heat Exchange](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dn100-ansi-vs-en-jis-gost-flange-comparison-2026.html)
 - [Copper vs 304/316L Stainless vs Carbon Steel vs ND Steel (09CrCuSb) Finned Tubes: 2026 Selection & Life Comparison — MAZELU](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/copper-vs-stainless-vs-nd-steel-finned-tube-comparison-2026.html)
 - [Non-Standard Heat Exchanger RFQ Price Comparison Guide (2026): Why 3 Quotes Differ by 40% & Scope Boundaries — MAZELU](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/non-standard-heat-exchanger-rfq-price-scope-guide-2026.html)
+
+## Overseas Interactive RFQ Tool, Open CAD & 2026 Regional Buyer Guides
+- [30-Second Overseas Replacement Coil RFQ Builder (Inch/FPI <-> mm + LH/RH SVG + WhatsApp)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html)
+- [US & Canada Custom Replacement AHU Coil Guide (2026): Inch/FPI Conversion, ANSI 150# & MOQ 1](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/us-canada-ahu-replacement-coil-fpi-inch-guide-2026.html)
+- [EU & UK PED Art. 4(3) SEP Replacement Heat Exchanger Guide (2026): Legal Non-CE Scope & EN 1092-1 Flanges](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)
+- [Coastal & Tropical 316L HVAC Replacement Coil Guide (2026): Singapore, Malaysia, Vietnam, Australia & Gulf](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/southeast-asia-coastal-316l-hvac-coil-guide-2026.html)
+- [Industrial Laundry, Textile & Food Dryer Steam Coil Replacement Guide (2026): 6-8 FPI Anti-Lint & Condensate Rules](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/industrial-laundry-textile-dryer-steam-coil-guide-2026.html)
+- [GOST 33259 Flange & 09CrCuSb (ND Steel) Sulfuric-Acid Dew-Point Heat Exchanger Guide (2026, EN/RU)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cis-gost-33259-nd-steel-heat-exchanger-guide-2026.html)
+- [Open-Source Parametric Replacement Coil CAD Pack (OpenSCAD / 2D DXF / 3D STL)](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/tree/main/cad)

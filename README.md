@@ -34,7 +34,15 @@ Direct downloads hosted on GitHub Pages (`https://ltt2003m-hash.github.io/indust
 
 ![MAZELU Heat Exchange No-Drawing Replacement Coil Field Survey Diagram (EN)](docs/downloads/mazelu-coil-measurement-diagram-en.png)
 
-### Field Retrofit Engineering Guides & Anonymised Shop CAD Drawings (Updated 2026-12-21)
+### Field Retrofit Engineering Guides, Interactive RFQ Builder & Open CAD Pack (Updated 2026-12-21)
+- **Interactive 30-Second Overseas Coil RFQ Builder (Inch/FPI ↔ mm + LH/RH SVG + WhatsApp/Email)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html
+- **Open-Source Parametric Replacement Coil CAD Pack (`cad/` · MIT)**: [`mazelu_custom_replacement_coil_template.scad`](cad/mazelu_custom_replacement_coil_template.scad) · [`mazelu_replacement_coil_1500x1000.dxf`](cad/mazelu_replacement_coil_1500x1000.dxf) · [`mazelu_replacement_coil_demo.stl`](cad/mazelu_replacement_coil_demo.stl)
+- **2026 Regional Overseas Engineering Guides**:
+  - [US & Canada Custom Replacement AHU Coil Guide (Inch/FPI & ANSI 150#)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/us-canada-ahu-replacement-coil-fpi-inch-guide-2026.html)
+  - [EU & UK PED Art. 4(3) SEP Replacement Heat Exchanger Guide](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)
+  - [Coastal & Tropical 316L HVAC Replacement Coil Guide (SG / MY / VN / AU / Gulf)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/southeast-asia-coastal-316l-hvac-coil-guide-2026.html)
+  - [Industrial Laundry, Textile & Food Dryer Steam Coil Replacement Guide (6–8 FPI Anti-Lint)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/industrial-laundry-textile-dryer-steam-coil-guide-2026.html)
+  - [CIS GOST 33259 Flange & 09CrCuSb (ND Steel) Acid Dew-Point Guide (EN / RU)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cis-gost-33259-nd-steel-heat-exchanger-guide-2026.html)
 - **Industrial Dryer Steam Coil Replacement Without OEM Drawings**: [`docs/dryer_steam_coil_replacement_without_drawings_en.md`](docs/dryer_steam_coil_replacement_without_drawings_en.md)
 - **Coastal AHU Chilled-Water & Split-Coil Replacement Guide**: [`docs/coastal_ahu_split_coil_replacement_guide_en.md`](docs/coastal_ahu_split_coil_replacement_guide_en.md)
 - **Anonymised Real Fabrication CAD Drawings (PDF)**: [BWBL12 100 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl12-100m2-coil-drawing.pdf) · [BWBL4 50 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl4-50m2-coil-drawing.pdf) · [AHU Coil Module Sample](docs/downloads/mazelu-drawing-ahu-coil-module-sample.pdf) · [4-Row Coil Sample](docs/downloads/mazelu-drawing-4row-coil-sample-a.pdf)
