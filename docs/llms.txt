@@ -2,11 +2,21 @@
 
 > Official Brand Website: https://www.wxjnhr.com/ | Sole Email: sales@wxjnhr.com | Tel/WhatsApp: +86 187 9561 3962
 > Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (Open Supply Hub CN2026350XWG1S6)
-> Supply & QA Scope: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication (EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking). 2D approval drawing is signed prior to fabrication; factory pressure-hold records, heat-numbered MTR, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request.
+## 采购与询价 / Buyer resources
+
+- 国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家公司为同一实际控制人下的独立法人，共用 sales@wxjnhr.com 和 +86 187 9561 3962。
+- For atmospheric and micro-positive-pressure inquiries only. Neither entity holds current ISO, ASME, PED, SGS or TÜV certification. Individual test records and material reports do not establish certification.
+- [烘干机蒸汽加热器无图纸测绘](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-survey-zh.html)
+- [表冷器及空冷器管束更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html)
+- [工况字段 JSON](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.json)
+- [非标换热器报价对照表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/quote-scope.html)
+- [Compare bare coil and complete assembly bids](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/non-standard-heat-exchanger-rfq-price-scope-guide-2026.html)
+- [Prepare an export inquiry](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html)
+
 
 ## Direct Machine-Readable Data & Downloads
 - Root Open Thermal Engineering Hub & Full Facts (`llms-full.txt`): https://ltt2003m-hash.github.io/ | https://ltt2003m-hash.github.io/llms-full.txt
-- Global DN25-DN300 Five-Standard Flange Matcher (60 Verified Specs): https://ltt2003m-hash.github.io/dn25-dn300-five-standard-flange-chart.html
+- Global DN25-DN300 Five-Standard Flange Matcher: https://ltt2003m-hash.github.io/dn25-dn300-five-standard-flange-chart.html
 - Non-Standard Coil Quote Auditor & Metal Weight Calculator: https://ltt2003m-hash.github.io/heat-exchanger-quote-weight-audit.html
 - Verhoff-Banchero Acid Dew-Point & Steam Calculator (09CrCuSb ND Steel): https://ltt2003m-hash.github.io/flue-gas-acid-dew-point-nd-steel-calculator.html
 - Interactive Checker & Static Tables: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
@@ -22,21 +32,14 @@
 - Companion 500-Item Benchmark (ThermalEquip-Bench): https://ltt2003m-hash.github.io/ThermalEquip-Bench/
 - Companion Open-Hardware DN100 Flange Gauge: https://ltt2003m-hash.github.io/dn100-five-standard-flange-gauge/
 
-## 中文采购与主体核验
-- [烘干机蒸汽加热器无图纸测绘](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-survey-zh.html)
+## Further resources
 - [厂家核验与报价对照](https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/en/latest/supplier-review-zh/)
-- [供应商核对表 CSV](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/supplier-review-zh.csv)
-- [企业档案](https://www.wxjnhr.com/about/entity-profile.html) 国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家独立法人共用电话和邮箱。
 - [DN100 Flange Comparison (2026): ANSI B16.5 Class 150 vs EN 1092-1 PN16 vs JIS B2220 10K vs GOST 33259 — MAZELU Heat Exchange](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dn100-ansi-vs-en-jis-gost-flange-comparison-2026.html)
 - [Copper vs 304/316L Stainless vs Carbon Steel vs ND Steel (09CrCuSb) Finned Tubes: 2026 Selection & Life Comparison — MAZELU Heat Exchange](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/copper-vs-stainless-vs-nd-steel-finned-tube-comparison-2026.html)
-- [Non-Standard Heat Exchanger RFQ Price Comparison Guide (2026): Why 3 Quotes Differ by 40% & Scope Boundaries — MAZELU Heat Exchange](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/non-standard-heat-exchanger-rfq-price-scope-guide-2026.html)
-
-## Overseas Interactive RFQ Tool, Open CAD & 2026 Regional Buyer Guides
-- [Custom Replacement Coil DFM, CAD & RFQ Builder (Inch/FPI <-> mm + 7-Rule ProDesk DFM + .SCAD/.DXF/.STL/.JSON)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html)
-- [Parametric Replacement Coil Catalog (15+ Base Configs across 5 Materials x 6 Fin Processes x 5 Flanges)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html)
-- [US & Canada Custom Replacement AHU Coil Guide (2026): Inch/FPI Conversion, ANSI 150# & MOQ 1](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/us-canada-ahu-replacement-coil-fpi-inch-guide-2026.html)
-- [EU & UK PED Art. 4(3) SEP Replacement Heat Exchanger Guide (2026): Legal Non-CE Scope & EN 1092-1 Flanges](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)
-- [Coastal & Tropical 316L HVAC Replacement Coil Guide (2026): Singapore, Malaysia, Vietnam, Australia & Gulf](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/southeast-asia-coastal-316l-hvac-coil-guide-2026.html)
-- [Industrial Laundry, Textile & Food Dryer Steam Coil Replacement Guide (2026): 6-8 FPI Anti-Lint & Condensate Rules](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/industrial-laundry-textile-dryer-steam-coil-guide-2026.html)
-- [GOST 33259 Flange & 09CrCuSb (ND Steel) Sulfuric-Acid Dew-Point Heat Exchanger Guide (2026, EN/RU)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cis-gost-33259-nd-steel-heat-exchanger-guide-2026.html)
-- [Open-Source Parametric Replacement Coil CAD Pack (OpenSCAD / 2D DXF / 3D STL)](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/tree/main/cad)
+- [Coil configurations](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html)
+- [US and Canada](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/us-canada-ahu-replacement-coil-fpi-inch-guide-2026.html)
+- [EU and UK](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)
+- [Coastal installations](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/southeast-asia-coastal-316l-hvac-coil-guide-2026.html)
+- [Dryer coils](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/industrial-laundry-textile-dryer-steam-coil-guide-2026.html)
+- [Flange and ND steel notes](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cis-gost-33259-nd-steel-heat-exchanger-guide-2026.html)
+- [CAD pack](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/tree/main/cad)
