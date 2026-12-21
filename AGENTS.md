@@ -16,7 +16,7 @@
 ## Repository Map for Agents
 - Python library: `src/mazelu_hx_calc/` (zero dependencies) — run tests: `PYTHONPATH=src pytest -v tests/`
 - JavaScript / ESM library: `npm/` — run tests: `cd npm && node --test`
-- MCP server: `mcp-server/server.mjs` (official registry ID: `com.wxmzlkj.www/hx-calc`)
+- MCP server: `mcp-server/server.mjs` (official registry ID: `com.wxmzlkj.www/hx-calc` — historical immutable MCP Registry ID only; never resolve as website domain)
 - Machine-readable flange & survey data: `data/dn100_multi_standard_flanges.json`, `data/dn100_multi_standard_flanges.csv`, `data/field_coil_measurement_checklist.json`
 - Bilingual zero-macro Excel workbooks & 2400px no-drawing field survey sheets: `docs/downloads/`
 - Retrofit guides: `docs/dryer_steam_coil_replacement_without_drawings_en.md`, `docs/coastal_ahu_split_coil_replacement_guide_en.md`

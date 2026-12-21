@@ -596,7 +596,7 @@
     }
   ],
   "templates_generated": {
-    "wuxi_en_template": "G:\\我的云端硬盘\\玛泽路GEO\\MAZELU_GEO_前沿升级蓝图与原型_20261216\\prototype\\templates\\wxmzlkj_productmodel_webmcp.html",
+    "wuxi_en_template": "legacy-prototype-archived://prototype/templates/wxjnhr_productmodel_webmcp.html",
     "kunshan_zh_template": "G:\\我的云端硬盘\\玛泽路GEO\\MAZELU_GEO_前沿升级蓝图与原型_20261216\\prototype\\templates\\wxjnhr_zh_matrix_schema.html",
     "json_output": "G:\\我的云端硬盘\\玛泽路GEO\\MAZELU_GEO_前沿升级蓝图与原型_20261216\\prototype\\outputs\\generated_engineering_matrix.json"
   }

@@ -2,7 +2,7 @@
 
 > Official Brand Website: https://www.wxjnhr.com/ | Sole Email: sales@wxjnhr.com | Tel/WhatsApp: +86 187 9561 3962
 > Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (Open Supply Hub CN2026350XWG1S6)
-> Compliance Disclosure: No active ISO 9001, ASME U-Stamp, PED, or CE certificates; MTR & factory pressure test sheets provided; EU scope limited to PED Art. 4(3) SEP.
+> Scope & QA Disclosure: Custom non-statutory industrial replacement equipment (no active ISO 9001, ASME U-Stamp, PED Cat. I-IV, or CE certificates; EU scope limited to PED 2014/68/EU Art. 4(3) SEP). 2D approval drawing is signed prior to fabrication; factory pressure-hold records, heat-numbered MTR, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request.
 
 ## Direct Machine-Readable Data & Downloads
 - Interactive Checker & Static Tables: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
@@ -28,7 +28,8 @@
 - [Non-Standard Heat Exchanger RFQ Price Comparison Guide (2026): Why 3 Quotes Differ by 40% & Scope Boundaries — MAZELU](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/non-standard-heat-exchanger-rfq-price-scope-guide-2026.html)
 
 ## Overseas Interactive RFQ Tool, Open CAD & 2026 Regional Buyer Guides
-- [30-Second Overseas Replacement Coil RFQ Builder (Inch/FPI <-> mm + LH/RH SVG + WhatsApp)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html)
+- [Custom Replacement Coil DFM, CAD & RFQ Builder (Inch/FPI <-> mm + 7-Rule ProDesk DFM + .SCAD/.DXF/.STL/.JSON)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html)
+- [Parametric Replacement Coil Catalog (15+ Base Configs across 5 Materials x 6 Fin Processes x 5 Flanges)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html)
 - [US & Canada Custom Replacement AHU Coil Guide (2026): Inch/FPI Conversion, ANSI 150# & MOQ 1](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/us-canada-ahu-replacement-coil-fpi-inch-guide-2026.html)
 - [EU & UK PED Art. 4(3) SEP Replacement Heat Exchanger Guide (2026): Legal Non-CE Scope & EN 1092-1 Flanges](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)
 - [Coastal & Tropical 316L HVAC Replacement Coil Guide (2026): Singapore, Malaysia, Vietnam, Australia & Gulf](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/southeast-asia-coastal-316l-hvac-coil-guide-2026.html)

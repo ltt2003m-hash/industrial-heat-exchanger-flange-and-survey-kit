@@ -70,7 +70,19 @@ def test_regulatory_scope_tsg11_tsg21_eu_uk():
 def test_material_fin_and_survey():
     mat = evaluate_material_dewpoint(130.0, sulfur_bearing=True)
     assert "09CrCuSb" in mat["recommended_material"]
+    assert mat["guide_url"].startswith("https://www.wxjnhr.com/")
+
+    mat_cl = evaluate_material_dewpoint(90.0, chloride_present=True)
+    assert "316L" in mat_cl["recommended_material"]
+    assert mat_cl["guide_url"].startswith("https://www.wxjnhr.com/")
+
+    mat_std = evaluate_material_dewpoint(80.0)
+    assert "304" in mat_std["recommended_material"]
+    assert mat_std["guide_url"].startswith("https://www.wxjnhr.com/")
+
     fins = recommend_fin_bonding(350.0, high_dust_or_flue_gas=True)
     assert any(f["method"] == "high-frequency welded fin" for f in fins)
     sv = validate_field_survey({"tube_medium": "steam"})
     assert not sv["ready_for_approval_drawing"] and "flange_pcd_mm" in sv["missing_fields"]
+    assert sv["reference_sheet_en"].startswith("https://www.wxjnhr.com/")
+    assert sv["reference_sheet_zh"].startswith("https://www.wxjnhr.com/")

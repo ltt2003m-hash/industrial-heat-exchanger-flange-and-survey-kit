@@ -7,7 +7,7 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 - **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxjnhr.com/en/) (USCC: `91320211MAE9BLQ11B`)
 - **Domestic Mainland China Affiliate**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (USCC: `91320583MA1MKWGX7C`)
 - **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export: `sales@wxjnhr.com` · Mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
-- **Compliance Scope**: Sizing and interfaces follow `GB/T 151` engineering practice with factory hydrostatic/pneumatic pressure-retention test records issued per unit; neither entity holds or claims current ISO, ASME, PED, SGS, or TÜV system certificates.
+- **Supply & Compliance Scope**: Supplied as custom non-statutory industrial replacement equipment; sizing and interfaces follow `GB/T 151` engineering practice, with a 2D approval drawing signed prior to fabrication. Factory hydrostatic/pneumatic pressure-hold test records, heat-number MTRs, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request. Neither entity holds or claims current ISO, ASME, PED, SGS, or TÜV system certificates.
 
 ## Core Capabilities
 
@@ -27,7 +27,9 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 
 ## Verified Open Engineering Mirrors & Packages
 
-- **Live Web Calculator (GitHub Pages)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
+- **Live Web Calculator & DFM/CAD RFQ Tools (GitHub Pages)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
+- **Custom DFM, CAD & RFQ Builder**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html
+- **Parametric Coil Catalog (15+ Base Configs)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html
 - **npm Package**: https://www.npmjs.com/package/mazelu-hx-calc
 - **Hugging Face Dataset**: https://huggingface.co/datasets/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - **Hugging Face Static Space**: https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit

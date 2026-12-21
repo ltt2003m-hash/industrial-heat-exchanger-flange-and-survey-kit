@@ -20,11 +20,13 @@ Where a buyer does not require a statutory pressure vessel manufacturing stamp, 
 ## 3. Verification & Quality Practice
 
 - Sizing and interface verification follow **GB/T 151** engineering practice.
-- Custom fabrication begins only after written buyer sign-off on an approval drawing confirming all four measured flange dimensions (`OD`, `PCD`, `bolt count × hole diameter`, `facing type`).
-- Completed units undergo factory hydrostatic or pneumatic pressure-retention testing with actual measured readings recorded on a numbered factory test sheet.
+- Custom fabrication begins only after written buyer sign-off on a **2D approval drawing** confirming all four measured flange dimensions (`OD`, `PCD`, `bolt count × hole diameter`, `facing type`).
+- Factory hydrostatic or pneumatic pressure-retention test sheets, heat-number MTRs, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request.
 
-## Reference Web Guides
+## Reference Web Guides & Interactive Engineering Tools
 
+- Custom DFM, CAD & RFQ Builder: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html
+- Parametric Coil Catalog (15+ Base Configs): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html
 - English DN100 Multi-Standard Flange & Pressure Test Guide: https://www.wxjnhr.com/geo/flange-and-inspection-guide-en.html
 - Chinese Guide (中文版): https://www.wxjnhr.com/geo/flange-and-inspection-guide-zh.html
 - Russian Guide (Русская версия): https://www.wxjnhr.com/geo/flange-and-inspection-guide-ru.html

@@ -1,0 +1,513 @@
+import json
+import re
+import subprocess
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DOCS = REPO_ROOT / "docs"
+
+
+class _ControlAndTableParser(HTMLParser):
+    """从静态 HTML 提取表单控件初始值、选项与目录表格行，供 Node.js 真实执行页面脚本。"""
+
+    def __init__(self):
+        super().__init__()
+        self.controls = {}
+        self.catalog_rows = []
+        self._cur_select = None
+        self._cur_option = None
+        self._cur_tr = None
+        self._in_code_mzl = False
+        self._in_a_open_rfq = False
+        self._cur_td_text = []
+        self._in_td = False
+
+    def handle_starttag(self, tag, attrs):
+        attr_map = dict(attrs)
+        el_id = attr_map.get("id")
+        if tag in ("input", "select", "button", "a") and el_id:
+            ctrl = {
+                "tagName": tag.upper(),
+                "id": el_id,
+                "type": attr_map.get("type", ""),
+                "value": attr_map.get("value", ""),
+                "checked": "checked" in attr_map,
+                "disabled": "disabled" in attr_map,
+                "href": attr_map.get("href", ""),
+                "options": [],
+            }
+            self.controls[el_id] = ctrl
+            if tag == "select":
+                self._cur_select = ctrl
+
+        if tag == "option" and self._cur_select is not None:
+            self._cur_option = {
+                "value": attr_map.get("value"),
+                "selected": "selected" in attr_map,
+                "text": "",
+            }
+
+        if tag == "tr" and "data-series" in attr_map:
+            self._cur_tr = {
+                "dataset": {
+                    k[5:]: v for k, v in attr_map.items() if k.startswith("data-")
+                },
+                "code": "",
+                "href": "",
+                "text": "",
+            }
+        if self._cur_tr is not None:
+            if tag == "code" and "mzl" in attr_map.get("class", ""):
+                self._in_code_mzl = True
+            if tag == "a" and "open-rfq" in attr_map.get("class", ""):
+                self._in_a_open_rfq = True
+                self._cur_tr["href"] = attr_map.get("href", "")
+            if tag == "td":
+                self._in_td = True
+
+    def handle_data(self, data):
+        if self._cur_option is not None:
+            self._cur_option["text"] += data
+        if self._cur_tr is not None:
+            self._cur_tr["text"] += data
+            if self._in_code_mzl:
+                self._cur_tr["code"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "option" and self._cur_option is not None and self._cur_select is not None:
+            if self._cur_option["value"] is None:
+                self._cur_option["value"] = self._cur_option["text"].strip()
+            self._cur_select["options"].append(self._cur_option)
+            if self._cur_option["selected"] or not self._cur_select["value"]:
+                self._cur_select["value"] = self._cur_option["value"]
+            self._cur_option = None
+        if tag == "select":
+            self._cur_select = None
+        if self._cur_tr is not None:
+            if tag == "code":
+                self._in_code_mzl = False
+            if tag == "a":
+                self._in_a_open_rfq = False
+            if tag == "td":
+                self._in_td = False
+            if tag == "tr":
+                self._cur_tr["code"] = self._cur_tr["code"].strip()
+                self._cur_tr["text"] = " ".join(self._cur_tr["text"].split())
+                self.catalog_rows.append(self._cur_tr)
+                self._cur_tr = None
+
+
+def _extract_inline_script(html_path: Path) -> str:
+    text = html_path.read_text(encoding="utf-8")
+    scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", text, flags=re.S | re.I)
+    # 跳过 application/ld+json，提取可执行业务 JS
+    js_blocks = [
+        s for s in scripts
+        if not s.lstrip().startswith("{") and not s.lstrip().startswith("[")
+    ]
+    assert js_blocks, f"No inline JS found in {html_path.name}"
+    return js_blocks[-1]
+
+
+def _run_node(script_code: str, payload: dict) -> dict:
+    proc = subprocess.run(
+        ["node", "-e", script_code],
+        input=json.dumps(payload),
+        text=True,
+        capture_output=True,
+        check=True,
+        encoding="utf-8",
+    )
+    return json.loads(proc.stdout)
+
+
+def test_muse4_compliance_and_sitemap_llms():
+    """验证 M2 所有 HTML/XML/TXT 文件严格满足 Muse 4 条红线并完成互链收录。"""
+    checked_pages = [
+        DOCS / "overseas-coil-rfq-builder.html",
+        DOCS / "parametric-coil-catalog.html",
+        DOCS / "index.html",
+        DOCS / "llms.txt",
+    ]
+    forbidden_patterns = [
+        r"within\s+24\s*h",
+        r"24-?hour\s+(?:drawing|quote)",
+        r"24h\s+(?:budget|quote|response|factory)",
+        r"no\s+ce\s*/\s*asme",
+        r"no\s+ce/asme",
+        r"100%\s+hydrostatic",
+        r"every\s+shipment\s+includes",
+        r"issued\s+per\s+unit",
+    ]
+    for path in checked_pages:
+        txt = path.read_text(encoding="utf-8")
+        low = txt.lower()
+        for pat in forbidden_patterns:
+            assert not re.search(pat, low), f"{path.name} matched forbidden Muse pattern: {pat}"
+        assert "sales@wxjnhr.com" in txt
+        assert "+86 187 9561 3962" in txt
+        assert "1 working day" in low or path.name == "llms.txt"
+
+    # 买方通用页禁用 China TSG 21-2016 Art. 1.5 横幅，统一用中性合规表述
+    for buyer_page in ("overseas-coil-rfq-builder.html", "parametric-coil-catalog.html", "index.html"):
+        txt = (DOCS / buyer_page).read_text(encoding="utf-8")
+        assert "China TSG 21-2016 Art. 1.5" not in txt
+        assert "custom non-statutory industrial replacement equipment" in txt
+        assert "2026-12-21" in txt
+
+    sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+    assert "overseas-coil-rfq-builder.html" in sitemap
+    assert "parametric-coil-catalog.html" in sitemap
+
+    llms = (DOCS / "llms.txt").read_text(encoding="utf-8")
+    assert "overseas-coil-rfq-builder.html" in llms
+    assert "parametric-coil-catalog.html" in llms
+
+
+def test_parametric_catalog_coverage_and_interoperability():
+    """验证参数化目录 >= 12 行，覆盖 5 系列 × 5 材质 × 6 工艺 × 7 法兰，且全部链接可互通 RFQ。"""
+    cat_html = (DOCS / "parametric-coil-catalog.html").read_text(encoding="utf-8")
+    parser = _ControlAndTableParser()
+    parser.feed(cat_html)
+    rows = parser.catalog_rows
+
+    assert len(rows) >= 12
+    assert {r["dataset"]["series"] for r in rows} >= {"SAC", "SRH", "ACC", "FGC", "SPHE"}
+    assert {r["dataset"]["mat"] for r in rows} == {"CU", "304", "316L", "CS20", "ND09"}
+    assert {r["dataset"]["fin"] for r in rows} == {"WF", "PF", "GF", "EF", "HF", "BF"}
+    assert {r["dataset"]["flange"] for r in rows} == {
+        "ANSI150", "ENPN16", "JIS10K", "GOSTPN16", "GOSTPN25", "HGT", "THREAD"
+    }
+
+    for r in rows:
+        ds = r["dataset"]
+        expected_code = (
+            f"MZL-{ds['series']}-{ds['mat']}-{ds['fin']}-{ds['rows']}R-"
+            f"{ds['fpi']}FPI-{ds['fl']}x{ds['fh']}x{ds['c']}-{ds['hand']}-{ds['flange']}"
+        )
+        assert r["code"] == expected_code
+        parsed = urlparse(r["href"])
+        assert parsed.path == "overseas-coil-rfq-builder.html"
+        qs = parse_qs(parsed.query)
+        assert qs["series"] == [ds["series"]]
+        assert qs["mat"] == [ds["mat"]]
+        assert qs["fin"] == [ds["fin"]]
+        assert qs["fl"] == [ds["fl"]]
+        assert qs["fh"] == [ds["fh"]]
+        assert qs["c"] == [ds["c"]]
+        assert qs["fpi"] == [ds["fpi"]]
+
+
+def test_rfq_builder_js_dfm_units_blocking_and_cad_exports():
+    """在 Node.js 中直接运行 overseas-coil-rfq-builder.html 脚本，实测 DFM、单位换算、阻断与四向 CAD 输出。"""
+    rfq_path = DOCS / "overseas-coil-rfq-builder.html"
+    cat_path = DOCS / "parametric-coil-catalog.html"
+
+    rfq_parser = _ControlAndTableParser()
+    rfq_parser.feed(rfq_path.read_text(encoding="utf-8"))
+    cat_parser = _ControlAndTableParser()
+    cat_parser.feed(cat_path.read_text(encoding="utf-8"))
+
+    rfq_js = _extract_inline_script(rfq_path)
+    cat_js = _extract_inline_script(cat_path)
+
+    node_runner = r"""
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert');
+
+const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
+
+function makeElement(spec = {}) {
+  return {
+    tagName: spec.tagName || 'DIV',
+    id: spec.id || '',
+    type: spec.type || '',
+    value: spec.value !== undefined ? String(spec.value) : '',
+    checked: Boolean(spec.checked),
+    disabled: Boolean(spec.disabled),
+    href: spec.href || '',
+    textContent: '',
+    innerHTML: '',
+    className: '',
+    style: {},
+    dataset: spec.dataset || {},
+    options: (spec.options || []).map(o => ({ value: o.value, text: o.text, selected: Boolean(o.selected) })),
+    attrs: {},
+    listeners: {},
+    classes: new Set(),
+    classList: {
+      add(c) { this._owner.classes.add(c); },
+      remove(c) { this._owner.classes.delete(c); },
+      toggle(c, force) {
+        if (force === undefined) {
+          if (this._owner.classes.has(c)) this._owner.classes.delete(c);
+          else this._owner.classes.add(c);
+        } else if (force) this._owner.classes.add(c);
+        else this._owner.classes.delete(c);
+      },
+      contains(c) { return this._owner.classes.has(c); }
+    },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k]; },
+    addEventListener(ev, fn) { (this.listeners[ev] ||= []).push(fn); },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    appendChild() {}
+  };
+}
+
+function initRfqDom(search = '') {
+  const elements = {};
+  for (const [id, spec] of Object.entries(payload.rfqControls)) {
+    const el = makeElement(spec);
+    el.classList._owner = el;
+    elements[id] = el;
+  }
+  const extraIds = [
+    'lbl-fl', 'lbl-fh', 'lbl-pitch', 'lbl-flow', 'lbl-depth', 'lbl-access-w', 'lbl-access-h',
+    'model-code', 'k-area', 'k-vel', 'k-fpi', 'readiness-label', 'readiness-missing', 'readiness-fill',
+    'status-box', 'dfm-list', 'svg-host', 'rfq-preview', 'copy-code-btn', 'copy-btn', 'print-btn',
+    'dl-scad-btn', 'dl-dxf-btn', 'dl-stl-btn', 'dl-json-btn', 'dl-btn', 'wa-link', 'mail-link', 'share-url-btn'
+  ];
+  for (const id of extraIds) {
+    if (!elements[id]) {
+      const el = makeElement({ id });
+      el.classList._owner = el;
+      elements[id] = el;
+    }
+  }
+
+  const sandbox = {
+    console,
+    Math,
+    Number,
+    String,
+    Boolean,
+    Array,
+    Object,
+    JSON,
+    URLSearchParams,
+    encodeURIComponent,
+    setTimeout,
+    clearTimeout,
+    navigator: { clipboard: { writeText: async () => {} } },
+    document: {
+      getElementById(id) { return elements[id] || makeElement({ id }); },
+      createElement(tag) { const e = makeElement({ tagName: tag.toUpperCase() }); e.classList._owner = e; return e; }
+    },
+    window: {
+      location: { search, origin: 'https://example.test', pathname: '/overseas-coil-rfq-builder.html' },
+      history: { replaceState() {} }
+    }
+  };
+  sandbox.window.window = sandbox.window;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(payload.rfqJs, sandbox);
+  return { api: sandbox.window.__MAZELU_RFQ__, elements };
+}
+
+// 1) URL Query mm/FPI + unit=imperial test
+const imperialRun = initRfqDom('?series=SAC&mat=CU&fin=PF&rows=4&fpi=8&fl=1500&fh=1000&c=220&hand=OE_LR&flange=ANSI150&unit=imperial');
+assert.strictEqual(imperialRun.elements.fl.value, '59.1');
+assert.strictEqual(imperialRun.elements.fh.value, '39.4');
+assert.strictEqual(imperialRun.elements.casingDepth.value, '8.7');
+assert.strictEqual(imperialRun.elements.finPitch.value, '8.0');
+assert.strictEqual(imperialRun.api.getState().modelCode, 'MZL-SAC-CU-PF-4R-8FPI-1500x1000x220-OE_LR-ANSI150');
+
+// 2) ProDesk 7 DFM rules + silent door skip + readiness
+const dfmRun = initRfqDom('');
+const els = dfmRun.elements;
+const api = dfmRun.api;
+
+// Rule 7 silent skip when blank or <= 0
+els.accessW.value = '';
+els.accessH.value = '';
+api.update();
+assert.ok(!api.getState().dfmChecks.some(c => c.code === 'SPLIT_COIL_RECOMMENDED' || c.code === 'DOOR_ACCESS_OK'));
+els.accessW.value = '0';
+els.accessH.value = '-10';
+api.update();
+assert.ok(!api.getState().dfmChecks.some(c => c.code === 'SPLIT_COIL_RECOMMENDED' || c.code === 'DOOR_ACCESS_OK'));
+
+// Rule 7 split-coil trigger when positive door dimensions exceeded
+els.fl.value = '1500';
+els.fh.value = '1000';
+els.accessW.value = '1500';
+els.accessH.value = '1000';
+api.update();
+assert.ok(api.getState().dfmChecks.some(c => c.code === 'SPLIT_COIL_RECOMMENDED'));
+
+// Rule 1 Dryer lint + Rule 2 velocity > 3.5 + Rule 3 coastal Cu+Al
+els.accessW.value = '';
+els.accessH.value = '';
+els.appType.value = 'Industrial Dryer Steam Heating Coil';
+els.finPitch.value = '2.54'; // 10 FPI < 3.2 mm
+els.airflow.value = '25000'; // 25000/3600 / 1.5 = 4.63 m/s > 3.5
+api.update();
+let codes = api.getState().dfmChecks.map(c => c.code);
+assert.ok(codes.includes('DRYER_LINT_CLOGGING'));
+assert.ok(codes.includes('HIGH_FACE_VELOCITY'));
+
+els.appType.value = 'Coastal / Marine 316L Anti-Corrosion Coil';
+els.tubeMat.value = 'CU';
+els.finMat.value = 'AL';
+els.airflow.value = '16000'; // 2.96 m/s in (2.6, 3.5]
+api.update();
+codes = api.getState().dfmChecks.map(c => c.code);
+assert.ok(codes.includes('COASTAL_GALVANIC'));
+assert.ok(codes.includes('MOISTURE_CARRYOVER'));
+
+// Rule 4 316L & Rule 5 ND09
+els.tubeMat.value = '316L';
+api.update();
+assert.ok(api.getState().dfmChecks.some(c => c.code === 'SS316L_CHLORIDE_SCC'));
+
+els.series.value = 'FGC';
+els.tubeMat.value = 'ND09';
+els.appType.value = 'Atmospheric Flue-Gas Air Preheater (ND Steel)';
+api.update();
+assert.ok(api.getState().dfmChecks.some(c => c.code === 'ND09_ACID_DEWPOINT'));
+assert.strictEqual(els['readiness-label'].textContent, '8 / 8 ready for 2D approval drawing');
+
+// 3) CTQ checkboxes reflected in RFQ preview & JSON
+els['ctq-pressure'].checked = true;
+els['ctq-mtr'].checked = true;
+api.update();
+assert.ok(els['rfq-preview'].textContent.includes('[X] 2D Approval Drawing [Included — Signed Before Steel Cut]'));
+assert.ok(els['rfq-preview'].textContent.includes('[X] Factory Pressure-Hold Test Record'));
+assert.ok(els['rfq-preview'].textContent.includes('[ ] Third-Party PMI / SGS / TÜV / BV Witness Inspection'));
+
+// 4) Non-positive & NaN blocking
+for (const bad of [{ field: 'fl', val: '0' }, { field: 'fh', val: '-5' }, { field: 'finPitch', val: '0' }, { field: 'qty', val: '0' }, { field: 'fl', val: 'abc' }]) {
+  const bRun = initRfqDom('');
+  bRun.elements[bad.field].value = bad.val;
+  bRun.api.update();
+  const st = bRun.api.getState();
+  assert.strictEqual(st.invalid, true);
+  assert.strictEqual(bRun.elements['dl-scad-btn'].disabled, true);
+  assert.strictEqual(bRun.elements['dl-dxf-btn'].disabled, true);
+  assert.strictEqual(bRun.elements['dl-stl-btn'].disabled, true);
+  assert.strictEqual(bRun.elements['dl-json-btn'].disabled, true);
+  assert.strictEqual(bRun.elements['dl-btn'].disabled, true);
+  assert.strictEqual(bRun.elements['wa-link'].href, '#');
+  assert.strictEqual(bRun.elements['mail-link'].href, '#');
+  assert.ok(!bRun.elements['rfq-preview'].textContent.includes('NaN'));
+}
+
+// 5) All 4 handedness + all 7 flange OD CAD exports (no NaN/Infinity, valid formats)
+const expectedOds = {
+  ANSI150: 228.6, ENPN16: 220.0, JIS10K: 210.0,
+  GOSTPN16: 215.0, GOSTPN25: 230.0, HGT: 220.0, THREAD: 0
+};
+const expectedHands = {
+  RH: ['RH', 'RH'], LH: ['LH', 'LH'], OE_LR: ['LH', 'RH'], OE_RL: ['RH', 'LH']
+};
+
+for (const [handCode, [inH, outH]] of Object.entries(expectedHands)) {
+  for (const [flgCode, expOd] of Object.entries(expectedOds)) {
+    const cRun = initRfqDom(`?series=SAC&mat=316L&fin=PF&rows=4&fpi=8&fl=1500&fh=1000&c=220&hand=${handCode}&flange=${flgCode}`);
+    const st = cRun.api.getState();
+    const scad = cRun.api.generateScad(st);
+    const dxf = cRun.api.generateDxf(st);
+    const stl = cRun.api.generateStl(st);
+    const pkg = JSON.parse(cRun.api.generateJsonPackage(st));
+
+    for (const txt of [scad, dxf, stl, JSON.stringify(pkg)]) {
+      assert.ok(!txt.includes('NaN') && !txt.includes('Infinity'), `NaN/Infinity in ${handCode}/${flgCode}`);
+    }
+    assert.ok(scad.includes(`inlet_hand         = "${inH}";`));
+    assert.ok(scad.includes(`outlet_hand        = "${outH}";`));
+    assert.ok(scad.includes(`flange_od_mm       = ${expOd.toFixed(1)};`));
+
+    assert.ok(dxf.includes('SECTION') && dxf.includes('ENTITIES') && dxf.trim().endsWith('EOF'));
+    assert.ok(dxf.includes(`INLET (${inH})`) && dxf.includes(`OUTLET (${outH})`));
+
+    assert.ok(stl.startsWith('solid MAZELU_COIL\n') && stl.trim().endsWith('endsolid MAZELU_COIL'));
+    const facetCount = (stl.match(/facet normal /g) || []).length;
+    const endFacetCount = (stl.match(/endfacet/g) || []).length;
+    assert.ok(facetCount > 20 && facetCount === endFacetCount);
+
+    assert.strictEqual(pkg.handedness.inlet_hand, inH);
+    assert.strictEqual(pkg.handedness.outlet_hand, outH);
+    assert.strictEqual(pkg.flange.flange_od_mm, expOd);
+  }
+}
+
+// 6) Catalog rows -> RFQ builder round-trip
+for (const row of payload.catalogRows) {
+  const q = '?' + row.href.split('?')[1];
+  const rRun = initRfqDom(q);
+  assert.strictEqual(rRun.api.getState().modelCode, row.code);
+  assert.strictEqual(rRun.api.getState().invalid, false);
+}
+
+// 7) Parametric Catalog JS filtering, sorting & unit toggle
+(function testCatalogJs() {
+  const catControls = {};
+  for (const [id, spec] of Object.entries(payload.catControls)) {
+    const el = makeElement(spec);
+    el.classList._owner = el;
+    catControls[id] = el;
+  }
+  const catRowEls = payload.catalogRows.map(r => {
+    const dimCell = makeElement({ tagName: 'TD' });
+    const linkEl = makeElement({ tagName: 'A', href: r.href });
+    const codeEl = makeElement({ tagName: 'CODE' });
+    codeEl.textContent = r.code;
+    const tr = makeElement({ tagName: 'TR', dataset: r.dataset });
+    tr.textContent = r.text;
+    tr.querySelector = sel => {
+      if (sel === '.dim-cell') return dimCell;
+      if (sel === 'a.open-rfq') return linkEl;
+      if (sel === 'code.mzl') return codeEl;
+      return null;
+    };
+    return tr;
+  });
+  catControls['catalog-body'] = makeElement({ tagName: 'TBODY' });
+  catControls['catalog-body'].querySelectorAll = () => catRowEls;
+  for (const extra of ['row-count', 'hdr-dim-unit']) {
+    if (!catControls[extra]) catControls[extra] = makeElement({ id: extra });
+  }
+  const catSandbox = {
+    console, Math, Number, String, Boolean, Array, Object, JSON, URLSearchParams, setTimeout, clearTimeout,
+    navigator: { clipboard: { writeText: async () => {} } },
+    document: { getElementById: id => catControls[id] || makeElement({ id }) },
+    window: {}
+  };
+  catSandbox.window.window = catSandbox.window;
+  catSandbox.globalThis = catSandbox;
+  vm.runInNewContext(payload.catJs, catSandbox);
+  const catApi = catSandbox.window.__MAZELU_CATALOG__;
+  assert.ok(catApi.getRows().length >= 15);
+
+  catControls['flt-series'].value = 'FGC';
+  catApi.applyFilterAndSort();
+  assert.strictEqual(catControls['row-count'].textContent, 'Showing 3 of 15 base configurations');
+
+  catControls['flt-series'].value = 'ALL';
+  catControls['flt-flange'].value = 'ANSI150';
+  catApi.setUnit('imperial');
+  const visibleAnsi = catRowEls.filter(tr => tr.style.display === '');
+  assert.strictEqual(visibleAnsi.length, 4);
+  assert.ok(visibleAnsi[0].querySelector('a.open-rfq').href.includes('unit=imperial'));
+})();
+
+console.log(JSON.stringify({ ok: true, testedCatalogRows: payload.catalogRows.length }));
+"""
+
+    res = _run_node(
+        node_runner,
+        {
+            "rfqControls": rfq_parser.controls,
+            "rfqJs": rfq_js,
+            "catControls": cat_parser.controls,
+            "catalogRows": cat_parser.catalog_rows,
+            "catJs": cat_js,
+        },
+    )
+    assert res["ok"] is True
+    assert res["testedCatalogRows"] >= 15

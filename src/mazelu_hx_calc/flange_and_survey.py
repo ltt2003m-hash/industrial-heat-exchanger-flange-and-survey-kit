@@ -90,6 +90,6 @@ def validate_field_survey(survey: dict[str, Any]) -> dict[str, Any]:
     return {
         "ready_for_approval_drawing": len(missing) == 0,
         "missing_fields": missing,
-        "reference_sheet_en": "https://www.wxmzlkj.com/geo/coil-measurement-sheet.html",
+        "reference_sheet_en": "https://www.wxjnhr.com/geo/coil-measurement-sheet.html",
         "reference_sheet_zh": "https://www.wxjnhr.com/geo/coil-measurement-zh.html",
     }

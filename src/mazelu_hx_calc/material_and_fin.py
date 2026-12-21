@@ -46,18 +46,18 @@ def evaluate_material_dewpoint(
             "recommended_material": "ND steel (09CrCuSb)",
             "alternative": "316L stainless steel (check chloride stress corrosion)",
             "avoid": "Ordinary carbon steel (rapid sulfuric acid dew-point pitting)",
-            "guide_url": "https://www.wxmzlkj.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html",
+            "guide_url": "https://www.wxjnhr.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html",
         }
     if chloride_present:
         return {
             "recommended_material": "316L stainless steel",
             "alternative": "Copper (clean non-ammonia water/air duty)",
             "avoid": "Ordinary carbon steel and 304 stainless steel in elevated chloride condensation",
-            "guide_url": "https://www.wxmzlkj.com/en/products/finned-tube-materials-and-fin-types.html",
+            "guide_url": "https://www.wxjnhr.com/en/products/finned-tube-materials-and-fin-types.html",
         }
     return {
         "recommended_material": "304 stainless steel or carbon steel",
         "alternative": "Copper (high-conductivity clean air/water cooling)",
         "avoid": "Unverified non-standard alloys outside workshop material scope",
-        "guide_url": "https://www.wxmzlkj.com/en/products/finned-tube-materials-and-fin-types.html",
+        "guide_url": "https://www.wxjnhr.com/en/products/finned-tube-materials-and-fin-types.html",
     }

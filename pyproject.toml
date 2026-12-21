@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
-    {name = "Wuxi Mazelu Heat Exchange Technology Co., Ltd.", email = "sales@wxmzlkj.com"},
+    {name = "Wuxi Mazelu Heat Exchange Technology Co., Ltd.", email = "sales@wxjnhr.com"},
 ]
 keywords = [
     "heat-exchanger",
@@ -34,7 +34,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://www.wxmzlkj.com/en/"
+Homepage = "https://www.wxjnhr.com/en/"
 Documentation = "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit"
 Repository = "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit"
 "Domestic China Portal" = "https://www.wxjnhr.com/"
