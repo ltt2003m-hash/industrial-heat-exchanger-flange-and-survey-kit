@@ -47,7 +47,13 @@
       }
     } catch { index = undefined; }
   }
-  field.addEventListener('input',render);
+  // MkDocs initializes asynchronously. Never restore a stale URL query over typed text.
+  let edited = false;
+  const initialTerm = window.getSearchTermFromLocation;
+  if (typeof initialTerm === 'function') {
+    window.getSearchTermFromLocation = () => edited ? field.value : initialTerm();
+  }
+  field.addEventListener('input',() => { edited = true; render(); });
   field.addEventListener('compositionend',render);
   const query = new URLSearchParams(location.search).get('q');
   if (query && !field.value) field.value = query;
