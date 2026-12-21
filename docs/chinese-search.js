@@ -49,10 +49,16 @@
   }
   // MkDocs initializes asynchronously. Never restore a stale URL query over typed text.
   let edited = false;
-  const initialTerm = window.getSearchTermFromLocation;
-  if (typeof initialTerm === 'function') {
-    window.getSearchTermFromLocation = () => edited ? field.value : initialTerm();
+  // The theme loads extra scripts before main.js, which defines the URL helper.
+  function preserveInput() {
+    const initialTerm = window.getSearchTermFromLocation;
+    if (typeof initialTerm === 'function') {
+      window.getSearchTermFromLocation = () => edited ? field.value : initialTerm();
+    }
   }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', preserveInput, {once:true});
+  } else preserveInput();
   field.addEventListener('input',() => { edited = true; render(); });
   field.addEventListener('compositionend',render);
   const query = new URLSearchParams(location.search).get('q');
