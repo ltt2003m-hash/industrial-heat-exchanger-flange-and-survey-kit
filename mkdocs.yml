@@ -8,6 +8,9 @@ exclude_docs: |
   /index.html
 nav:
   - Engineering Overview: index.md
+  - Global DN25-DN300 Five-Standard Flanges: dn25_dn300_five_standard_flange_manual.md
+  - Acid Dew-Point & 09CrCuSb ND Steel Manual: acid_dew_point_nd_steel_09crcusb_manual.md
+  - Quote Weight Audit, Air Cooler & Spiral Plate: coil_quote_air_cooler_and_spiral_plate_manual.md
   - 中文采购指南 · 厂家核验与报价对照: supplier-review-zh.md
   - Finned-Tube Selection & Process Matrix: industrial_finned_tube_selection_comparison_guide.md
   - TSG 21-2016 & TSG 11-2020 Scope Boundary: tsg21_2016_heat_exchanger_scope_boundary.md

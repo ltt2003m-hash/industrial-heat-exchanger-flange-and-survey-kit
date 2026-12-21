@@ -1,0 +1,102 @@
+{
+  "ssot_date": "2026-12-21",
+  "maintainer": "MAZELU Heat Exchange",
+  "official_website": "https://www.wxjnhr.com/",
+  "verified_materials_5": [
+    {
+      "code": "Cu-Al",
+      "name_en": "Copper Tube (TP2) + Aluminum / Copper Fins",
+      "name_zh": "紫铜管 + 铝片 / 铜片",
+      "tube_density_kg_m3": 8960,
+      "max_air_temp_c": 150,
+      "best_for": "Indoor clean AHU chilled-water & low-pressure heating coils",
+      "avoid_for": "Coastal salt mist, ammonia/amine vapor, acidic flue gas"
+    },
+    {
+      "code": "SS304",
+      "name_en": "304 Stainless Steel Tube & Fins",
+      "name_zh": "304 不锈钢管翅",
+      "tube_density_kg_m3": 7930,
+      "max_air_temp_c": 300,
+      "best_for": "Food-grade washdown drying, wet textile steam, mild corrosive air",
+      "avoid_for": "High-chloride coastal salt fog (>50 ppm Cl-) and sulfuric acid dew point"
+    },
+    {
+      "code": "SS316L",
+      "name_en": "316L Stainless Steel Tube & Fins (316L Frame)",
+      "name_zh": "316L 不锈钢管翅及框架",
+      "tube_density_kg_m3": 7980,
+      "max_air_temp_c": 350,
+      "best_for": "Coastal hotels/hospitals, Singapore/Gulf/Australia marine AHU & chemical washdown",
+      "avoid_for": "Concentrated hot sulfuric acid condensation below dew point (use 09CrCuSb ND steel)"
+    },
+    {
+      "code": "CS20",
+      "name_en": "Carbon Steel (20# Seamless) Tube + Steel / Al Fins",
+      "name_zh": "20# 碳钢无缝管 + 钢片/铝片",
+      "tube_density_kg_m3": 7850,
+      "max_air_temp_c": 350,
+      "best_for": "Dry industrial steam heaters, wood/grain/laundry dryers, thermal oil air heaters",
+      "avoid_for": "Wet chilled-water condensation and outdoor salt spray without corrosion allowance"
+    },
+    {
+      "code": "ND09",
+      "name_en": "ND Steel (09CrCuSb) Sulfuric-Acid Resistant Steel",
+      "name_zh": "ND 钢（09CrCuSb 耐硫酸露点腐蚀钢）",
+      "tube_density_kg_m3": 7850,
+      "max_air_temp_c": 380,
+      "best_for": "Atmospheric (<0.1 MPa) sulfur-bearing flue-gas air preheaters near 110-150 C acid dew point",
+      "avoid_for": "Statutory TSG 11-2020 pressure-retaining power-plant boiler components (excluded from supply scope)"
+    }
+  ],
+  "verified_fin_processes_6": [
+    {
+      "id": "winding",
+      "name_en": "Tension-Wound (L / LL / KL Foot)",
+      "name_zh": "缠绕翅片（L / LL / KL）",
+      "max_temp_c": 160,
+      "contact_resistance": "Medium (mechanical tension)",
+      "typical_duty": "Dry steam air heaters, laundry/textile dryers, economical retrofits"
+    },
+    {
+      "id": "plate_collar",
+      "name_en": "Mechanically Expanded Plate Fin (Collar)",
+      "name_zh": "套片式（机械胀管）",
+      "max_temp_c": 130,
+      "contact_resistance": "Low at ambient/chilled duty",
+      "typical_duty": "AHU chilled-water cooling coils, cleanroom/hospital HVAC"
+    },
+    {
+      "id": "embedded_g",
+      "name_en": "G-Type Embedded Fin",
+      "name_zh": "镶嵌翅片（G 型槽嵌）",
+      "max_temp_c": 350,
+      "contact_resistance": "Low & cyclic-shock resistant",
+      "typical_duty": "High-temperature air coolers, thermal cycling & refinery process air"
+    },
+    {
+      "id": "extruded",
+      "name_en": "Bimetallic Extruded (Integral Rolling)",
+      "name_zh": "整体轧制双金属翅片（DR/KL 轧制）",
+      "max_temp_c": 260,
+      "contact_resistance": "Very low; seals base tube against moisture",
+      "typical_duty": "Outdoor industrial air coolers, coastal humid/dusty environments requiring washdown"
+    },
+    {
+      "id": "hf_welded",
+      "name_en": "High-Frequency Helical Welded Fin",
+      "name_zh": "高频焊螺旋翅片",
+      "max_temp_c": 450,
+      "contact_resistance": "Metallurgical bond (zero gap)",
+      "typical_duty": "Atmospheric flue-gas air preheaters (09CrCuSb ND steel / carbon steel / stainless), dusty exhaust"
+    },
+    {
+      "id": "brazed",
+      "name_en": "Furnace / Vacuum Brazed Fin",
+      "name_zh": "钎焊翅片",
+      "max_temp_c": 320,
+      "contact_resistance": "Metallurgical bond, ultra-compact",
+      "typical_duty": "Compact stainless/copper specialty heat exchangers and high-vibration modules"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "profile": "data-package",
+  "name": "mazelu-open-thermal-engineering-datasets",
+  "title": "MAZELU Heat Exchange Open Industrial Flange (DN25-DN300) & Finned-Tube Engineering Datasets",
+  "version": "2026.12.21",
+  "license": "CC-BY-4.0",
+  "homepage": "https://ltt2003m-hash.github.io/",
+  "contributors": [
+    {
+      "title": "MAZELU Heat Exchange",
+      "path": "https://www.wxjnhr.com/",
+      "email": "sales@wxjnhr.com",
+      "role": "publisher"
+    }
+  ],
+  "resources": [
+    {
+      "name": "global-flange-dimensions-dn25-dn300-5std",
+      "path": "global_flange_dimensions_dn25_dn300_5std.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "60 verified dimensional records across 12 nominal sizes (DN25 to DN300 / 1 inch to 12 inch) for HG/T 20592 PN16, EN 1092-1 PN16, ANSI/ASME B16.5 Class 150, JIS B2220 10K, and GOST 33259-2015 PN16 Row 1."
+    },
+    {
+      "name": "finned-tube-6-processes-and-5-materials",
+      "path": "finned_tube_6_processes_and_5_materials.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "description": "Verified 5 industrial heat-exchanger materials and 6 fin-bonding processes with operating temperature ceilings and application boundaries."
+    }
+  ]
+}

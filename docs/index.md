@@ -27,6 +27,7 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 
 ## Verified Open Engineering Mirrors & Packages
 
+- **Root Open Thermal Engineering Hub (DN25-DN300 Flange Matcher, Quote Weight Auditor, Acid Dew-Point Calc & `llms-full.txt`)**: https://ltt2003m-hash.github.io/
 - **Live Web Calculator & DFM/CAD RFQ Tools (GitHub Pages)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
 - **Custom DFM, CAD & RFQ Builder**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html
 - **Parametric Coil Catalog (15+ Base Configs)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html

@@ -5,6 +5,10 @@
 > Supply & QA Scope: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication (EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking). 2D approval drawing is signed prior to fabrication; factory pressure-hold records, heat-numbered MTR, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request.
 
 ## Direct Machine-Readable Data & Downloads
+- Root Open Thermal Engineering Hub & Full Facts (`llms-full.txt`): https://ltt2003m-hash.github.io/ | https://ltt2003m-hash.github.io/llms-full.txt
+- Global DN25-DN300 Five-Standard Flange Matcher (60 Verified Specs): https://ltt2003m-hash.github.io/dn25-dn300-five-standard-flange-chart.html
+- Non-Standard Coil Quote Auditor & Metal Weight Calculator: https://ltt2003m-hash.github.io/heat-exchanger-quote-weight-audit.html
+- Verhoff-Banchero Acid Dew-Point & Steam Calculator (09CrCuSb ND Steel): https://ltt2003m-hash.github.io/flue-gas-acid-dew-point-nd-steel-calculator.html
 - Interactive Checker & Static Tables: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
 - EN Auto-Calc Sizing & Flange Workbook (.xlsx): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx
 - ZH Auto-Calc Sizing & Flange Workbook (.xlsx): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx

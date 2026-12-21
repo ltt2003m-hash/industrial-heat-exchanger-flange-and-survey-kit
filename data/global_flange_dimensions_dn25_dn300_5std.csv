@@ -1,0 +1,61 @@
+dn,dn_mm,nps_inch,standard,pressure_class,region,od_mm,pcd_mm,bolt_count,bolt_hole_mm,notes
+DN25,25,"1""",HG/T 20592-2009,PN16,China (European Metric Series),115.0,85.0,4,14.0,EN/HG/GOST share 85 mm PCD; ANSI 79.4 mm & JIS 90 mm do NOT mate.
+DN25,25,"1""",EN 1092-1,PN16,Europe / UK / Ukraine,115.0,85.0,4,14.0,EN/HG/GOST share 85 mm PCD; ANSI 79.4 mm & JIS 90 mm do NOT mate.
+DN25,25,"1""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,108.0,79.4,4,15.9,EN/HG/GOST share 85 mm PCD; ANSI 79.4 mm & JIS 90 mm do NOT mate.
+DN25,25,25A,JIS B2220,10K,Japan / East & Southeast Asia,125.0,90.0,4,19.0,EN/HG/GOST share 85 mm PCD; ANSI 79.4 mm & JIS 90 mm do NOT mate.
+DN25,25,"1""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,115.0,85.0,4,14.0,EN/HG/GOST share 85 mm PCD; ANSI 79.4 mm & JIS 90 mm do NOT mate.
+DN32,32,"1-1/4""",HG/T 20592-2009,PN16,China (European Metric Series),140.0,100.0,4,18.0,GOST Row 1 OD is 135 mm (5 mm smaller than EN 140 mm); JIS shares 100 mm PCD with 19 mm holes.
+DN32,32,"1-1/4""",EN 1092-1,PN16,Europe / UK / Ukraine,140.0,100.0,4,18.0,GOST Row 1 OD is 135 mm (5 mm smaller than EN 140 mm); JIS shares 100 mm PCD with 19 mm holes.
+DN32,32,"1-1/4""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,117.5,88.9,4,15.9,GOST Row 1 OD is 135 mm (5 mm smaller than EN 140 mm); JIS shares 100 mm PCD with 19 mm holes.
+DN32,32,32A,JIS B2220,10K,Japan / East & Southeast Asia,135.0,100.0,4,19.0,GOST Row 1 OD is 135 mm (5 mm smaller than EN 140 mm); JIS shares 100 mm PCD with 19 mm holes.
+DN32,32,"1-1/4""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,135.0,100.0,4,18.0,GOST Row 1 OD is 135 mm (5 mm smaller than EN 140 mm); JIS shares 100 mm PCD with 19 mm holes.
+DN40,40,"1-1/2""",HG/T 20592-2009,PN16,China (European Metric Series),150.0,110.0,4,18.0,GOST Row 1 OD is 145 mm vs EN 150 mm; JIS 105 mm and ANSI 98.4 mm differ on PCD.
+DN40,40,"1-1/2""",EN 1092-1,PN16,Europe / UK / Ukraine,150.0,110.0,4,18.0,GOST Row 1 OD is 145 mm vs EN 150 mm; JIS 105 mm and ANSI 98.4 mm differ on PCD.
+DN40,40,"1-1/2""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,127.0,98.4,4,15.9,GOST Row 1 OD is 145 mm vs EN 150 mm; JIS 105 mm and ANSI 98.4 mm differ on PCD.
+DN40,40,40A,JIS B2220,10K,Japan / East & Southeast Asia,140.0,105.0,4,19.0,GOST Row 1 OD is 145 mm vs EN 150 mm; JIS 105 mm and ANSI 98.4 mm differ on PCD.
+DN40,40,"1-1/2""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,145.0,110.0,4,18.0,GOST Row 1 OD is 145 mm vs EN 150 mm; JIS 105 mm and ANSI 98.4 mm differ on PCD.
+DN50,50,"2""",HG/T 20592-2009,PN16,China (European Metric Series),165.0,125.0,4,18.0,GOST Row 1 OD is 160 mm vs EN 165 mm; ANSI 120.7 mm and JIS 120.0 mm are 0.7 mm apart—verify with caliper.
+DN50,50,"2""",EN 1092-1,PN16,Europe / UK / Ukraine,165.0,125.0,4,18.0,GOST Row 1 OD is 160 mm vs EN 165 mm; ANSI 120.7 mm and JIS 120.0 mm are 0.7 mm apart—verify with caliper.
+DN50,50,"2""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,152.4,120.7,4,19.1,GOST Row 1 OD is 160 mm vs EN 165 mm; ANSI 120.7 mm and JIS 120.0 mm are 0.7 mm apart—verify with caliper.
+DN50,50,50A,JIS B2220,10K,Japan / East & Southeast Asia,155.0,120.0,4,19.0,GOST Row 1 OD is 160 mm vs EN 165 mm; ANSI 120.7 mm and JIS 120.0 mm are 0.7 mm apart—verify with caliper.
+DN50,50,"2""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,160.0,125.0,4,18.0,GOST Row 1 OD is 160 mm vs EN 165 mm; ANSI 120.7 mm and JIS 120.0 mm are 0.7 mm apart—verify with caliper.
+DN65,65,"2-1/2""",HG/T 20592-2009,PN16,China (European Metric Series),185.0,145.0,4,18.0,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
+DN65,65,"2-1/2""",EN 1092-1,PN16,Europe / UK / Ukraine,185.0,145.0,4,18.0,Modern EN 1092-1 DN65 PN16 specifies 8 holes (older 4 holes); verify hole count. EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
+DN65,65,"2-1/2""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,177.8,139.7,4,19.1,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
+DN65,65,65A,JIS B2220,10K,Japan / East & Southeast Asia,175.0,140.0,4,19.0,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
+DN65,65,"2-1/2""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,180.0,145.0,4,18.0,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
+DN80,80,"3""",HG/T 20592-2009,PN16,China (European Metric Series),200.0,160.0,8,18.0,ANSI 3-inch Class 150 has ONLY 4 bolts vs 8 bolts on EN/HG/JIS/GOST (legacy GOST 12820 DN80 also had 4-hole variants).
+DN80,80,"3""",EN 1092-1,PN16,Europe / UK / Ukraine,200.0,160.0,8,18.0,ANSI 3-inch Class 150 has ONLY 4 bolts vs 8 bolts on EN/HG/JIS/GOST (legacy GOST 12820 DN80 also had 4-hole variants).
+DN80,80,"3""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,190.5,152.4,4,19.1,ANSI 3-inch Class 150 has ONLY 4 bolts vs 8 bolts on EN/HG/JIS/GOST (legacy GOST 12820 DN80 also had 4-hole variants).
+DN80,80,80A,JIS B2220,10K,Japan / East & Southeast Asia,185.0,150.0,8,19.0,ANSI 3-inch Class 150 has ONLY 4 bolts vs 8 bolts on EN/HG/JIS/GOST (legacy GOST 12820 DN80 also had 4-hole variants).
+DN80,80,"3""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,195.0,160.0,8,18.0,ANSI 3-inch Class 150 has ONLY 4 bolts vs 8 bolts on EN/HG/JIS/GOST (legacy GOST 12820 DN80 also had 4-hole variants).
+DN100,100,"4""",HG/T 20592-2009,PN16,China (European Metric Series),220.0,180.0,8,18.0,"Classic retrofit trap: all 5 standards have 8 holes, yet GOST Row 1 OD=215 mm, JIS PCD=175 mm, ANSI PCD=190.5 mm."
+DN100,100,"4""",EN 1092-1,PN16,Europe / UK / Ukraine,220.0,180.0,8,18.0,"Classic retrofit trap: all 5 standards have 8 holes, yet GOST Row 1 OD=215 mm, JIS PCD=175 mm, ANSI PCD=190.5 mm."
+DN100,100,"4""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,228.6,190.5,8,19.1,"Classic retrofit trap: all 5 standards have 8 holes, yet GOST Row 1 OD=215 mm, JIS PCD=175 mm, ANSI PCD=190.5 mm."
+DN100,100,100A,JIS B2220,10K,Japan / East & Southeast Asia,210.0,175.0,8,19.0,"Classic retrofit trap: all 5 standards have 8 holes, yet GOST Row 1 OD=215 mm, JIS PCD=175 mm, ANSI PCD=190.5 mm."
+DN100,100,"4""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,215.0,180.0,8,18.0,"Classic retrofit trap: all 5 standards have 8 holes, yet GOST Row 1 OD=215 mm, JIS PCD=175 mm, ANSI PCD=190.5 mm."
+DN125,125,"5""",HG/T 20592-2009,PN16,China (European Metric Series),250.0,210.0,8,18.0,JIS 125A shares 210 mm PCD with EN/HG/GOST but uses larger 23 mm holes (M20 vs M16); GOST OD=245 mm.
+DN125,125,"5""",EN 1092-1,PN16,Europe / UK / Ukraine,250.0,210.0,8,18.0,JIS 125A shares 210 mm PCD with EN/HG/GOST but uses larger 23 mm holes (M20 vs M16); GOST OD=245 mm.
+DN125,125,"5""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,254.0,215.9,8,22.4,JIS 125A shares 210 mm PCD with EN/HG/GOST but uses larger 23 mm holes (M20 vs M16); GOST OD=245 mm.
+DN125,125,125A,JIS B2220,10K,Japan / East & Southeast Asia,250.0,210.0,8,23.0,JIS 125A shares 210 mm PCD with EN/HG/GOST but uses larger 23 mm holes (M20 vs M16); GOST OD=245 mm.
+DN125,125,"5""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,245.0,210.0,8,18.0,JIS 125A shares 210 mm PCD with EN/HG/GOST but uses larger 23 mm holes (M20 vs M16); GOST OD=245 mm.
+DN150,150,"6""",HG/T 20592-2009,PN16,China (European Metric Series),285.0,240.0,8,22.0,Dangerously close PCDs: EN/HG/GOST/JIS=240 mm vs ANSI=241.3 mm (1.3 mm mismatch); GOST/JIS OD=280 mm vs EN 285 mm.
+DN150,150,"6""",EN 1092-1,PN16,Europe / UK / Ukraine,285.0,240.0,8,22.0,Dangerously close PCDs: EN/HG/GOST/JIS=240 mm vs ANSI=241.3 mm (1.3 mm mismatch); GOST/JIS OD=280 mm vs EN 285 mm.
+DN150,150,"6""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,279.4,241.3,8,22.4,Dangerously close PCDs: EN/HG/GOST/JIS=240 mm vs ANSI=241.3 mm (1.3 mm mismatch); GOST/JIS OD=280 mm vs EN 285 mm.
+DN150,150,150A,JIS B2220,10K,Japan / East & Southeast Asia,280.0,240.0,8,23.0,Dangerously close PCDs: EN/HG/GOST/JIS=240 mm vs ANSI=241.3 mm (1.3 mm mismatch); GOST/JIS OD=280 mm vs EN 285 mm.
+DN150,150,"6""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,280.0,240.0,8,22.0,Dangerously close PCDs: EN/HG/GOST/JIS=240 mm vs ANSI=241.3 mm (1.3 mm mismatch); GOST/JIS OD=280 mm vs EN 285 mm.
+DN200,200,"8""",HG/T 20592-2009,PN16,China (European Metric Series),340.0,295.0,12,22.0,ANSI 8-inch Class 150 has 8 holes vs 12 holes on EN/HG/GOST/JIS; GOST Row 1 OD=335 mm vs EN 340 mm.
+DN200,200,"8""",EN 1092-1,PN16,Europe / UK / Ukraine,340.0,295.0,12,22.0,ANSI 8-inch Class 150 has 8 holes vs 12 holes on EN/HG/GOST/JIS; GOST Row 1 OD=335 mm vs EN 340 mm.
+DN200,200,"8""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,342.9,298.5,8,22.4,ANSI 8-inch Class 150 has 8 holes vs 12 holes on EN/HG/GOST/JIS; GOST Row 1 OD=335 mm vs EN 340 mm.
+DN200,200,200A,JIS B2220,10K,Japan / East & Southeast Asia,330.0,290.0,12,23.0,ANSI 8-inch Class 150 has 8 holes vs 12 holes on EN/HG/GOST/JIS; GOST Row 1 OD=335 mm vs EN 340 mm.
+DN200,200,"8""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,335.0,295.0,12,22.0,ANSI 8-inch Class 150 has 8 holes vs 12 holes on EN/HG/GOST/JIS; GOST Row 1 OD=335 mm vs EN 340 mm.
+DN250,250,"10""",HG/T 20592-2009,PN16,China (European Metric Series),405.0,355.0,12,26.0,EN/HG/GOST PN16 PCD is 355 mm (do NOT confuse with PN10 350 mm); ANSI PCD is 362.0 mm.
+DN250,250,"10""",EN 1092-1,PN16,Europe / UK / Ukraine,405.0,355.0,12,26.0,EN/HG/GOST PN16 PCD is 355 mm (do NOT confuse with PN10 350 mm); ANSI PCD is 362.0 mm.
+DN250,250,"10""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,406.4,362.0,12,25.4,EN/HG/GOST PN16 PCD is 355 mm (do NOT confuse with PN10 350 mm); ANSI PCD is 362.0 mm.
+DN250,250,250A,JIS B2220,10K,Japan / East & Southeast Asia,400.0,355.0,12,25.0,EN/HG/GOST PN16 PCD is 355 mm (do NOT confuse with PN10 350 mm); ANSI PCD is 362.0 mm.
+DN250,250,"10""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,405.0,355.0,12,26.0,EN/HG/GOST PN16 PCD is 355 mm (do NOT confuse with PN10 350 mm); ANSI PCD is 362.0 mm.
+DN300,300,"12""",HG/T 20592-2009,PN16,China (European Metric Series),460.0,410.0,12,26.0,JIS 300A 10K jumps to 16 bolts on 400 mm PCD; EN/HG/GOST PN16 uses 12 bolts on 410 mm PCD (PN10 is 400 mm).
+DN300,300,"12""",EN 1092-1,PN16,Europe / UK / Ukraine,460.0,410.0,12,26.0,JIS 300A 10K jumps to 16 bolts on 400 mm PCD; EN/HG/GOST PN16 uses 12 bolts on 410 mm PCD (PN10 is 400 mm).
+DN300,300,"12""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,482.6,431.8,12,25.4,JIS 300A 10K jumps to 16 bolts on 400 mm PCD; EN/HG/GOST PN16 uses 12 bolts on 410 mm PCD (PN10 is 400 mm).
+DN300,300,300A,JIS B2220,10K,Japan / East & Southeast Asia,445.0,400.0,16,25.0,JIS 300A 10K jumps to 16 bolts on 400 mm PCD; EN/HG/GOST PN16 uses 12 bolts on 410 mm PCD (PN10 is 400 mm).
+DN300,300,"12""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,460.0,410.0,12,26.0,JIS 300A 10K jumps to 16 bolts on 400 mm PCD; EN/HG/GOST PN16 uses 12 bolts on 410 mm PCD (PN10 is 400 mm).

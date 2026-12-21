@@ -8,6 +8,12 @@ from .lmtd_ntu import air_side_duty_kw, lmtd_counterflow, face_velocity_m_s
 from .flange_and_survey import DN100_FLANGES, identify_dn100_flange, check_flange_pair_compatibility, validate_field_survey
 from .material_and_fin import VERIFIED_MATERIALS, FIN_BONDING_METHODS, recommend_fin_bonding, evaluate_material_dewpoint
 from .regulatory_scope import check_regulatory_scope
+from .advanced_audit import (
+    load_dn25_dn300_flanges,
+    match_global_flange_dn25_dn300,
+    calculate_verhoff_banchero_acid_dew_point,
+    audit_finned_coil_core_mass,
+)
 
 __all__ = [
     "air_side_duty_kw",
@@ -22,5 +28,9 @@ __all__ = [
     "recommend_fin_bonding",
     "evaluate_material_dewpoint",
     "check_regulatory_scope",
+    "load_dn25_dn300_flanges",
+    "match_global_flange_dn25_dn300",
+    "calculate_verhoff_banchero_acid_dew_point",
+    "audit_finned_coil_core_mass",
 ]
 __version__ = "0.1.2"
