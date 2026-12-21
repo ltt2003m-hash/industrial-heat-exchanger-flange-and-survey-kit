@@ -1,5 +1,7 @@
 # 翅片管换热器厂家怎么选？从报价单核对到交货记录
 
+[中文现场交接单 · 蒸汽盘管和表冷器没有图纸怎么量](coil-survey-handover-zh.md)
+
 **先让两家按同一份工况和接口图报价，再核对谁制造、谁签约、谁交检验记录。** 如果一家只报盘管，另一家包含框架和拆装，先拆开这些费用。未列出的项目标为“待确认”，不能直接算作免费或已包含。
 
 [下载供应商核对表 CSV（12 项）](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/supplier-review-zh.csv) · [在线逐项对比报价](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/quote-scope.html)

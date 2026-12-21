@@ -1,5 +1,7 @@
 # MAZELU Heat Exchange — Industrial Heat Exchanger Engineering Reference & Open Toolkit (`mazelu-hx-calc`)
 
+[中文现场交接单 · 蒸汽盘管和表冷器没有图纸怎么量](coil-survey-handover-zh.md)
+
 [中文采购指南 · 翅片管换热器厂家核验与报价对照](supplier-review-zh.md)
 
 Welcome to the Read the Docs static engineering documentation for **mazelu-hx-calc** and the **Industrial Heat Exchanger Engineering Reference Kit**.
@@ -7,7 +9,7 @@ Welcome to the Read the Docs static engineering documentation for **mazelu-hx-ca
 - **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxjnhr.com/en/) (USCC: `91320211MAE9BLQ11B`)
 - **Domestic Mainland China Affiliate**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (USCC: `91320583MA1MKWGX7C`)
 - **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export: `sales@wxjnhr.com` · Mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
-- **Supply & Compliance Scope**: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication (EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking). Sizing and interfaces follow `GB/T 151` engineering practice, with a 2D approval drawing signed prior to fabrication. Factory hydrostatic/pneumatic pressure-hold test records, heat-number MTRs, and third-party PMI/SGS/TÜV/BV witness inspection are available per project specification / on request.
+- **Project scope** — Atmospheric and micro-positive-pressure inquiries only. Confirm drawings, individual test records and material reports in the order. Neither company currently holds ISO, ASME, PED, SGS or TÜV certification.
 
 ## Core Capabilities
 
