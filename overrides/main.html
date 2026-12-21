@@ -1,0 +1,21 @@
+{% set html %}{% include "base.html" %}{% endset %}
+{% if page and page.file.src_uri in config.extra.guides %}
+{% set guide = config.extra.guides[page.file.src_uri] %}
+{% set lang = guide.lang %}
+{% set title = guide.title ~ ' | MAZELU' %}
+{% set meta %}
+{% if not page.is_homepage %}<meta name="description" content="{{ guide.summary|e }}">{% endif %}
+<meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+<meta property="og:title" content="{{ title|e }}">
+<meta property="og:description" content="{{ guide.summary|e }}">
+<meta property="og:url" content="{{ page.canonical_url|e }}">
+<meta property="og:locale" content="{{ 'zh_CN' if lang == 'zh-CN' else 'en_US' }}">
+<meta property="og:site_name" content="MAZELU Heat Exchange">
+<script type="application/ld+json">{{ {'@context':'https://schema.org','@type':'CollectionPage' if page.is_homepage else 'TechArticle','name':guide.title,'description':guide.summary,'inLanguage':lang,'url':page.canonical_url,'publisher':{'@type':'Organization','name':'MAZELU Heat Exchange','url':'https://www.wxjnhr.com/'}} | tojson }}</script>
+{% endset %}
+{% set before, remainder = html.split('<title>',1) %}
+{% set after = remainder.split('</title>',1)[1] %}
+{{ before|replace('lang="en"', 'lang="' ~ lang ~ '"', 1)|safe }}<title>{{ title|e }}</title>{{ meta|safe }}{{ after|safe }}
+{% else %}
+{{ html|safe }}
+{% endif %}
