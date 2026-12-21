@@ -30,6 +30,8 @@ HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commerc
 
 ## 2. Download Auto-Calc AHU & Split-Coil Retrofit Tools
 
+- **Interactive DFM, Split-Coil Door Check & CAD (`.SCAD`/`.DXF`/`.STL`) RFQ Builder**: [overseas-coil-rfq-builder.html](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html?series=SAC&mat=316L)
+- **Parametric Coil Catalog (15+ Base Configurations)**: [parametric-coil-catalog.html](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html)
 - **Live Auto-Calc Sizing, Face-Velocity & DN100 Flange Workbook (`.xlsx`)**: [mazelu-hx-selection-and-replacement-workbook-en.xlsx](downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx) (4 sheets, 13 native Excel formulas, zero macros)
 - **No-Drawing Field Survey Sheet with Split-Coil Checkbox**: [High-Res PNG (2400px)](downloads/mazelu-coil-measurement-diagram-en.png) · [Printable A4 PDF](downloads/mazelu-coil-measurement-sheet-a4-en.pdf) · [Vector SVG](downloads/mazelu-coil-measurement-diagram-en.svg)
 
@@ -38,6 +40,6 @@ HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commerc
 ## 3. Non-Statutory Export Scope & QA Documentation (MAZELU Heat Exchange)
 
 - **Workshop Verification**: [Wuxi Hudai Workshop Photos](https://www.wxjnhr.com/factory.html) · [Public Trust & Entity Ledger](https://www.wxjnhr.com/en/trust.html) · [Open Supply Hub `CN2026350XWG1S6`](https://opensupplyhub.org/production-locations/CN2026350XWG1S6)
-- **Packaging & Inspection**: ISPM-free export plywood crating; mill Material Test Reports (MTR) and unit factory hydrostatic/pneumatic leak test records supplied per shipment.
-- **Compliance Transparency**: No active ISO 9001, ASME U-Stamp, PED, or CE certificates are held. EU/UK deliveries apply strictly to chilled-water/hot-water/low-pressure air coils falling inside **PED 2014/68/EU Article 4(3) SEP** (or UK PESR 2016 Reg. 8 SEP), supplied without CE/UKCA pressure-vessel marking. Production commences only after buyer sign-off on MAZELU approval CAD drawings.
+- **QA Documentation & Packaging**: 2D approval drawing is included and signed prior to fabrication (we aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication). Factory pressure-hold test logs, heat-number Material Test Reports (MTR), third-party PMI/SGS/TÜV/BV witness inspection, and export plywood crating are available per project specification / on request.
+- **Supply Scope**: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and specifications are confirmed on the 2D approval drawing prior to fabrication (for EU/UK PED Art. 4(3) SEP details, see [eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)). Production commences only after buyer sign-off on MAZELU Heat Exchange approval CAD drawings.
 - **Direct Engineering RFQ**: **`sales@wxjnhr.com`** | Tel / WhatsApp: **`+86 187 9561 3962`**

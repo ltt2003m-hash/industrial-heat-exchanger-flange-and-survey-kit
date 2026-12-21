@@ -296,25 +296,25 @@
             <td>EU / UK Non-Boiler Exhaust Recovery (EN PN16)</td>
             <td class="actions"><a class="btn-sm primary open-rfq" href="overseas-coil-rfq-builder.html?series=FGC&amp;mat=316L&amp;fin=HF&amp;rows=6&amp;fpi=6&amp;fl=1600&amp;fh=1100&amp;c=340&amp;hand=RH&amp;flange=ENPN16&amp;unit=metric">Open in DFM &amp; CAD →</a><button type="button" class="btn-sm copy-row-code">Copy Code</button></td>
           </tr>
-          <tr data-series="SPHE" data-mat="304" data-fin="WF" data-rows="2" data-fpi="6" data-fl="1100" data-fh="1100" data-c="450" data-hand="RH" data-flange="HGT" data-region="Slurry / Viscous Exchange" data-notes="Spiral-plate liquid-liquid unit replacement envelope">
+          <tr data-series="SPHE" data-mat="304" data-fin="WF" data-rows="2" data-fpi="6" data-fl="1100" data-fh="1100" data-c="450" data-hand="RH" data-flange="HGT" data-region="Slurry / Viscous Exchange" data-notes="Spiral-plate liquid-liquid unit reference envelope only (no air-side fins)">
             <td><code class="mzl">MZL-SPHE-304-WF-2R-6FPI-1100x1100x450-RH-HGT</code></td>
             <td><strong>SPHE</strong> · Spiral-Plate Liquid-Liquid Exchanger</td>
-            <td>SUS304 Plate / Channel Assembly</td>
+            <td>SUS304 Spiral-Plate Assembly (Reference Envelope Only — No Air-Side Fins)</td>
             <td class="dim-cell">1100 × 1100 × 450 mm (43.3" × 43.3" × 17.7")</td>
-            <td>2R · 6 FPI (Ref. Pitch)</td>
+            <td>Spiral-Plate Ref. (No Air-Side Fins)</td>
             <td><span class="tag">RH</span> <span class="tag">HGT</span></td>
             <td>China / SEA Pulp &amp; Wastewater (Non-Statutory Envelope)</td>
-            <td class="actions"><a class="btn-sm primary open-rfq" href="overseas-coil-rfq-builder.html?series=SPHE&amp;mat=304&amp;fin=WF&amp;rows=2&amp;fpi=6&amp;fl=1100&amp;fh=1100&amp;c=450&amp;hand=RH&amp;flange=HGT&amp;unit=metric">Open in DFM &amp; CAD →</a><button type="button" class="btn-sm copy-row-code">Copy Code</button></td>
+            <td class="actions"><a class="btn-sm primary open-rfq" href="overseas-coil-rfq-builder.html?series=SPHE&amp;mat=304&amp;fin=WF&amp;rows=2&amp;fpi=6&amp;fl=1100&amp;fh=1100&amp;c=450&amp;hand=RH&amp;flange=HGT&amp;unit=metric">Open Envelope in CAD →</a><button type="button" class="btn-sm copy-row-code">Copy Code</button></td>
           </tr>
-          <tr data-series="SPHE" data-mat="316L" data-fin="BF" data-rows="2" data-fpi="8" data-fl="900" data-fh="900" data-c="380" data-hand="LH" data-flange="ANSI150" data-region="Chemical Condensing" data-notes="316L detachable spiral-plate condenser envelope">
+          <tr data-series="SPHE" data-mat="316L" data-fin="BF" data-rows="2" data-fpi="8" data-fl="900" data-fh="900" data-c="380" data-hand="LH" data-flange="ANSI150" data-region="Chemical Condensing" data-notes="316L detachable spiral-plate condenser reference envelope only (no air-side fins)">
             <td><code class="mzl">MZL-SPHE-316L-BF-2R-8FPI-900x900x380-LH-ANSI150</code></td>
             <td><strong>SPHE</strong> · 316L Detachable Spiral-Plate Unit</td>
-            <td>SUS316L Corrosion-Resistant Assembly</td>
+            <td>SUS316L Spiral-Plate Assembly (Reference Envelope Only — No Air-Side Fins)</td>
             <td class="dim-cell">900 × 900 × 380 mm (35.4" × 35.4" × 15.0")</td>
-            <td>2R · 8 FPI (Ref. Pitch)</td>
+            <td>Spiral-Plate Ref. (No Air-Side Fins)</td>
             <td><span class="tag">LH</span> <span class="tag">ANSI150</span></td>
             <td>Global Chemical / Pharma Recovery (ANSI 150#)</td>
-            <td class="actions"><a class="btn-sm primary open-rfq" href="overseas-coil-rfq-builder.html?series=SPHE&amp;mat=316L&amp;fin=BF&amp;rows=2&amp;fpi=8&amp;fl=900&amp;fh=900&amp;c=380&amp;hand=LH&amp;flange=ANSI150&amp;unit=metric">Open in DFM &amp; CAD →</a><button type="button" class="btn-sm copy-row-code">Copy Code</button></td>
+            <td class="actions"><a class="btn-sm primary open-rfq" href="overseas-coil-rfq-builder.html?series=SPHE&amp;mat=316L&amp;fin=BF&amp;rows=2&amp;fpi=8&amp;fl=900&amp;fh=900&amp;c=380&amp;hand=LH&amp;flange=ANSI150&amp;unit=metric">Open Envelope in CAD →</a><button type="button" class="btn-sm copy-row-code">Copy Code</button></td>
           </tr>
         </tbody>
       </table>
@@ -458,11 +458,18 @@
     if (!btn) return;
     const tr = btn.closest('tr');
     const code = tr.querySelector('code.mzl').textContent.trim();
-    if (navigator.clipboard) {
+    const fallbackNotice = () => {
+      if (typeof window.prompt === 'function') window.prompt('Clipboard unavailable — copy manually (Ctrl+C):', code);
+      btn.textContent = 'Ctrl+C';
+      setTimeout(() => { btn.textContent = 'Copy Code'; }, 1600);
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       navigator.clipboard.writeText(code).then(() => {
         btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = 'Copy Code'; }, 1600);
-      });
+      }).catch(fallbackNotice);
+    } else {
+      fallbackNotice();
     }
   });
 

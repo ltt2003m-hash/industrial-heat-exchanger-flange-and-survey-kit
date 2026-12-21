@@ -122,9 +122,26 @@
   th{background:#eef3f8;color:var(--navy)}
   .footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px}
   .footer a{color:var(--blue)}
+  .preset-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .preset-label{font-size:12px;font-weight:700;color:var(--navy);margin-right:2px}
+  .btn-preset{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .btn-preset:hover{background:#dbeafe}
+  .print-only{display:none}
+  .print-signoff{border:1px solid #64748b;border-radius:8px;padding:12px;margin-top:12px;font-size:12.5px;background:#f8fafc}
+  .sign-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:12px;margin-top:16px}
+  .sign-line{border-top:1px solid #334155;padding-top:4px;font-size:11.5px;color:#334155}
+  .mobile-sticky-cta{display:none}
+  @media(max-width:920px){
+    body{padding-bottom:78px}
+    .mobile-sticky-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0f2744;color:#fff;padding:10px 14px;border-top:1px solid #334155;box-shadow:0 -4px 16px rgba(15,23,42,.22)}
+    .mobile-sticky-cta code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:#7dd3fc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}
+    .mobile-sticky-actions{display:flex;gap:6px;flex:0 0 auto}
+    .mobile-sticky-actions .btn{padding:7px 10px;font-size:12px}
+  }
   @media print{
     body{background:#fff;padding:0}
-    .no-print,.cta-stack,.cad-stack,.unit-bar,.model-actions,.nav-links{display:none!important}
+    .no-print,.cta-stack,.cad-stack,.unit-bar,.model-actions,.nav-links,.preset-bar,.mobile-sticky-cta{display:none!important}
+    .print-only{display:block!important}
     .card{border:1px solid #94a3b8;break-inside:avoid}
     .grid{grid-template-columns:1fr}
   }
@@ -156,6 +173,14 @@
     <div class="wf-step"><strong>2. 2D Confirmation Drawing</strong><span>A–B–C envelope, O(0,0) handedness &amp; flange PCD signed prior to steel cut.</span></div>
     <div class="wf-step"><strong>3. Optional QA &amp; Witness</strong><span>Pressure-hold photo log, heat-number MTR &amp; PMI/SGS/TÜV/BV available per project spec.</span></div>
     <div class="wf-step"><strong>4. Export Packaging &amp; Dispatch</strong><span>Export plywood crating &amp; EXW/FOB/CIF/Air terms arranged per project specification.</span></div>
+  </div>
+
+  <div class="preset-bar" role="group" aria-label="One-Click Application Presets">
+    <span class="preset-label">One-Click Application Presets:</span>
+    <button type="button" class="btn-preset" id="preset-us-ahu" data-preset="us_ahu">US 60×36" AHU</button>
+    <button type="button" class="btn-preset" id="preset-laundry" data-preset="laundry">Laundry 6-FPI Steam</button>
+    <button type="button" class="btn-preset" id="preset-coastal" data-preset="coastal">Coastal 316L Split</button>
+    <button type="button" class="btn-preset" id="preset-nd09" data-preset="nd09">ND09 Flue Gas</button>
   </div>
 
   <div class="grid">
@@ -430,6 +455,16 @@
         </div>
 
         <pre id="rfq-preview"></pre>
+
+        <div class="print-only print-signoff" id="print-signoff-box">
+          <strong>2D Engineering Approval &amp; O(0,0) Reference Summary</strong>
+          <div id="print-summary" style="margin-top:6px;white-space:pre-line"></div>
+          <div class="sign-grid">
+            <div class="sign-line">Customer Approval Sign-Off (Print Name &amp; Signature)</div>
+            <div class="sign-line">Company / Project Reference</div>
+            <div class="sign-line">Approval Date (YYYY-MM-DD)</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -450,6 +485,14 @@
 
   <div class="footer">
     Published by <strong>MAZELU Heat Exchange</strong> — Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd. · Domestic Entity: Kunshan Mazelu Machinery Technology Co., Ltd. · Wuxi Hudai Manufacturing Plant (Open Supply Hub: <code>CN2026350XWG1S6</code>) · Direct Desk: <a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a> · WhatsApp / Tel: <a href="https://wa.me/8618795613962" target="_blank" rel="noopener">+86 187 9561 3962</a> · Portal: <a href="https://www.wxjnhr.com/en/">https://www.wxjnhr.com/en/</a> · Updated: 2026-12-21
+  </div>
+</div>
+
+<div class="mobile-sticky-cta" id="mobile-sticky-cta">
+  <code id="mobile-model-code">MZL-SAC-316L-PF-4R-8FPI-1500x1000x220-RH-ANSI150</code>
+  <div class="mobile-sticky-actions">
+    <a id="mobile-wa-link" class="btn btn-wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+    <a id="mobile-mail-link" class="btn btn-mail" href="#">Email</a>
   </div>
 </div>
 
@@ -553,6 +596,14 @@
     rfqPreview: document.getElementById('rfq-preview'),
     waLink: document.getElementById('wa-link'),
     mailLink: document.getElementById('mail-link'),
+    mobileModelCode: document.getElementById('mobile-model-code'),
+    mobileWaLink: document.getElementById('mobile-wa-link'),
+    mobileMailLink: document.getElementById('mobile-mail-link'),
+    printSummary: document.getElementById('print-summary'),
+    presetUsAhu: document.getElementById('preset-us-ahu'),
+    presetLaundry: document.getElementById('preset-laundry'),
+    presetCoastal: document.getElementById('preset-coastal'),
+    presetNd09: document.getElementById('preset-nd09'),
     copyBtn: document.getElementById('copy-btn'),
     printBtn: document.getElementById('print-btn'),
     dlScadBtn: document.getElementById('dl-scad-btn'),
@@ -584,54 +635,64 @@
         level: 'alert',
         code: 'INVALID_DIMENSIONS',
         title: 'Invalid Core Dimensions / Quantity',
-        detail: 'Finned Length, Finned Height, Casing Depth, Fin Spacing/FPI, and Quantity must all be finite positive numbers (> 0). All CAD/RFQ exports are blocked until fixed.'
+        detail: 'Minimum engineering bounds required: FL >= 50 mm, FH >= 50 mm, Casing Depth C >= 30 mm, Fin Spacing >= 1.2 mm, and Qty >= 1 (all finite numbers). All CAD/RFQ exports are blocked until fixed.'
       });
       return checks;
     }
 
-    // Rule 1: Dryer lint clogging
-    if (cfg.appType.indexOf('Dryer') !== -1 && cfg.pitchMm > 0 && cfg.pitchMm < 3.2) {
-      checks.push({
-        level: 'warn',
-        code: 'DRYER_LINT_CLOGGING',
-        title: 'DFM-1 Dryer Lint Clogging Warning',
-        detail: 'Fin pitch ' + cfg.pitchMm.toFixed(2) + ' mm (' + cfg.fpi.toFixed(1) + ' FPI > 7.94 FPI) can trap lint in dryers. Recommend 3.2–4.5 mm (6–8 FPI) for compressed-air blowback.'
-      });
-    }
-
-    // Rule 2: Face velocity & moisture carryover
-    const isCoolingOrAhu = cfg.appType.indexOf('AHU') !== -1 || cfg.appType.indexOf('Chilled') !== -1 || cfg.appType.indexOf('Coastal') !== -1 || cfg.series === 'SAC';
-    if (cfg.velMs > 3.5) {
-      checks.push({
-        level: 'alert',
-        code: 'HIGH_FACE_VELOCITY',
-        title: 'DFM-2 High Face Velocity (' + cfg.velMs.toFixed(2) + ' m/s / ' + Math.round(cfg.velFpm) + ' FPM)',
-        detail: 'Exceeds 3.5 m/s: elevated air-side pressure drop and moisture carryover risk. Increase finned face area.'
-      });
-    } else if (isCoolingOrAhu && cfg.velMs > 2.6) {
-      checks.push({
-        level: 'warn',
-        code: 'MOISTURE_CARRYOVER',
-        title: 'DFM-2 Moisture Carryover Advisory (' + cfg.velMs.toFixed(2) + ' m/s)',
-        detail: 'Above 2.6 m/s (510 FPM) on cooling/AHU duty. Keep within 2.0–2.6 m/s (400–510 FPM) or install a mist eliminator.'
-      });
-    } else if (cfg.velMs > 0) {
+    const isSphe = cfg.series === 'SPHE';
+    if (isSphe) {
       checks.push({
         level: 'ok',
-        code: 'FACE_VELOCITY_OK',
-        title: 'DFM-2 Face Velocity Optimal (' + cfg.velMs.toFixed(2) + ' m/s / ' + Math.round(cfg.velFpm) + ' FPM)',
-        detail: 'Within target airflow range for balanced heat transfer and low air-side pressure drop.'
+        code: 'SPHE_ENVELOPE_MODE',
+        title: 'DFM-SPHE Reference Envelope Only (Spiral-Plate Unit — No Air-Side Fins)',
+        detail: 'SPHE is a liquid-liquid / condensing spiral-plate heat exchanger without air-side fins; fin spacing and air face velocity checks are skipped. CAD/DXF/STL outputs represent outer installation space envelope & nozzle orientation only.'
       });
-    }
+    } else {
+      // Rule 1: Dryer lint clogging
+      if (cfg.appType.indexOf('Dryer') !== -1 && cfg.pitchMm > 0 && cfg.pitchMm < 3.2) {
+        checks.push({
+          level: 'warn',
+          code: 'DRYER_LINT_CLOGGING',
+          title: 'DFM-1 Dryer Lint Clogging Warning',
+          detail: 'Fin pitch ' + cfg.pitchMm.toFixed(2) + ' mm (' + cfg.fpi.toFixed(1) + ' FPI > 7.94 FPI) can trap lint in dryers. Recommend 3.2–4.5 mm (6–8 FPI) for compressed-air blowback.'
+        });
+      }
 
-    // Rule 3: Coastal galvanic corrosion
-    if ((cfg.appType.indexOf('Coastal') !== -1 || cfg.appType.indexOf('Marine') !== -1) && cfg.tubeMat === 'CU' && cfg.finMat === 'AL') {
-      checks.push({
-        level: 'warn',
-        code: 'COASTAL_GALVANIC',
-        title: 'DFM-3 Coastal Galvanic Corrosion Risk (Cu Tube + Al Fin)',
-        detail: 'Salt-spray moisture accelerates galvanic attack between copper tubes and aluminum fins. Upgrade to all-316L or all-copper construction with protective coating.'
-      });
+      // Rule 2: Face velocity & moisture carryover
+      const isCoolingOrAhu = cfg.appType.indexOf('AHU') !== -1 || cfg.appType.indexOf('Chilled') !== -1 || cfg.appType.indexOf('Coastal') !== -1 || cfg.series === 'SAC';
+      if (cfg.velMs > 3.5) {
+        checks.push({
+          level: 'alert',
+          code: 'HIGH_FACE_VELOCITY',
+          title: 'DFM-2 High Face Velocity (' + cfg.velMs.toFixed(2) + ' m/s / ' + Math.round(cfg.velFpm) + ' FPM)',
+          detail: 'Exceeds 3.5 m/s: elevated air-side pressure drop and moisture carryover risk. Increase finned face area.'
+        });
+      } else if (isCoolingOrAhu && cfg.velMs > 2.6) {
+        checks.push({
+          level: 'warn',
+          code: 'MOISTURE_CARRYOVER',
+          title: 'DFM-2 Moisture Carryover Advisory (' + cfg.velMs.toFixed(2) + ' m/s)',
+          detail: 'Above 2.6 m/s (510 FPM) on cooling/AHU duty. Keep within 2.0–2.6 m/s (400–510 FPM) or install a mist eliminator.'
+        });
+      } else if (cfg.velMs > 0) {
+        checks.push({
+          level: 'ok',
+          code: 'FACE_VELOCITY_OK',
+          title: 'DFM-2 Face Velocity Optimal (' + cfg.velMs.toFixed(2) + ' m/s / ' + Math.round(cfg.velFpm) + ' FPM)',
+          detail: 'Within target airflow range for balanced heat transfer and low air-side pressure drop.'
+        });
+      }
+
+      // Rule 3: Coastal galvanic corrosion
+      if ((cfg.appType.indexOf('Coastal') !== -1 || cfg.appType.indexOf('Marine') !== -1) && cfg.tubeMat === 'CU' && cfg.finMat === 'AL') {
+        checks.push({
+          level: 'warn',
+          code: 'COASTAL_GALVANIC',
+          title: 'DFM-3 Coastal Galvanic Corrosion Risk (Cu Tube + Al Fin)',
+          detail: 'Salt-spray moisture accelerates galvanic attack between copper tubes and aluminum fins. Upgrade to all-316L or all-copper construction with protective coating.'
+        });
+      }
     }
 
     // Rule 4: 316L Chloride SCC boundary
@@ -689,10 +750,10 @@
 
   function computeReadiness(cfg) {
     const items = [
-      { ok: Number.isFinite(cfg.flMm) && cfg.flMm > 0, name: 'Finned Length FL' },
-      { ok: Number.isFinite(cfg.fhMm) && cfg.fhMm > 0, name: 'Finned Height FH' },
-      { ok: Number.isFinite(cfg.depMm) && cfg.depMm > 0, name: 'Casing Depth C' },
-      { ok: Number.isFinite(cfg.pitchMm) && cfg.pitchMm > 0, name: 'Fin Spacing / FPI' },
+      { ok: Number.isFinite(cfg.flMm) && cfg.flMm >= 50, name: 'Finned Length FL (>= 50 mm)' },
+      { ok: Number.isFinite(cfg.fhMm) && cfg.fhMm >= 50, name: 'Finned Height FH (>= 50 mm)' },
+      { ok: Number.isFinite(cfg.depMm) && cfg.depMm >= 30, name: 'Casing Depth C (>= 30 mm)' },
+      { ok: cfg.series === 'SPHE' || (Number.isFinite(cfg.pitchMm) && cfg.pitchMm >= 1.2), name: 'Fin Spacing / FPI (>= 1.2 mm)' },
       { ok: cfg.rows !== 'TBD', name: 'Tube Rows' },
       { ok: Boolean(cfg.tubeMat && cfg.finMat), name: 'Metallurgy' },
       { ok: Boolean(cfg.hand && cfg.flange), name: 'Handedness & Flange' },
@@ -721,9 +782,11 @@
     const fh = Math.round(cfg.fhMm);
     const dep = Math.round(cfg.depMm);
     const fod = fs.od;
+    const isSphe = cfg.series === 'SPHE';
     return [
       '// ============================================================================',
       '// MAZELU Heat Exchange — Custom Replacement Coil Parametric Envelope (OpenSCAD)',
+      isSphe ? '// Envelope Mode: Reference Envelope Only (Spiral-Plate Unit — No Air-Side Fins)' : '// Envelope Mode: Finned-Tube Heat Exchanger Coil',
       '// Model Code:  ' + cfg.modelCode,
       '// Manufacturer: Wuxi Mazelu Heat Exchange Technology Co., Ltd. (wxjnhr.com)',
       '// Sole Contact: sales@wxjnhr.com | +86 187 9561 3962',
@@ -740,6 +803,7 @@
       'tube_od_mm         = 16;',
       'fin_pitch_mm       = ' + cfg.pitchMm.toFixed(2) + ';',
       'fin_pitch_visual   = ' + Math.max(25, Math.round(fl / 36)) + ';',
+      'is_spiral_plate_envelope = ' + (isSphe ? 'true' : 'false') + ';',
       '',
       '// Four-way connection handedness facing air-entering (windward) side',
       'inlet_hand         = "' + h.inlet_hand + '";',
@@ -762,21 +826,25 @@
       '}',
       '',
       'module finned_core() {',
-      '    color([0.78, 0.45, 0.25]) {',
-      '        row_pitch = (casing_depth_mm - 50) / max(1, tube_rows - 1);',
-      '        z_pitch   = (finned_height_mm - 60) / max(1, tubes_per_row - 1);',
-      '        for (r = [0 : tube_rows - 1]) {',
-      '            y_pos = 25 + (tube_rows == 1 ? (casing_depth_mm - 50)/2 : r * row_pitch);',
-      '            for (t = [0 : tubes_per_row - 1]) {',
-      '                z_pos = flange_border_mm + 30 + (tubes_per_row == 1 ? (finned_height_mm - 60)/2 : t * z_pitch);',
-      '                translate([0, y_pos, z_pos]) rotate([0, 90, 0]) cylinder(h = finned_length_mm, d = tube_od_mm);',
+      '    if (is_spiral_plate_envelope) {',
+      '        color([0.70, 0.78, 0.85, 0.85]) translate([0, 6, flange_border_mm]) cube([finned_length_mm, max(10, casing_depth_mm - 12), finned_height_mm]);',
+      '    } else {',
+      '        color([0.78, 0.45, 0.25]) {',
+      '            row_pitch = max(10, casing_depth_mm - 20) / max(1, tube_rows - 1);',
+      '            z_pitch   = max(10, finned_height_mm - 20) / max(1, tubes_per_row - 1);',
+      '            for (r = [0 : tube_rows - 1]) {',
+      '                y_pos = (tube_rows == 1 ? casing_depth_mm / 2 : 10 + r * row_pitch);',
+      '                for (t = [0 : tubes_per_row - 1]) {',
+      '                    z_pos = flange_border_mm + (tubes_per_row == 1 ? finned_height_mm / 2 : 10 + t * z_pitch);',
+      '                    translate([0, y_pos, z_pos]) rotate([0, 90, 0]) cylinder(h = finned_length_mm, d = tube_od_mm);',
+      '                }',
       '            }',
       '        }',
-      '    }',
-      '    color([0.85, 0.88, 0.91, 0.72]) {',
-      '        fin_count = floor(finned_length_mm / fin_pitch_visual);',
-      '        for (i = [1 : fin_count - 1]) {',
-      '            translate([i * fin_pitch_visual, 12, flange_border_mm + 6]) cube([1.6, casing_depth_mm - 24, finned_height_mm - 12]);',
+      '        color([0.85, 0.88, 0.91, 0.72]) {',
+      '            fin_count = floor(finned_length_mm / fin_pitch_visual);',
+      '            for (i = [1 : fin_count - 1]) {',
+      '                translate([i * fin_pitch_visual, 6, flange_border_mm + 6]) cube([1.6, max(10, casing_depth_mm - 12), max(10, finned_height_mm - 12)]);',
+      '            }',
       '        }',
       '    }',
       '}',
@@ -841,10 +909,11 @@
       const xStart = isRight ? (fl + hb) : (-hb);
       const xEnd = isRight ? (xStart + stub) : (xStart - stub);
       addRect(Math.min(xStart, xEnd), yCenter - 30, Math.max(xStart, xEnd), yCenter + 30, 'NOZZLES');
+      addLine(Math.min(xStart, xEnd) - 15, yCenter, Math.max(xStart, xEnd) + 15, yCenter, 'CENTERLINES');
       if (fs.od > 0) {
+        // Side-view flange profile in windward elevation (no overlapping front-facing circle)
         const fx = isRight ? xEnd - 10 : xEnd + 10;
         addRect(fx - 10, yCenter - fs.od / 2, fx + 10, yCenter + fs.od / 2, 'FLANGES');
-        addCircle(xEnd, yCenter, fs.od / 2, 'FLANGES');
       }
       addText(isRight ? xEnd + 25 : xEnd - 140, yCenter + 12, 24, tag + ' (' + side + ')', 'ANNOTATIONS');
     }
@@ -852,8 +921,24 @@
     addNozzle2D(h.inlet_hand, fh * 0.82, 'INLET');
     addNozzle2D(h.outlet_hand, fh * 0.18, 'OUTLET');
 
+    // Separate side detail view for flange OD, PCD, and bolt holes (non-overlapping)
+    if (fs.od > 0) {
+      const dx = fl + hb + stub + 320 + fs.od / 2;
+      const dy = fh / 2;
+      addCircle(dx, dy, fs.od / 2, 'FLANGE_END_DETAIL');
+      if (fs.pcd > 0) {
+        addCircle(dx, dy, fs.pcd / 2, 'FLANGE_END_PCD');
+        for (let i = 0; i < fs.bolts; i++) {
+          const ang = (2 * Math.PI * i) / fs.bolts + Math.PI / fs.bolts;
+          addCircle(dx + (fs.pcd / 2) * Math.cos(ang), dy + (fs.pcd / 2) * Math.sin(ang), fs.hole / 2, 'FLANGE_END_DETAIL');
+        }
+      }
+      addText(dx - fs.od / 2, dy - fs.od / 2 - 40, 22, 'FLANGE END DETAIL: ' + fs.label, 'ANNOTATIONS');
+    }
+
     addCircle(0, 0, 12, 'ORIGIN');
-    addText(0, -fb - 55, 28, 'O(0,0) AIR-ENTERING FACE | ' + cfg.modelCode, 'ANNOTATIONS');
+    const spheTag = cfg.series === 'SPHE' ? ' | REFERENCE ENVELOPE ONLY (SPIRAL-PLATE, NO FINS)' : '';
+    addText(0, -fb - 55, 28, 'O(0,0) AIR-ENTERING FACE | ' + cfg.modelCode + spheTag, 'ANNOTATIONS');
     addText(0, fh + fb + 30, 26, 'FL=' + fl + 'mm x FH=' + fh + 'mm x C=' + Math.round(cfg.depMm) + 'mm | ' + fs.label, 'ANNOTATIONS');
 
     return [
@@ -951,7 +1036,13 @@
     addNozzle3D(h.inlet_hand, dep * 0.30, fb + fh * 0.82);
     addNozzle3D(h.outlet_hand, dep * 0.70, fb + fh * 0.18);
 
-    return 'solid MAZELU_COIL\n' + facets.join('\n') + '\nendsolid MAZELU_COIL\n';
+    const hdr = cfg.series === 'SPHE'
+      ? 'solid MAZELU_SPHE_REFERENCE_ENVELOPE\n'
+      : 'solid MAZELU_COIL\n';
+    const ftr = cfg.series === 'SPHE'
+      ? '\nendsolid MAZELU_SPHE_REFERENCE_ENVELOPE\n'
+      : '\nendsolid MAZELU_COIL\n';
+    return hdr + facets.join('\n') + ftr;
   }
 
   function generateJsonPackage(cfg) {
@@ -962,6 +1053,13 @@
       generated_date: '2026-12-21',
       model_code: cfg.modelCode,
       series: cfg.series,
+      envelope_mode: cfg.series === 'SPHE'
+        ? 'Reference Envelope Only (Spiral-Plate Unit — No Air-Side Fins)'
+        : 'Finned-Tube Heat Exchanger Coil',
+      buyerName: cfg.buyerName,
+      buyerCountry: cfg.buyerCountry,
+      pressure: cfg.pressure,
+      notes: cfg.notes,
       fin_process: { code: cfg.finProcess, label: FIN_LABELS[cfg.finProcess] },
       metallurgy: {
         tube_code: cfg.tubeMat,
@@ -1066,18 +1164,21 @@
     if (Number.isFinite(flParam) && flParam > 0) {
       els.fl.value = String(flParam);
       els.fl.dataset.exactMm = String(flParam);
+      els.fl.dataset.displayVal = els.fl.value;
     }
 
     const fhParam = safeNum(q.get('fh'));
     if (Number.isFinite(fhParam) && fhParam > 0) {
       els.fh.value = String(fhParam);
       els.fh.dataset.exactMm = String(fhParam);
+      els.fh.dataset.displayVal = els.fh.value;
     }
 
     const cParam = safeNum(q.get('c'));
     if (Number.isFinite(cParam) && cParam > 0) {
       els.casingDepth.value = String(cParam);
       els.casingDepth.dataset.exactMm = String(cParam);
+      els.casingDepth.dataset.displayVal = els.casingDepth.value;
     }
 
     const fpiParam = safeNum(q.get('fpi'));
@@ -1085,6 +1186,14 @@
       const exactPitch = 25.4 / fpiParam;
       els.finPitch.value = exactPitch.toFixed(2);
       els.finPitch.dataset.exactMm = String(exactPitch);
+      els.finPitch.dataset.displayVal = els.finPitch.value;
+    }
+
+    const flowParam = safeNum(q.get('airflow'));
+    if (Number.isFinite(flowParam) && flowParam > 0) {
+      els.airflow.value = String(flowParam);
+      els.airflow.dataset.exactM3h = String(flowParam);
+      els.airflow.dataset.displayVal = els.airflow.value;
     }
 
     const hd = q.get('hand');
@@ -1105,9 +1214,10 @@
     }
   }
 
-  function readMetricOrExact(el, toMetricFactor, fallbackRaw) {
-    if (el.dataset && el.dataset.exactMm && el.dataset.displayVal === el.value) {
-      return Number(el.dataset.exactMm);
+  function readMetricOrExact(el, toMetricFactor, fallbackRaw, exactKey) {
+    const key = exactKey || 'exactMm';
+    if (el.dataset && el.dataset[key] && el.dataset.displayVal === el.value) {
+      return Number(el.dataset[key]);
     }
     return Number.isFinite(fallbackRaw) ? fallbackRaw * toMetricFactor : NaN;
   }
@@ -1135,6 +1245,7 @@
       const fhExact = readMetricOrExact(els.fh, 1, fhV);
       const depExact = readMetricOrExact(els.casingDepth, 1, depV);
       const pitchExact = readPitchOrExact(els.finPitch, pV);
+      const flowExact = readMetricOrExact(els.airflow, 1, flowV, 'exactM3h');
       const awExact = readMetricOrExact(els.accessW, 1, awV);
       const ahExact = readMetricOrExact(els.accessH, 1, ahV);
 
@@ -1153,7 +1264,11 @@
         els.finPitch.dataset.exactMm = String(pitchExact);
         els.finPitch.dataset.displayVal = els.finPitch.value;
       }
-      if (Number.isFinite(flowV)) els.airflow.value = String(Math.round(flowV / 1.699));
+      if (Number.isFinite(flowExact)) {
+        els.airflow.value = String(Math.round(flowExact / 1.699));
+        els.airflow.dataset.exactM3h = String(flowExact);
+        els.airflow.dataset.displayVal = els.airflow.value;
+      }
       if (Number.isFinite(depExact)) {
         els.casingDepth.value = (depExact / 25.4).toFixed(1);
         els.casingDepth.dataset.exactMm = String(depExact);
@@ -1183,6 +1298,7 @@
       const fhExact = readMetricOrExact(els.fh, 25.4, fhV);
       const depExact = readMetricOrExact(els.casingDepth, 25.4, depV);
       const pitchExact = readPitchOrExact(els.finPitch, pV);
+      const flowExact = readMetricOrExact(els.airflow, 1.699, flowV, 'exactM3h');
       const awExact = readMetricOrExact(els.accessW, 25.4, awV);
       const ahExact = readMetricOrExact(els.accessH, 25.4, ahV);
 
@@ -1201,7 +1317,11 @@
         els.finPitch.dataset.exactMm = String(pitchExact);
         els.finPitch.dataset.displayVal = els.finPitch.value;
       }
-      if (Number.isFinite(flowV)) els.airflow.value = String(Math.round(flowV * 1.699));
+      if (Number.isFinite(flowExact)) {
+        els.airflow.value = String(Math.round(flowExact));
+        els.airflow.dataset.exactM3h = String(flowExact);
+        els.airflow.dataset.displayVal = els.airflow.value;
+      }
       if (Number.isFinite(depExact)) {
         els.casingDepth.value = String(Math.round(depExact));
         els.casingDepth.dataset.exactMm = String(depExact);
@@ -1238,7 +1358,7 @@
       b.disabled = blocked;
       b.setAttribute('aria-disabled', blocked ? 'true' : 'false');
     });
-    [els.waLink, els.mailLink].forEach(a => {
+    [els.waLink, els.mailLink, els.mobileWaLink, els.mobileMailLink].forEach(a => {
       if (!a) return;
       if (blocked) {
         a.classList.add('disabled');
@@ -1266,13 +1386,15 @@
     const depMm = readMetricOrExact(els.casingDepth, unit === 'metric' ? 1 : 25.4, depRaw);
     const pitchMm = readPitchOrExact(els.finPitch, pRaw);
     const fpi = pitchMm > 0 ? 25.4 / pitchMm : NaN;
-    const flowM3h = Number.isFinite(flowRaw) && flowRaw > 0 ? (unit === 'metric' ? flowRaw : flowRaw * 1.699) : 0;
+    const flowM3h = Number.isFinite(flowRaw) && flowRaw > 0
+      ? readMetricOrExact(els.airflow, unit === 'metric' ? 1 : 1.699, flowRaw, 'exactM3h')
+      : 0;
     const flowCfm = flowM3h / 1.699;
     const accessWMm = Number.isFinite(awRaw) && awRaw > 0 ? readMetricOrExact(els.accessW, unit === 'metric' ? 1 : 25.4, awRaw) : NaN;
     const accessHMm = Number.isFinite(ahRaw) && ahRaw > 0 ? readMetricOrExact(els.accessH, unit === 'metric' ? 1 : 25.4, ahRaw) : NaN;
 
     const invalid = !Number.isFinite(flMm) || !Number.isFinite(fhMm) || !Number.isFinite(depMm) || !Number.isFinite(pitchMm) || !Number.isFinite(qtyRaw) ||
-      flMm <= 0 || fhMm <= 0 || depMm <= 0 || pitchMm <= 0 || qtyRaw < 1;
+      flMm < 50 || fhMm < 50 || depMm < 30 || pitchMm < 1.2 || qtyRaw < 1;
 
     const areaM2 = !invalid ? (flMm / 1000) * (fhMm / 1000) : 0;
     const areaFt2 = areaM2 * 10.7639;
@@ -1307,6 +1429,9 @@
       flange: els.flange.value,
       accessWMm,
       accessHMm,
+      buyerName: els.buyerName.value.trim(),
+      buyerCountry: els.buyerCountry.value.trim(),
+      notes: els.notes.value.trim(),
       ctqPressure: Boolean(els.ctqPressure.checked),
       ctqMtr: Boolean(els.ctqMtr.checked),
       ctqWitness: Boolean(els.ctqWitness.checked),
@@ -1318,9 +1443,10 @@
     lastState = cfg;
 
     els.modelCode.textContent = cfg.modelCode;
+    if (els.mobileModelCode) els.mobileModelCode.textContent = cfg.modelCode;
     els.kArea.textContent = !invalid ? (areaM2.toFixed(2) + ' m² / ' + areaFt2.toFixed(1) + ' ft²') : 'Invalid';
-    els.kVel.textContent = !invalid ? (velMs > 0 ? (velMs.toFixed(2) + ' m/s / ' + Math.round(velFpm) + ' FPM') : 'Optional') : 'Invalid';
-    els.kFpi.textContent = !invalid ? (fpi.toFixed(1) + ' FPI / ' + pitchMm.toFixed(2) + ' mm') : 'Invalid';
+    els.kVel.textContent = !invalid ? (cfg.series === 'SPHE' ? 'N/A (SPHE)' : (velMs > 0 ? (velMs.toFixed(2) + ' m/s / ' + Math.round(velFpm) + ' FPM') : 'Optional')) : 'Invalid';
+    els.kFpi.textContent = !invalid ? (cfg.series === 'SPHE' ? 'No Air-Side Fins (SPHE)' : (fpi.toFixed(1) + ' FPI / ' + pitchMm.toFixed(2) + ' mm')) : 'Invalid';
 
     // Readiness progress
     const pct = Math.round((cfg.readiness.done / cfg.readiness.total) * 100);
@@ -1333,7 +1459,7 @@
     const hasWarn = cfg.dfmChecks.some(c => c.level === 'warn');
     if (invalid) {
       els.statusBox.className = 'dfm-item dfm-alert';
-      els.statusBox.textContent = 'Validation Error: Positive finite values required for Length, Height, Depth, Fin Spacing/FPI, and Qty >= 1. Exports are blocked.';
+      els.statusBox.textContent = 'Validation Error: Minimum bounds FL >= 50 mm, FH >= 50 mm, Depth >= 30 mm, Pitch >= 1.2 mm, Qty >= 1 required. Exports are blocked.';
     } else if (hasAlert) {
       els.statusBox.className = 'dfm-item dfm-alert';
       els.statusBox.textContent = 'ProDesk DFM Alert detected — review critical engineering recommendations below before RFQ dispatch.';
@@ -1387,7 +1513,8 @@
     setExportBlocked(invalid);
 
     if (invalid) {
-      els.rfqPreview.textContent = '[EXPORT BLOCKED] Enter positive finite dimensions (Length > 0, Height > 0, Depth > 0, Fin Spacing/FPI > 0) and Qty >= 1.';
+      els.rfqPreview.textContent = '[EXPORT BLOCKED] Enter valid finite dimensions within minimum engineering bounds (FL >= 50 mm, FH >= 50 mm, Depth >= 30 mm, Fin Spacing >= 1.2 mm, Qty >= 1).';
+      if (els.printSummary) els.printSummary.textContent = '';
       return;
     }
 
@@ -1406,7 +1533,7 @@
       'Incoterms Preference: ' + cfg.incoterm,
       '',
       '[1] CORE PRICING & PROCESS SPECS',
-      '- Series & Fin Process: ' + cfg.series + ' / ' + FIN_LABELS[cfg.finProcess],
+      '- Series & Fin Process: ' + cfg.series + (cfg.series === 'SPHE' ? ' — Reference Envelope Only (Spiral-Plate Unit — No Air-Side Fins)' : (' / ' + FIN_LABELS[cfg.finProcess])),
       '- Application: ' + cfg.appType,
       '- Quantity: ' + cfg.qty + ' unit(s) (MOQ 1 supported)',
       '- Active Finned Face (FL x FH): ' + Math.round(flMm) + ' x ' + Math.round(fhMm) + ' mm (' + (flMm / 25.4).toFixed(1) + '" x ' + (fhMm / 25.4).toFixed(1) + '", Area ' + areaM2.toFixed(2) + ' m²)',
@@ -1433,8 +1560,22 @@
 
     els.rfqPreview.textContent = rfqText;
     const subj = encodeURIComponent('RFQ [' + cfg.modelCode + '] Qty ' + cfg.qty);
-    els.mailLink.href = 'mailto:sales@wxjnhr.com?subject=' + subj + '&body=' + encodeURIComponent(rfqText);
-    els.waLink.href = 'https://wa.me/8618795613962?text=' + encodeURIComponent(rfqText);
+    const mailHref = 'mailto:sales@wxjnhr.com?subject=' + subj + '&body=' + encodeURIComponent(rfqText);
+    const waHref = 'https://wa.me/8618795613962?text=' + encodeURIComponent(rfqText);
+    els.mailLink.href = mailHref;
+    els.waLink.href = waHref;
+    if (els.mobileMailLink) els.mobileMailLink.href = mailHref;
+    if (els.mobileWaLink) els.mobileWaLink.href = waHref;
+    if (els.printSummary) {
+      els.printSummary.textContent = [
+        'Model Code: ' + cfg.modelCode,
+        'Origin O(0,0): Bottom-left finned face facing air-entering (windward) side | Hand: ' + hInfo.label,
+        'Dimensions: FL ' + Math.round(flMm) + ' mm (' + (flMm / 25.4).toFixed(1) + '") × FH ' + Math.round(fhMm) + ' mm (' + (fhMm / 25.4).toFixed(1) + '") × C ' + Math.round(depMm) + ' mm',
+        'Flange / Connection: ' + fs.label + (fs.od > 0 ? (' (OD ' + fs.od + ' / PCD ' + fs.pcd + ' mm)') : ''),
+        'Metallurgy: ' + MAT_LABELS[cfg.tubeMat] + ' + ' + FIN_MAT_LABELS[cfg.finMat],
+        'CTQ Selected: ' + getSelectedCtq(cfg).filter(x => x.checked).map(x => x.id).join(', ')
+      ].join('\n');
+    }
   }
 
   function downloadFile(filename, content, mime) {
@@ -1447,7 +1588,7 @@
     URL.revokeObjectURL(a.href);
   }
 
-  // Bidirectional smart suggestion when user directly selects series
+  // Bidirectional smart suggestion when user directly selects series (prevents stale ND09/CS carryover)
   els.series.addEventListener('change', () => {
     const s = els.series.value;
     if (s === 'FGC') {
@@ -1456,17 +1597,119 @@
       els.finProcess.value = 'HF';
       els.appType.value = 'Atmospheric Flue-Gas Air Preheater (ND Steel)';
     } else if (s === 'SRH') {
+      els.tubeMat.value = '304';
+      els.finMat.value = 'SS';
       els.finProcess.value = 'GF';
       els.appType.value = 'Industrial Dryer Steam Heating Coil';
     } else if (s === 'SAC') {
+      els.tubeMat.value = 'CU';
+      els.finMat.value = 'AL';
       els.finProcess.value = 'PF';
       els.appType.value = 'Commercial AHU Chilled/Hot Water Coil';
     } else if (s === 'ACC') {
+      els.tubeMat.value = '316L';
+      els.finMat.value = 'SS';
       els.finProcess.value = 'EF';
+      els.appType.value = 'OEM Small-Batch Custom Finned-Tube Heat Exchanger';
+    } else if (s === 'SPHE') {
+      els.tubeMat.value = '304';
+      els.finMat.value = 'SS';
+      els.finProcess.value = 'WF';
+      els.appType.value = 'OEM Small-Batch Custom Finned-Tube Heat Exchanger';
+    } else if (s === 'CUSTOM') {
+      if (els.tubeMat.value === 'ND09') els.tubeMat.value = '316L';
+      if (els.finMat.value === 'CS') els.finMat.value = 'AL';
+      els.finProcess.value = 'PF';
       els.appType.value = 'OEM Small-Batch Custom Finned-Tube Heat Exchanger';
     }
     update();
   });
+
+  function applyPreset(presetKey) {
+    const presets = {
+      us_ahu: {
+        series: 'SAC', tubeMat: 'CU', finMat: 'AL', finProcess: 'PF',
+        appType: 'Commercial AHU Chilled/Hot Water Coil', rows: '4',
+        flMm: 1524, fhMm: 914, depMm: 203, fpi: 10, airflowM3h: 15000,
+        hand: 'RH', flange: 'ANSI150', accessW: '', accessH: '', targetUnit: 'imperial'
+      },
+      laundry: {
+        series: 'SRH', tubeMat: '304', finMat: 'SS', finProcess: 'GF',
+        appType: 'Industrial Dryer Steam Heating Coil', rows: '3',
+        flMm: 1219, fhMm: 914, depMm: 200, fpi: 6, airflowM3h: 11000,
+        hand: 'OE_LR', flange: 'ANSI150', accessW: '', accessH: '', targetUnit: 'imperial'
+      },
+      coastal: {
+        series: 'SAC', tubeMat: '316L', finMat: 'SS', finProcess: 'PF',
+        appType: 'Coastal / Marine 316L Anti-Corrosion Coil', rows: '6',
+        flMm: 1800, fhMm: 1200, depMm: 260, fpi: 8, airflowM3h: 18000,
+        hand: 'LH', flange: 'JIS10K', accessW: 1500, accessH: 1200, targetUnit: 'metric'
+      },
+      nd09: {
+        series: 'FGC', tubeMat: 'ND09', finMat: 'CS', finProcess: 'HF',
+        appType: 'Atmospheric Flue-Gas Air Preheater (ND Steel)', rows: '6',
+        flMm: 1800, fhMm: 1200, depMm: 350, fpi: 5, airflowM3h: 20000,
+        hand: 'OE_LR', flange: 'GOSTPN16', accessW: '', accessH: '', targetUnit: 'metric'
+      }
+    };
+    const p = presets[presetKey];
+    if (!p) return;
+    if (unit !== 'metric') switchUnit('metric');
+    els.series.value = p.series;
+    els.tubeMat.value = p.tubeMat;
+    els.finMat.value = p.finMat;
+    els.finProcess.value = p.finProcess;
+    els.appType.value = p.appType;
+    els.rows.value = p.rows;
+    els.fl.value = String(p.flMm);
+    els.fl.dataset.exactMm = String(p.flMm);
+    els.fl.dataset.displayVal = els.fl.value;
+    els.fh.value = String(p.fhMm);
+    els.fh.dataset.exactMm = String(p.fhMm);
+    els.fh.dataset.displayVal = els.fh.value;
+    els.casingDepth.value = String(p.depMm);
+    els.casingDepth.dataset.exactMm = String(p.depMm);
+    els.casingDepth.dataset.displayVal = els.casingDepth.value;
+    const exactPitch = 25.4 / p.fpi;
+    els.finPitch.value = exactPitch.toFixed(2);
+    els.finPitch.dataset.exactMm = String(exactPitch);
+    els.finPitch.dataset.displayVal = els.finPitch.value;
+    els.airflow.value = String(p.airflowM3h);
+    els.airflow.dataset.exactM3h = String(p.airflowM3h);
+    els.airflow.dataset.displayVal = els.airflow.value;
+    els.hand.value = p.hand;
+    els.flange.value = p.flange;
+    els.accessW.value = p.accessW ? String(p.accessW) : '';
+    els.accessH.value = p.accessH ? String(p.accessH) : '';
+    delete els.accessW.dataset.exactMm;
+    delete els.accessH.dataset.exactMm;
+    if (p.targetUnit === 'imperial') switchUnit('imperial');
+    else update();
+  }
+
+  [els.presetUsAhu, els.presetLaundry, els.presetCoastal, els.presetNd09].forEach(btn => {
+    if (btn) btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+  });
+
+  function copyWithFallback(text, btnEl, okLabel, origLabel) {
+    const fallbackNotice = () => {
+      if (typeof window.prompt === 'function') window.prompt('Clipboard unavailable — copy manually (Ctrl+C):', text);
+      if (btnEl) {
+        btnEl.textContent = 'Use Ctrl+C (Prompted)';
+        setTimeout(() => { btnEl.textContent = origLabel; }, 2200);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(() => {
+        if (btnEl) {
+          btnEl.textContent = okLabel;
+          setTimeout(() => { btnEl.textContent = origLabel; }, 2000);
+        }
+      }).catch(fallbackNotice);
+    } else {
+      fallbackNotice();
+    }
+  }
 
   els.btnMetric.addEventListener('click', () => switchUnit('metric'));
   els.btnImp.addEventListener('click', () => switchUnit('imperial'));
@@ -1476,6 +1719,7 @@
       el.addEventListener('input', () => {
         if (el.dataset) {
           delete el.dataset.exactMm;
+          delete el.dataset.exactM3h;
           delete el.dataset.displayVal;
         }
         update();
@@ -1483,6 +1727,7 @@
       el.addEventListener('change', () => {
         if (el.dataset) {
           delete el.dataset.exactMm;
+          delete el.dataset.exactM3h;
           delete el.dataset.displayVal;
         }
         update();
@@ -1490,7 +1735,8 @@
     }
   });
 
-  [els.waLink, els.mailLink].forEach(a => {
+  [els.waLink, els.mailLink, els.mobileWaLink, els.mobileMailLink].forEach(a => {
+    if (!a) return;
     a.addEventListener('click', e => {
       if (!lastState || lastState.invalid) e.preventDefault();
     });
@@ -1498,12 +1744,7 @@
 
   els.copyCodeBtn.addEventListener('click', () => {
     if (!lastState || lastState.invalid) return;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(lastState.modelCode).then(() => {
-        els.copyCodeBtn.textContent = 'Copied!';
-        setTimeout(() => { els.copyCodeBtn.textContent = 'Copy Code'; }, 1800);
-      });
-    }
+    copyWithFallback(lastState.modelCode, els.copyCodeBtn, 'Copied!', 'Copy Code');
   });
 
   els.shareUrlBtn.addEventListener('click', () => {
@@ -1513,22 +1754,12 @@
       window.history.replaceState(null, '', qs);
     }
     const full = window.location.origin + window.location.pathname + qs;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(full).then(() => {
-        els.shareUrlBtn.textContent = 'Spec URL Copied!';
-        setTimeout(() => { els.shareUrlBtn.textContent = 'Copy Shareable Spec URL'; }, 2000);
-      });
-    }
+    copyWithFallback(full, els.shareUrlBtn, 'Spec URL Copied!', 'Copy Shareable Spec URL');
   });
 
   els.copyBtn.addEventListener('click', () => {
     if (!lastState || lastState.invalid) return;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(els.rfqPreview.textContent).then(() => {
-        els.copyBtn.textContent = 'Copied! Paste into Email / WhatsApp';
-        setTimeout(() => { els.copyBtn.textContent = 'Copy Structured RFQ Text'; }, 2200);
-      });
-    }
+    copyWithFallback(els.rfqPreview.textContent, els.copyBtn, 'Copied! Paste into Email / WhatsApp', 'Copy Structured RFQ Text');
   });
 
   els.printBtn.addEventListener('click', () => {
@@ -1566,6 +1797,7 @@
     HAND_MAP,
     getState: () => lastState,
     switchUnit,
+    applyPreset,
     update,
     applyQueryParams,
     buildModelCode,

@@ -124,12 +124,27 @@ def _run_node(script_code: str, payload: dict) -> dict:
 
 
 def test_muse4_compliance_and_sitemap_llms():
-    """验证 M2 所有 HTML/XML/TXT 文件严格满足 Muse 4 条红线并完成互链收录。"""
-    checked_pages = [
+    """验证 M2 所有 HTML/XML/TXT 及全仓公开英文指南/README 严格满足 Muse 4 条红线并完成互链收录。"""
+    m2_pages = [
         DOCS / "overseas-coil-rfq-builder.html",
         DOCS / "parametric-coil-catalog.html",
         DOCS / "index.html",
         DOCS / "llms.txt",
+    ]
+    repo_english_docs = [
+        DOCS / "us-canada-ahu-replacement-coil-fpi-inch-guide-2026.html",
+        DOCS / "eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html",
+        DOCS / "southeast-asia-coastal-316l-hvac-coil-guide-2026.html",
+        DOCS / "industrial-laundry-textile-dryer-steam-coil-guide-2026.html",
+        DOCS / "cis-gost-33259-nd-steel-heat-exchanger-guide-2026.html",
+        DOCS / "coastal-ahu-split-coil-replacement.html",
+        DOCS / "dryer-steam-coil-replacement-without-drawings.html",
+        DOCS / "dn100-ansi-vs-en-jis-gost-flange-comparison-2026.html",
+        DOCS / "copper-vs-stainless-vs-nd-steel-finned-tube-comparison-2026.html",
+        DOCS / "non-standard-heat-exchanger-rfq-price-scope-guide-2026.html",
+        DOCS / "index.md",
+        REPO_ROOT / "README.md",
+        REPO_ROOT / "cad" / "GRABCAD_UPLOAD_README.md",
     ]
     forbidden_patterns = [
         r"within\s+24\s*h",
@@ -141,7 +156,7 @@ def test_muse4_compliance_and_sitemap_llms():
         r"every\s+shipment\s+includes",
         r"issued\s+per\s+unit",
     ]
-    for path in checked_pages:
+    for path in m2_pages:
         txt = path.read_text(encoding="utf-8")
         low = txt.lower()
         for pat in forbidden_patterns:
@@ -149,6 +164,13 @@ def test_muse4_compliance_and_sitemap_llms():
         assert "sales@wxjnhr.com" in txt
         assert "+86 187 9561 3962" in txt
         assert "1 working day" in low or path.name == "llms.txt"
+
+    for path in repo_english_docs:
+        txt = path.read_text(encoding="utf-8")
+        low = txt.lower()
+        for pat in forbidden_patterns:
+            assert not re.search(pat, low), f"{path.relative_to(REPO_ROOT)} matched forbidden Muse pattern: {pat}"
+        assert "sales@wxjnhr.com" in txt
 
     # 买方通用页禁用 China TSG 21-2016 Art. 1.5 横幅，统一用中性合规表述
     for buyer_page in ("overseas-coil-rfq-builder.html", "parametric-coil-catalog.html", "index.html"):
@@ -268,7 +290,9 @@ function initRfqDom(search = '') {
   }
   const extraIds = [
     'lbl-fl', 'lbl-fh', 'lbl-pitch', 'lbl-flow', 'lbl-depth', 'lbl-access-w', 'lbl-access-h',
-    'model-code', 'k-area', 'k-vel', 'k-fpi', 'readiness-label', 'readiness-missing', 'readiness-fill',
+    'model-code', 'mobile-model-code', 'mobile-wa-link', 'mobile-mail-link', 'print-summary',
+    'preset-us-ahu', 'preset-laundry', 'preset-coastal', 'preset-nd09',
+    'k-area', 'k-vel', 'k-fpi', 'readiness-label', 'readiness-missing', 'readiness-fill',
     'status-box', 'dfm-list', 'svg-host', 'rfq-preview', 'copy-code-btn', 'copy-btn', 'print-btn',
     'dl-scad-btn', 'dl-dxf-btn', 'dl-stl-btn', 'dl-json-btn', 'dl-btn', 'wa-link', 'mail-link', 'share-url-btn'
   ];
@@ -380,13 +404,24 @@ assert.ok(els['rfq-preview'].textContent.includes('[X] 2D Approval Drawing [Incl
 assert.ok(els['rfq-preview'].textContent.includes('[X] Factory Pressure-Hold Test Record'));
 assert.ok(els['rfq-preview'].textContent.includes('[ ] Third-Party PMI / SGS / TÜV / BV Witness Inspection'));
 
-// 4) Non-positive & NaN blocking
-for (const bad of [{ field: 'fl', val: '0' }, { field: 'fh', val: '-5' }, { field: 'finPitch', val: '0' }, { field: 'qty', val: '0' }, { field: 'fl', val: 'abc' }]) {
+// 4) Non-positive, sub-minimum manufacturing bounds & NaN blocking (0 degenerate STL)
+for (const bad of [
+  { field: 'fl', val: '0' },
+  { field: 'fl', val: '0.1' },
+  { field: 'fl', val: '49' },
+  { field: 'fh', val: '-5' },
+  { field: 'fh', val: '49' },
+  { field: 'casingDepth', val: '24' },
+  { field: 'finPitch', val: '0' },
+  { field: 'finPitch', val: '1.1' },
+  { field: 'qty', val: '0' },
+  { field: 'fl', val: 'abc' }
+]) {
   const bRun = initRfqDom('');
   bRun.elements[bad.field].value = bad.val;
   bRun.api.update();
   const st = bRun.api.getState();
-  assert.strictEqual(st.invalid, true);
+  assert.strictEqual(st.invalid, true, `Expected invalid for ${bad.field}=${bad.val}`);
   assert.strictEqual(bRun.elements['dl-scad-btn'].disabled, true);
   assert.strictEqual(bRun.elements['dl-dxf-btn'].disabled, true);
   assert.strictEqual(bRun.elements['dl-stl-btn'].disabled, true);
@@ -394,7 +429,82 @@ for (const bad of [{ field: 'fl', val: '0' }, { field: 'fh', val: '-5' }, { fiel
   assert.strictEqual(bRun.elements['dl-btn'].disabled, true);
   assert.strictEqual(bRun.elements['wa-link'].href, '#');
   assert.strictEqual(bRun.elements['mail-link'].href, '#');
+  assert.strictEqual(bRun.elements['mobile-wa-link'].href, '#');
+  assert.strictEqual(bRun.elements['mobile-mail-link'].href, '#');
   assert.ok(!bRun.elements['rfq-preview'].textContent.includes('NaN'));
+}
+
+// 4b) FGC -> SAC / SRH / ACC / CUSTOM series switching resets stale ND09/CS
+{
+  const sRun = initRfqDom('');
+  const sEls = sRun.elements;
+  sEls.series.value = 'FGC';
+  sEls.series.listeners.change.forEach(fn => fn());
+  assert.strictEqual(sEls.tubeMat.value, 'ND09');
+  assert.strictEqual(sEls.finMat.value, 'CS');
+
+  sEls.series.value = 'SAC';
+  sEls.series.listeners.change.forEach(fn => fn());
+  assert.strictEqual(sEls.tubeMat.value, 'CU');
+  assert.strictEqual(sEls.finMat.value, 'AL');
+  assert.strictEqual(sEls.finProcess.value, 'PF');
+
+  sEls.series.value = 'FGC';
+  sEls.series.listeners.change.forEach(fn => fn());
+  sEls.series.value = 'CUSTOM';
+  sEls.series.listeners.change.forEach(fn => fn());
+  assert.notStrictEqual(sEls.tubeMat.value, 'ND09');
+  assert.notStrictEqual(sEls.finMat.value, 'CS');
+}
+
+// 4c) SPHE spiral-plate reference envelope mode skips fin/airflow DFM and marks exports
+{
+  const spRun = initRfqDom('?series=SPHE&mat=304&fin=WF&rows=2&fpi=6&fl=1100&fh=1100&c=450&hand=RH&flange=HGT');
+  const spSt = spRun.api.getState();
+  const spCodes = spSt.dfmChecks.map(c => c.code);
+  assert.ok(spCodes.includes('SPHE_ENVELOPE_MODE'));
+  assert.ok(!spCodes.includes('FACE_VELOCITY_OK') && !spCodes.includes('HIGH_FACE_VELOCITY') && !spCodes.includes('DRYER_LINT_CLOGGING'));
+  assert.ok(spRun.api.generateScad(spSt).includes('Reference Envelope Only'));
+  assert.ok(spRun.api.generateDxf(spSt).includes('REFERENCE ENVELOPE ONLY'));
+  assert.ok(spRun.api.generateStl(spSt).startsWith('solid MAZELU_SPHE_REFERENCE_ENVELOPE'));
+  assert.ok(JSON.parse(spRun.api.generateJsonPackage(spSt)).envelope_mode.includes('Reference Envelope Only'));
+}
+
+// 4d) airflow=1234 3x round-trip zero drift + imperial manual edit 60" -> 1524 mm + JSON buyer/pressure fields
+{
+  const rtRun = initRfqDom('');
+  const rtEls = rtRun.elements;
+  rtEls.airflow.value = '1234';
+  rtEls.airflow.listeners.input.forEach(fn => fn());
+  for (let i = 0; i < 3; i++) {
+    rtRun.api.switchUnit('imperial');
+    rtRun.api.switchUnit('metric');
+  }
+  assert.strictEqual(rtEls.airflow.value, '1234');
+
+  rtRun.api.switchUnit('imperial');
+  rtEls.fl.value = '60';
+  rtEls.fl.listeners.input.forEach(fn => fn());
+  rtEls.finPitch.value = '10';
+  rtEls.finPitch.listeners.input.forEach(fn => fn());
+  assert.strictEqual(Math.round(rtRun.api.getState().flMm), 1524);
+  assert.ok(Math.abs(rtRun.api.getState().pitchMm - 2.54) < 0.01);
+
+  rtEls.buyerName.value = 'Jane Doe / Acme Plant';
+  rtEls.buyerCountry.value = 'USA / Houston';
+  rtEls.pressure.value = '0.8 MPa';
+  rtEls.notes.value = 'Site caliper verified';
+  rtRun.api.update();
+  const jsonPkg = JSON.parse(rtRun.api.generateJsonPackage(rtRun.api.getState()));
+  assert.strictEqual(jsonPkg.buyerName, 'Jane Doe / Acme Plant');
+  assert.strictEqual(jsonPkg.buyerCountry, 'USA / Houston');
+  assert.strictEqual(jsonPkg.pressure, '0.8 MPa');
+  assert.strictEqual(jsonPkg.notes, 'Site caliper verified');
+
+  // Presets check
+  rtRun.api.applyPreset('coastal');
+  assert.strictEqual(rtRun.api.getState().tubeMat, '316L');
+  assert.ok(rtRun.api.getState().dfmChecks.some(c => c.code === 'SPLIT_COIL_RECOMMENDED'));
 }
 
 // 5) All 4 handedness + all 7 flange OD CAD exports (no NaN/Infinity, valid formats)
@@ -424,8 +534,16 @@ for (const [handCode, [inH, outH]] of Object.entries(expectedHands)) {
 
     assert.ok(dxf.includes('SECTION') && dxf.includes('ENTITIES') && dxf.trim().endsWith('EOF'));
     assert.ok(dxf.includes(`INLET (${inH})`) && dxf.includes(`OUTLET (${outH})`));
+    // Ensure front-elevation FLANGES layer has NO overlapping CIRCLE; detail circle lives on FLANGE_END_DETAIL
+    assert.ok(!dxf.includes('CIRCLE\n8\nFLANGES'));
+    if (expOd > 0) {
+      assert.ok(dxf.includes('CIRCLE\n8\nFLANGE_END_DETAIL'));
+    } else {
+      assert.ok(!dxf.includes('FLANGE_END_DETAIL'));
+    }
 
     assert.ok(stl.startsWith('solid MAZELU_COIL\n') && stl.trim().endsWith('endsolid MAZELU_COIL'));
+    assert.ok(!stl.includes('facet normal 0.000000 0.000000 0.000000'), `Zero normal in ${handCode}/${flgCode}`);
     const facetCount = (stl.match(/facet normal /g) || []).length;
     const endFacetCount = (stl.match(/endfacet/g) || []).length;
     assert.ok(facetCount > 20 && facetCount === endFacetCount);

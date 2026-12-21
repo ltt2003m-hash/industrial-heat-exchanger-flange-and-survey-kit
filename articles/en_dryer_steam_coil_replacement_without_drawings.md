@@ -1,6 +1,6 @@
 # How to Measure & Order a Replacement Industrial Dryer Steam Coil Without OEM Drawings
 
-> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd. | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-20**.
+> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd. | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-21**.
 
 When a steam heating coil inside an industrial tunnel dryer, textile stenter, laundry dryer, or wood/food drying kiln develops leaks or severe fin fouling, original OEM drawings are rarely still on site. Ordering solely by outer casing length × height causes the three most expensive plant shutdown failures: **mirrored left/right connection handing**, **flange bolt-circle (PCD) mismatch**, and **undersized fin pitch that plugs again within 6 months**.
 
@@ -8,10 +8,12 @@ This guide documents the deterministic **MAZELU Heat Exchange Field Survey Proto
 
 ---
 
-## 1. Download Ready-to-Use Engineering Templates (Free, Zero Macros)
+## 1. Download Ready-to-Use Engineering Templates & Interactive Tools (Free, Zero Macros)
 
 | Asset | Purpose | Direct Download |
 | :--- | :--- | :--- |
+| **Interactive DFM, CAD & RFQ Builder** | Real-time ProDesk 7-rule DFM, Inch/FPI ↔ mm, four-way `inlet_hand`/`outlet_hand` SVG & client `.SCAD`/`.DXF`/`.STL`/`.JSON` export | [Open DFM & CAD RFQ Builder](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html?series=SRH&fpi=6) |
+| **Parametric Coil Catalog (15+ Configs)** | Filterable 5 materials × 6 fin processes × 5 flange standards catalog with deterministic `MZL-...` model codes | [Browse Parametric Coil Catalog](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html) |
 | **Auto-Calc Coil Sizing & Flange Workbook (`.xlsx`)** | Live Excel formulas for kW / BTU/h duty, face velocity (`m/s`), fouling fin-pitch tip, DN100 five-standard caliper matcher & EU PED Art. 4(3) SEP boundary check | [Download EN Workbook (.xlsx)](downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx) · [中文版 (.xlsx)](downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx) |
 | **High-Res Field Survey Diagram (`PNG 2400px`)** | Save on phone/WhatsApp to mark entering-air Origin `O(0,0)`, `A×B×C×D`, `F/G/H/I/J/K`, handing checkboxes & DN100 flange table | [Download EN Diagram (PNG)](downloads/mazelu-coil-measurement-diagram-en.png) · [中文图 (PNG)](downloads/mazelu-coil-measurement-diagram-zh.png) |
 | **Printable A4 Site Survey Sheet (`PDF` / `SVG`)** | Print A4 landscape for plant maintenance clipboard sign-off | [Download EN A4 PDF](downloads/mazelu-coil-measurement-sheet-a4-en.pdf) · [Vector SVG](downloads/mazelu-coil-measurement-diagram-en.svg) |
@@ -55,5 +57,5 @@ Never specify `"DN100 flange"` or `"4-inch flange"` alone. For DN100 (`4"` / `10
 
 - **Main Brand Website**: [https://www.wxjnhr.com/](https://www.wxjnhr.com/) ([English Steam Air Heater & Replacement Coils](https://www.wxjnhr.com/en/products/steam-air-heater.html))
 - **Workshop & Pressure-Test Evidence (1-Hop)**: [Wuxi Hudai Workshop Photos](https://www.wxjnhr.com/factory.html) · [Public Entity & Verification Ledger](https://www.wxjnhr.com/en/trust.html)
-- **Compliance Boundary Disclosure**: MAZELU Heat Exchange currently holds **no active ISO 9001, ASME U-Stamp, PED 2014/68/EU, or CE certificates**. Standard deliveries include mill Material Test Reports (MTR) and unit factory hydrostatic/pneumatic leak test sheets. Export orders to EU/UK are strictly limited to non-statutory equipment within **PED 2014/68/EU Article 4(3) Sound Engineering Practice (SEP)** (excludes ASME / PED Category I–IV statutory pressure vessels and TSG 11-2020 fired boiler pressure parts).
-- **Approval Drawing & Quotation**: Send photos + filled survey sheet (`MZL-SURVEY-A4-EN-V1`) or `.xlsx` workbook to **`sales@wxjnhr.com`** or WhatsApp **`+86 187 9561 3962`**. Production starts only after signed approval drawings.
+- **Supply Scope & QA Documentation**: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and specifications are confirmed on the 2D approval drawing prior to fabrication (for EU/UK PED Art. 4(3) SEP boundaries, see [eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)). 2D approval drawing is included and signed prior to fabrication; factory pressure-hold test logs, heat-number Material Test Reports (MTR), third-party PMI/SGS/TÜV/BV witness inspection, and export plywood crating are available per project specification / on request.
+- **Approval Drawing & Quotation**: Send photos + filled survey sheet (`MZL-SURVEY-A4-EN-V1`) or `.xlsx` workbook to **`sales@wxjnhr.com`** or WhatsApp **`+86 187 9561 3962`**. We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication; production starts only after signed approval drawings.
