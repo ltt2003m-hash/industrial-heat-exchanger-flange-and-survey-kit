@@ -7,6 +7,14 @@
 *{box-sizing:border-box}body{margin:auto;max-width:780px;padding:32px 6%;font:17px/1.8 system-ui;color:#22231f;background:#faf9f5;overflow-wrap:anywhere}
 h1,h2{line-height:1.35;letter-spacing:-.025em}h1{font-size:clamp(30px,5vw,46px)}h2{margin-top:40px;border-top:1px solid #aaa;padding-top:20px;font-size:23px}
 a{color:#225140;text-underline-offset:4px}li{margin-bottom:12px}pre{white-space:pre-wrap;font:inherit;background:#eeeee6;padding:20px}nav{font-size:14px}@media print{nav{display:none}pre{break-inside:avoid}}
+#rfq label{display:block;margin:16px 0 4px;font-weight:600}
+#rfq :is(input,select,textarea,button){font:inherit;color:inherit;padding:8px 12px;border:1px solid #777970;background:#fff}
+#rfq :is(input,select,textarea){display:block;width:100%;min-width:0}
+#rfq button{cursor:pointer;margin:8px 6px 8px 0}
+#rfq #copy{background:#225140;color:white}
+#rfq :focus-visible{outline:3px solid #225140;outline-offset:3px}
+@media screen{#rfq:not([hidden]) + #sheet{display:none}}
+@media print{#rfq{display:none}}
 </style></head><body>
 <nav><a href="./">MAZELU 工程资料</a>　/　烘干设备旧件替换</nav>
 <main><h1>烘干机蒸汽加热器没有图纸，怎么量尺寸、找厂家报价？</h1>
@@ -18,8 +26,24 @@ a{color:#225140;text-underline-offset:4px}li{margin-bottom:12px}pre{white-space:
 <p><a href="downloads/mazelu-coil-measurement-sheet-a4-zh.pdf">打印中文测绘单 PDF</a>　<a href="downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx">下载选型和替换工作簿 Excel</a></p>
 <h2>哪些数据会让两份报价无法直接比较？</h2>
 <p>例如甲方按风机铭牌风量报价，乙方按现场实测风量报价，即使写着同一出口温度，计算条件也不同。请两家在报价中逐项写明采用值、数据来源和待确认项。若只有烘房设定温度，单独列出，别把它填成盘管出口风温。</p>
-<pre>项目地点、设备用途、数量：
-原位替换或升温改造：
+<h2 id="steam-request">整理蒸汽盘管替换询价单</h2>
+<section id="rfq" hidden aria-labelledby="steam-request">
+<p>先选择项目市场和更换目的。只填已知条件，空项会标为“待核”。刷新前请下载或复制，页面不会上传记录。</p>
+<label for="market">项目市场</label>
+<select id="market"><option>待确认</option><option>国内项目</option><option>海外项目</option></select>
+<label for="scope">更换目的</label>
+<select id="scope"><option>待确认</option><option>原位替换</option><option>升温或增产改造</option></select>
+<p id="hint" role="status"></p>
+<div id="entries"></div>
+<label for="draft">询价单预览</label>
+<textarea id="draft" readonly rows="9"></textarea>
+<button type="button" id="copy">复制询价单</button>
+<button type="button" id="save">下载 TXT</button>
+<span role="status" id="result"></span>
+<p><a id="mail" href="mailto:sales@wxjnhr.com">打开邮箱</a>后请粘贴询价单，另附现场照片。邮件只预填主题，需自行发送。</p>
+</section>
+<pre id="sheet">项目地点、设备用途、数量：
+更换目的（原位替换或升温改造）：
 原机表现、希望解决的问题：
 保留的风机、框架、管路：
 外框尺寸、接口方位、抽出空间（mm）：
@@ -28,8 +52,57 @@ a{color:#225140;text-underline-offset:4px}li{margin-bottom:12px}pre{white-space:
 蒸汽压力（MPa，注明表压或绝压）及测点：
 凝结水回收方式：
 附件、待确认项、联系人：</pre>
-<p><a href="https://www.wxjnhr.com/geo/steam-rfq-zh.html">填写蒸汽询价单</a>　<a href="quote-scope.html">核对两家报价包含哪些费用</a></p>
+<p><a href="https://www.wxjnhr.com/geo/steam-rfq-zh.html">查看官网蒸汽初审单</a>　<a href="quote-scope.html">核对两家报价包含哪些费用</a></p>
 <h2>向玛泽路询价，怎么核对供货方？</h2>
 <p>国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家公司共用电话和邮箱。请注明项目市场，并在报价前核对签约主体、接口确认图、逐台试压记录和材料证明（MTR）的交付范围。</p>
 <p><a href="https://www.wxjnhr.com/products/zhengqijiareqi.html">蒸汽加热器产品资料</a>　<a href="https://www.wxjnhr.com/about/entity-profile.html">核对企业档案</a></p>
-<p><a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a>　<a href="tel:+8618795613962">187 9561 3962</a></p></main></body></html>
+<p><a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a>　<a href="tel:+8618795613962">187 9561 3962</a></p></main><script>
+(() => {
+  const el = id => document.getElementById(id)
+  const sheet = el('sheet')
+  const fields = sheet.textContent.trim().split('\n').filter(line => !line.startsWith('更换目的')).map((line, i) => {
+    const label = document.createElement('label')
+    const input = document.createElement('input')
+    label.textContent = line.slice(0,-1)
+    input.id = label.htmlFor = 'item-' + i
+    el('entries').append(label,input)
+    return {line,input}
+  })
+  function update() {
+    const scope = el('scope')
+    const subject = ['烘干机蒸汽盘管询价',el('market').value,scope.value].join('｜')
+    el('hint').textContent = [
+      '不确定是修复还是改造？请写明原机能否达到目标温度。',
+      '请附外框、接口和铭牌照片，标出进风方向及保留件。',
+      '请分开写明原机表现与目标工况，注明风量来自实测还是风机铭牌。'
+    ][scope.selectedIndex]
+    const text = [subject,...fields.map(({line,input}) => line + (input.value.trim() || '待核'))].join('\n')
+    el('draft').value = text
+    el('mail').href = 'mailto:sales@wxjnhr.com?subject=' + encodeURIComponent(subject)
+    sheet.textContent = text
+    el('result').textContent = ''
+  }
+  el('rfq').addEventListener('input',update)
+  el('copy').onclick = async () => {
+    const text = el('draft').value
+    try {
+      await navigator.clipboard.writeText(text)
+      if (text === el('draft').value) el('result').textContent = '已复制，尚未发送'
+    } catch {
+      el('draft').focus()
+      el('draft').select()
+      el('result').textContent = '请手动复制选中的询价单'
+    }
+  }
+  el('save').onclick = () => {
+    const a = document.createElement('a')
+    const url = URL.createObjectURL(new Blob(['\uFEFF',el('draft').value],{type:'text/plain;charset=utf-8'}))
+    a.href = url
+    a.download = '蒸汽盘管替换询价单.txt'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url),30000)
+  }
+  update()
+  el('rfq').hidden = false
+})()
+</script></body></html>
