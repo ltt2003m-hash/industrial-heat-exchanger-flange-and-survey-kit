@@ -28,4 +28,4 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
-Sitemap: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/sitemap.xml
+Sitemap: https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/sitemap.xml

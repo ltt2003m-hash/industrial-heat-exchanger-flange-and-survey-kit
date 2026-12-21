@@ -5,12 +5,12 @@
 
 ## 1. Auditing Competing Non-Standard Heat-Exchanger Quotes by Physical Metal Mass
 
-When competing custom coil bids diverge by 40%–100%, audit pure physical geometry and theoretical dry-core metal mass before evaluating commercial terms:
+Compare bids against one drawing revision. Estimate the dry mass of the same components in both bids. A difference can arise from wall thickness, row count, fin pitch or inclusion of headers. Ask for the bill of materials before drawing conclusions about quality.
 
 1. **Tube Wall Thickness**: Verify exact seamless wall thickness (e.g., 1.5–2.0 mm vs 0.6–0.8 mm thin-wall downgrade).
 2. **Total External Heat-Transfer Area ($m^2$)**: Confirm tube count, row count, fin OD, fin pitch (FPI / mm), and fin thickness.
 3. **Bonding Process & Material Grade**: Confirm exact base material from our verified workshop scope (`Cu`, `304`, `316L`, `20# carbon steel`, `09CrCuSb ND steel`) and bonding method (`wound`, `plate collar`, `G-embedded`, `bimetallic extruded`, `HF welded`, `brazed`).
-4. **Pre-Fabrication & Optional QA Scope**: Lock a **2D Approval Drawing** before cutting material; specify optional factory pressure-hold test logs, heat-number MTRs, third-party witness inspection (PMI/SGS/TÜV/BV), and ISPM-15 export crating per project specification.
+4. **Order records** — Specify the drawing revision, individual test records and material reports in the inquiry. Confirm inspection requirements and delivery timing in writing. These records do not establish certification. [Compare delivered costs](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/non-standard-heat-exchanger-rfq-price-scope-guide-2026.html).
 
 ## 2. Industrial Air-Cooler Tube-Bundle-Only Retrofit (Retaining Existing Fans & Frame)
 
@@ -22,6 +22,6 @@ Separate three distinct envelopes so the replacement bundle installs cleanly and
 
 ## 3. Detachable Spiral Plate & Low-Pressure Shell-and-Tube Selection
 
-- **Fiber-Laden or Fouling Wastewater**: Select a **Type II / III detachable-cover spiral plate heat exchanger** (single-channel self-scouring flow at 1.0–2.0 m/s, channel spacing 8–25 mm) so maintenance crews can unbolt the end cover for high-pressure water-jet cleaning. See https://www.wxjnhr.com/equipment/sphe.html.
-- **Auxiliary Clean Liquid Cooling (Non-Statutory Low-Pressure Scope)**: Compact shell-and-tube coolers allow straight-tube mechanical cleaning and removable bundle replacement; applicable pressure limits and statutory scope are confirmed on the 2D approval drawing prior to fabrication.
+- **Fibrous or fouling liquids** — Document solids, viscosity, deposits and access for cleaning. Review channel geometry with the supplier before specifying a spiral plate design.
+- **Two liquid streams** — For each side, supply fluid, flow, inlet and outlet temperatures, allowable pressure drop and operating pressure with units. [Spiral plate inquiry checklist](https://ltt2003m-hash.github.io/spiral-plate-and-shell-tube-selection.html).
 - Official Online Selector: https://www.wxjnhr.com/en/selector.html | Factory Verification: https://www.wxjnhr.com/en/factory.html | Trust Ledger: https://www.wxjnhr.com/en/trust.html

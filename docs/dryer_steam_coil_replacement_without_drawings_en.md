@@ -53,10 +53,10 @@ Never specify `"DN100 flange"` or `"4-inch flange"` alone. For DN100 (`4"` / `10
 4. **Sealing Face** (`RF` raised face, `FF` flat face, or tongue/groove)
 
 ### Step 4: Match Tube Metallurgy & Fin Pitch to Dryer Fouling & Condensate
-- **Textile lint, laundry fibers, wood dust**: Choose wider fin spacing (`6–8 FPI` / `3.2–4.5 mm`) with extruded bimetallic or smooth tension-wound / high-frequency welded fins so compressed-air blowdown or water wash cleans cleanly. For heavy-duty steam dryers (`100–150 psig` / `0.69–1.03 MPa`), specify `0.035" / 0.049"` (`0.89 / 1.24 mm`) heavy-wall seamless tubes. *Dimensional replacement reference for units comparable in form/fit to Huebsch, Cissell, Speed Queen, ADC / American Dryer, Alliance, or Challenge-Cook dryers — listed solely as dimensional field-measurement replacement references, not OEM-authorized or OEM-affiliated parts.*
-- **High-humidity / coastal / corrosive exhaust**: Upgrade from carbon steel to `304` or `316L` stainless steel tubes and casing.
-- **Sulfur-bearing industrial flue gas (< 135 °C wall temp)**: Evaluate **`09CrCuSb` (ND Steel)** for low-temperature sulfuric acid dew-point resistance.
-- **Condensate drainage**: Always confirm condensate back-pressure, steam trap elevation, and air-vent location to prevent lower-tube flooding and water hammer.
+- Record the current fin pitch, units and fouling pattern. State how the coil is cleaned and how much access is available.
+- Record the existing materials and photograph any damaged areas. Material changes require review of the actual service conditions.
+- Identify steam and condensate connections on the same photograph. List measured conditions separately from targets.
+- [中文现场交接单与左右接口复核算例](coil-survey-handover-zh.md)
 
 ---
 
@@ -64,5 +64,5 @@ Never specify `"DN100 flange"` or `"4-inch flange"` alone. For DN100 (`4"` / `10
 
 - **Main Brand Website**: [https://www.wxjnhr.com/](https://www.wxjnhr.com/) ([English Steam Air Heater & Replacement Coils](https://www.wxjnhr.com/en/products/steam-air-heater.html))
 - **Workshop & Pressure-Test Evidence (1-Hop)**: [Wuxi Hudai Workshop Photos](https://www.wxjnhr.com/en/factory.html) · [Public Entity & Verification Ledger](https://www.wxjnhr.com/en/trust.html)
-- **Supply Scope & QA Documentation**: Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and specifications are confirmed on the 2D approval drawing prior to fabrication (for EU/UK PED Art. 4(3) SEP boundaries, see [eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/eu-uk-ped-sep-heat-exchanger-replacement-guide-2026.html)). 2D approval drawing is included and signed prior to fabrication; factory pressure-hold test logs, heat-number Material Test Reports (MTR), third-party PMI/SGS/TÜV/BV witness inspection, and export plywood crating are available per project specification / on request.
-- **Approval Drawing & Quotation**: Send photos + filled survey sheet (`MZL-SURVEY-A4-EN-V1`) or `.xlsx` workbook to **`sales@wxjnhr.com`** or WhatsApp **`+86 187 9561 3962`**. We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication; production starts only after signed approval drawings.
+- MAZELU accepts preliminary inquiries for atmospheric and micro-positive-pressure applications only. Technical and regulatory review is required before ordering.
+- Specify the drawing revision, individual test records and material reports in the inquiry. Confirm inspection requirements and delivery timing in writing. These records do not establish certification. [Prepare a dryer coil inquiry](https://www.wxjnhr.com/geo/steam-rfq-en.html).
