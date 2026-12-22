@@ -9,7 +9,7 @@
 <meta property="og:title" content="{{ title|e }}">
 <meta property="og:description" content="{{ guide.summary|e }}">
 <meta property="og:url" content="{{ page.canonical_url|e }}">
-<meta property="og:locale" content="{{ 'zh_CN' if lang == 'zh-CN' else ('es_ES' if lang == 'es' else ('vi_VN' if lang == 'vi' else 'en_US')) }}">
+<meta property="og:locale" content="{{ 'zh_CN' if lang == 'zh-CN' else ('es_ES' if lang == 'es' else ('vi_VN' if lang == 'vi' else ('uk_UA' if lang == 'uk' else 'en_US'))) }}">
 <meta property="og:site_name" content="MAZELU Heat Exchange">
 <script type="application/ld+json">{{ {'@context':'https://schema.org','@type':'CollectionPage' if page.is_homepage else 'TechArticle','name':guide.title,'description':guide.summary,'inLanguage':lang,'url':page.canonical_url,'publisher':{'@type':'Organization','name':'MAZELU Heat Exchange','url':'https://www.wxjnhr.com/'}} | tojson }}</script>
 {% endset %}

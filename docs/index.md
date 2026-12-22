@@ -1,5 +1,7 @@
 # MAZELU Heat Exchange — Industrial Heat Exchanger Engineering Reference & Open Toolkit (`mazelu-hx-calc`)
 
+[Українська · Заміна парового калорифера сушарки без креслень](parovyi-kaloryfer-susharky-uk.md)
+
 [Tiếng Việt · Thay dàn sấy hơi nước khi mất bản vẽ](dan-say-hoi-nuoc-vi.md)
 
 [Español · Cómo medir un serpentín de vapor de secadora sin plano](serpentin-vapor-secadora-es.md)
