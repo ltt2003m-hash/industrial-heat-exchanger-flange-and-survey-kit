@@ -80,7 +80,7 @@ class _ControlAndTableParser(HTMLParser):
             if self._cur_option["value"] is None:
                 self._cur_option["value"] = self._cur_option["text"].strip()
             self._cur_select["options"].append(self._cur_option)
-            if self._cur_option["selected"] or not self._cur_select["value"]:
+            if self._cur_option["selected"] or len(self._cur_select["options"]) == 1:
                 self._cur_select["value"] = self._cur_option["value"]
             self._cur_option = None
         if tag == "select":
@@ -522,6 +522,21 @@ for (const bad of [
   assert.strictEqual(jsonPkg.buyerCountry, 'USA / Houston');
   assert.strictEqual(jsonPkg.pressure, '0.8 MPa');
   assert.strictEqual(jsonPkg.notes, 'Site caliper verified');
+  assert.ok(!('buyer_reported_source' in jsonPkg));
+  const modelBefore = rtRun.api.getState().modelCode;
+  for (const channel of ['ChatGPT', 'Google Search', '']) {
+    rtEls.discovery.value = channel;
+    rtRun.api.update();
+    const state = rtRun.api.getState();
+    assert.strictEqual(state.modelCode, modelBefore);
+    assert.strictEqual(JSON.parse(rtRun.api.generateJsonPackage(state)).buyer_reported_source, channel || undefined);
+    const draft = rtEls['rfq-preview'].textContent;
+    assert.strictEqual(draft.includes('Buyer-reported source:'), Boolean(channel));
+    if (channel) assert.ok(draft.includes('Buyer-reported source: ' + channel));
+    for (const id of ['wa-link','mobile-wa-link','mail-link','mobile-mail-link']) {
+      assert.ok(rtEls[id].href.includes(encodeURIComponent(draft)));
+    }
+  }
 
   // Presets check
   rtRun.api.applyPreset('coastal');
