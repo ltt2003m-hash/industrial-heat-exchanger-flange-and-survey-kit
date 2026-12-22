@@ -163,7 +163,11 @@ def test_muse4_compliance_and_sitemap_llms():
             assert not re.search(pat, low), f"{path.name} matched forbidden Muse pattern: {pat}"
         assert "sales@wxjnhr.com" in txt
         assert "+86 187 9561 3962" in txt
-        assert "1 working day" in low or path.name == "llms.txt"
+        assert not re.search(r"(?:1|one) working day", low), path.name
+        if path.name != "llms.txt":
+            assert 'href="mailto:sales@wxjnhr.com"' in txt
+            assert "response time depend on project review" in low
+            assert "downloading a file does not send an inquiry" in low
 
     for path in repo_english_docs:
         txt = path.read_text(encoding="utf-8")

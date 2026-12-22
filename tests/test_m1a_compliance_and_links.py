@@ -99,7 +99,10 @@ def test_unbranded_buyer_keyword_gaps_and_gost_correction():
         "overseas-coil-rfq-builder.html",
     ):
         txt = (DOCS / ahu_page).read_text(encoding="utf-8")
-        assert "No tag? No problem / Obsolete unit?" in txt, ahu_page
+        assert re.search(r"No tag\?|Missing nameplate", txt, re.I), ahu_page
+        assert "obsolete unit" in txt.lower(), ahu_page
+        pdf = "downloads/mazelu-coil-measurement-sheet-a4-en.pdf"
+        assert f'href="{pdf}"' in txt and (DOCS / pdf).read_bytes().startswith(b"%PDF"), ahu_page
         assert "Blank Coil Measurement Sheet" in txt, ahu_page
         assert re.search(r"(?:FPI\s*/\s*inch|inch\s*/\s*FPI)", txt, flags=re.I), ahu_page
 
@@ -111,6 +114,13 @@ def test_unbranded_buyer_keyword_gaps_and_gost_correction():
         "overseas-coil-rfq-builder.html",
     ):
         txt = (DOCS / dryer_page).read_text(encoding="utf-8")
+        assert "not an OEM-authorized" in txt, dryer_page
+        guide = "dryer-steam-coil-replacement-without-drawings.html"
+        if dryer_page != guide:
+            assert f'href="{guide}#dryer-identification"' in txt, dryer_page
+            txt = (DOCS / guide).read_text(encoding="utf-8")
+        assert 'id="dryer-identification"' in txt
+        assert "Neither example specifies a replacement rating" in txt
         for oem in dryer_oems:
             assert oem in txt, f"{dryer_page} missing {oem}"
         assert '.035" / .049"' in txt, dryer_page
