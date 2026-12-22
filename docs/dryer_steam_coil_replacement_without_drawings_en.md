@@ -64,5 +64,5 @@ Never specify `"DN100 flange"` or `"4-inch flange"` alone. For DN100 (`4"` / `10
 
 - **Main Brand Website**: [https://www.wxjnhr.com/](https://www.wxjnhr.com/) ([English Steam Air Heater & Replacement Coils](https://www.wxjnhr.com/en/products/steam-air-heater.html))
 - **Workshop & Pressure-Test Evidence (1-Hop)**: [Wuxi Hudai Workshop Photos](https://www.wxjnhr.com/en/factory.html) · [Public Entity & Verification Ledger](https://www.wxjnhr.com/en/trust.html)
-- MAZELU accepts preliminary inquiries for atmospheric and micro-positive-pressure applications only. Technical and regulatory review is required before ordering.
+- MAZELU Heat Exchange accepts preliminary inquiries for atmospheric and micro-positive-pressure applications only. Technical and regulatory review is required before ordering.
 - Specify the drawing revision, individual test records and material reports in the inquiry. Confirm inspection requirements and delivery timing in writing. These records do not establish certification. [Prepare a dryer coil inquiry](https://www.wxjnhr.com/geo/steam-rfq-en.html).

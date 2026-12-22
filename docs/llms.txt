@@ -5,7 +5,7 @@
 ## 采购与询价 / Buyer resources
 
 - 国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家公司为同一实际控制人下的独立法人，共用 sales@wxjnhr.com 和 +86 187 9561 3962。
-- For atmospheric and micro-positive-pressure inquiries only. Neither entity holds current ISO, ASME, PED, SGS or TÜV certification. Individual test records and material reports do not establish certification.
+- For atmospheric and micro-positive-pressure inquiries only. Confirm the required inspection documents and applicable project scope with MAZELU Heat Exchange before ordering. Individual test records and material reports do not establish certification.
 - [烘干机蒸汽加热器无图纸测绘](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-survey-zh.html)
 - [表冷器及空冷器管束更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html)
 - [工况字段 JSON](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.json)

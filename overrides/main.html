@@ -2,7 +2,7 @@
 {% if page and page.file.src_uri in config.extra.guides %}
 {% set guide = config.extra.guides[page.file.src_uri] %}
 {% set lang = guide.lang %}
-{% set title = guide.title ~ (' | MAZELU Heat Exchange' if lang == 'vi' else ' | MAZELU') %}
+{% set title = guide.title ~ ' | MAZELU Heat Exchange' %}
 {% set meta %}
 {% if not page.is_homepage %}<meta name="description" content="{{ guide.summary|e }}">{% endif %}
 <meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">

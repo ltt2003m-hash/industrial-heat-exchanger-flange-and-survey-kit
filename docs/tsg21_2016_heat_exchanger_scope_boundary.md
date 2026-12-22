@@ -2,7 +2,7 @@
 
 ## Project review before quotation
 
-MAZELU accepts preliminary inquiries for atmospheric and micro-positive-pressure applications only. Technical and regulatory review is required before ordering.
+MAZELU Heat Exchange accepts preliminary inquiries for atmospheric and micro-positive-pressure applications only. Technical and regulatory review is required before ordering.
 
 A nominal connection size or a single pressure reading cannot establish project eligibility. This checklist records questions for the responsible engineer. It does not determine an exemption under TSG 21-2016 §1.5.
 
@@ -17,7 +17,7 @@ A nominal connection size or a single pressure reading cannot establish project 
 
 Specify the drawing revision, individual test records and material reports in the inquiry. Confirm inspection requirements and delivery timing in writing. These records do not establish certification.
 
-Neither MAZELU contracting entity holds current ISO, ASME, PED, SGS or TÜV certification.
+Confirm the required inspection documents and applicable project scope with MAZELU Heat Exchange before ordering.
 
 ## Reference Web Guides & Interactive Engineering Tools
 

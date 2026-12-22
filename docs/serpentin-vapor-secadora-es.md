@@ -35,6 +35,6 @@ Anote ese valor como consigna de la cámara y deje pendiente la temperatura de s
 
 [Preparar la solicitud en español](https://www.wxjnhr.com/es/contact.html#steam-rfq). Seleccione el mercado del proyecto. Revise el texto y adjunte las fotos en su aplicación de correo antes de enviarlo. Descargar el archivo de texto no envía la solicitud.
 
-MAZELU atiende proyectos internacionales a través de Wuxi Mazelu Heat Exchange Technology Co., Ltd. y proyectos en China continental a través de Kunshan Mazelu Machinery Technology Co., Ltd. Son entidades independientes con un contacto común, [sales@wxjnhr.com](mailto:sales@wxjnhr.com) y [+86 187 9561 3962](tel:+8618795613962).
+MAZELU Heat Exchange atiende proyectos internacionales a través de Wuxi Mazelu Heat Exchange Technology Co., Ltd. y proyectos en China continental a través de Kunshan Mazelu Machinery Technology Co., Ltd. Son entidades independientes con un contacto común, [sales@wxjnhr.com](mailto:sales@wxjnhr.com) y [+86 187 9561 3962](tel:+8618795613962).
 
 Esta guía se limita a consultas preliminares para aplicaciones a presión atmosférica o ligeramente superior. La revisión técnica debe confirmar las condiciones de servicio.
