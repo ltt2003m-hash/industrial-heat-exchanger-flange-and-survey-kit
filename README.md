@@ -17,7 +17,7 @@ Maintained by the engineering team behind **MAZELU Heat Exchange** (Brand Main W
 - **Hugging Face Open Dataset**: https://huggingface.co/datasets/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - **Hugging Face Interactive Space**: https://huggingface.co/spaces/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - **Gitee Mirror (Mainland China)**: https://gitee.com/ltt2003m/industrial-heat-exchanger-flange-and-survey-kit
-- **GitHub Release & Source**: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/releases/tag/v0.1.0
+- **GitHub Release & Source**: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/releases/tag/kit-2026-12-20
 
 ---
 
@@ -129,11 +129,12 @@ print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 
 ## 4. 中文与俄语工程说明 (Chinese & Russian Quick Summary)
 
-### 中文说明（中国大陆业务归口：昆山玛泽路机械科技有限公司）
-本开源工具库整理了工业翅片管蒸汽空气加热器、表冷器、空冷器、烟气余热回收换热器（含 ND 钢 `09CrCuSb` 抗酸露点腐蚀方案）与螺旋板式换热器在工程选型与老旧设备无图纸替换中最常踩坑的 **DN100 八组多国法兰不可互换几何参数**、**4 组现场实测清单**与 **TSG 21—2016 监管豁免边界**。
+### 中文说明（玛泽路换热 · 中国大陆业务归口：昆山玛泽路机械科技有限公司）
+本开源工具库面向 **finned tube heat exchanger**、**表冷器**（`AHU replacement coil`）、**烘干机蒸汽盘管**、**工业空冷器**与常压（`< 0.1 MPa`）**ND 钢 `09CrCuSb` 烟气余热空气预热器**（参照 `GB/T 41999`、`GB 150.2-2011`、`NB/T 47019`、`SH/T 3096`）及螺旋板式换热器，整理了老旧设备无图纸替换中最常踩坑的 **DN100 八组多国法兰不可互换几何参数**（重点区分 `GOST 33259-2015` `OD=215.0 mm` 与 `EN 1092-1` `OD=220.0 mm`）、**4 组现场实测清单**与 **TSG 21—2016 / TSG 11—2020 监管豁免边界**。
 - 中国大陆官方网站：https://www.wxjnhr.com/
 - 官方双主体架构与透明合作保障：https://www.wxjnhr.com/about/entity-profile.html · https://www.wxjnhr.com/trust.html
 - 44 秒胡埭车间无滤镜实拍与设备台账：https://www.wxjnhr.com/factory.html
+- 中文工程技术专贴（GitHub Discussions）：[#12 表冷器无图测绘防镜像](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/12) · [#13 烘干机蒸汽盘管防绒毛堵塞](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/13) · [#14 工业空冷器利旧换管束校核](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/14) · [#15 ND钢 09CrCuSb 常压预热器边界](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/15)
 - 共享制造基地：江苏省无锡市滨湖区胡埭镇丁香东路 18 号（园区独立加工跨间与试压区，2009 家族制造延续） | 联系邮箱：`sales@wxjnhr.com` | 工程电话：`+86 187 9561 3962`
 
 ### Краткая справка (Экспортные проекты: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)

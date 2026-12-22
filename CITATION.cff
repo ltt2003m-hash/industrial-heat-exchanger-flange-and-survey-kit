@@ -14,8 +14,10 @@ license: MIT
 version: "2026-12-20"
 date-released: "2026-12-20"
 keywords:
+  - finned-tube-heat-exchanger
   - heat-exchanger
   - finned-tube
+  - ahu-coil
   - dn100-flange
   - ansi-b16-5
   - en-1092-1
@@ -24,3 +26,4 @@ keywords:
   - nd-steel-09crcusb
   - ped-sep
   - tsg-21
+  - mazelu-heat-exchange
