@@ -181,7 +181,11 @@ def test_muse4_compliance_and_sitemap_llms():
         txt = (DOCS / buyer_page).read_text(encoding="utf-8")
         assert "China TSG 21-2016 Art. 1.5" not in txt
         assert "custom non-statutory industrial replacement equipment" in txt
-        assert "2026-12-21" in txt
+        modified = re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})"', txt)[1]
+        assert modified >= "2026-12-22" and "Updated: " + modified in txt
+        slug = "" if buyer_page == "index.html" else buyer_page
+        assert re.search(r"/industrial-heat-exchanger-flange-and-survey-kit/" + re.escape(slug) +
+                         r"</loc>\s*<lastmod>" + modified + "</lastmod>", (DOCS / "sitemap.xml").read_text())
 
     sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
     assert "overseas-coil-rfq-builder.html" in sitemap
@@ -510,6 +514,10 @@ for (const bad of [
   rtEls.notes.value = 'Site caliper verified';
   rtRun.api.update();
   const jsonPkg = JSON.parse(rtRun.api.generateJsonPackage(rtRun.api.getState()));
+  const today = new Date();
+  const expectedDate = today.getFullYear() + '-' + ('0'+(today.getMonth()+1)).slice(-2) + '-' + ('0'+today.getDate()).slice(-2);
+  assert.strictEqual(jsonPkg.generated_date, expectedDate);
+  assert.ok(rtEls['rfq-preview'].textContent.includes('Date: ' + expectedDate + ' | Desk:'));
   assert.strictEqual(jsonPkg.buyerName, 'Jane Doe / Acme Plant');
   assert.strictEqual(jsonPkg.buyerCountry, 'USA / Houston');
   assert.strictEqual(jsonPkg.pressure, '0.8 MPa');

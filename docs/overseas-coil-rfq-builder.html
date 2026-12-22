@@ -16,7 +16,7 @@
     "operatingSystem": "Web",
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     "url": "https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html",
-    "dateModified": "2026-12-21",
+    "dateModified": "2026-12-22",
     "description": "Zero-login industrial heat exchanger RFQ configurator with 7-rule DFM manufacturability pre-check, 4-way windward handedness verification, DN100 5-standard flange matching, CTQ quality checkboxes, and client-side SCAD/DXF/STL/JSON export.",
     "publisher": {
       "@type": "Organization",
@@ -489,7 +489,7 @@
   </div>
 
   <div class="footer">
-    Published by <strong>MAZELU Heat Exchange</strong> — Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd. · Domestic Entity: Kunshan Mazelu Machinery Technology Co., Ltd. · Wuxi Hudai Manufacturing Plant (Open Supply Hub: <code>CN2026350XWG1S6</code>) · Direct Desk: <a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a> · WhatsApp / Tel: <a href="https://wa.me/8618795613962" target="_blank" rel="noopener">+86 187 9561 3962</a> · Portal: <a href="https://www.wxjnhr.com/en/">https://www.wxjnhr.com/en/</a> · Updated: 2026-12-21
+    Published by <strong>MAZELU Heat Exchange</strong> — Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd. · Domestic Entity: Kunshan Mazelu Machinery Technology Co., Ltd. · Wuxi Hudai Manufacturing Plant (Open Supply Hub: <code>CN2026350XWG1S6</code>) · Direct Desk: <a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a> · WhatsApp / Tel: <a href="https://wa.me/8618795613962" target="_blank" rel="noopener">+86 187 9561 3962</a> · Portal: <a href="https://www.wxjnhr.com/en/">https://www.wxjnhr.com/en/</a> · Updated: 2026-12-22
   </div>
 </div>
 
@@ -1055,7 +1055,7 @@
     const fs = FLANGE_SPECS[cfg.flange];
     return JSON.stringify({
       schema_version: '2.0.0',
-      generated_date: '2026-12-21',
+      generated_date: cfg.draftDate,
       model_code: cfg.modelCode,
       series: cfg.series,
       envelope_mode: cfg.series === 'SPHE'
@@ -1445,6 +1445,9 @@
     cfg.modelCode = invalid ? 'INVALID-INPUT-BLOCKED' : buildModelCode(cfg);
     cfg.readiness = computeReadiness(cfg);
     cfg.dfmChecks = evaluateDfm(cfg);
+    // Keep the draft date consistent across preview, mail, text and JSON.
+    const now = new Date();
+    cfg.draftDate = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
     lastState = cfg;
 
     els.modelCode.textContent = cfg.modelCode;
@@ -1531,7 +1534,7 @@ els.statusBox.textContent = cfg.pressure.trim() && cfg.medium ? 'Preliminary che
 
     const rfqText = [
       '=== MAZELU HEAT EXCHANGE — OVERSEAS REPLACEMENT COIL RFQ ===',
-      'Date: 2026-12-21 | Desk: sales@wxjnhr.com | WhatsApp: +86 187 9561 3962',
+      'Date: ' + cfg.draftDate + ' | Desk: sales@wxjnhr.com | WhatsApp: +86 187 9561 3962',
       'Configuration Code: ' + cfg.modelCode,
       'Buyer / Company: ' + (els.buyerName.value.trim() || '[Please fill name/company]'),
       'Destination Country / Port: ' + (els.buyerCountry.value.trim() || '[Please fill port/city]'),
