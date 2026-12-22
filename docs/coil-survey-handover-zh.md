@@ -37,6 +37,8 @@
 
 如果保留风机、用环境空气冷却管内介质，按工业空冷器管束填写。请提供同一工作点下的风量和静压，并注明原机架支撑位置。
 
+[下载中文测绘表（Excel，含表冷器和空冷器两个工作表）](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/mazelu-cooling-survey-zh.xlsx)。空调箱冷冻水盘管选“表冷器”，保留风机和机架只换管束选“空冷器”。每台设备另存一份，用设备位号给文件和现场照片命名。外框尺寸与净迎风尺寸分栏填写，未知项写“待核”。
+
 [填写表冷器测绘表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [填写空冷器管束更换表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html#air-cooler) · [MZL-SAC 产品资料](https://www.wxjnhr.com/equipment/sac.html)
 
 ## 可直接复制的现场交接单
