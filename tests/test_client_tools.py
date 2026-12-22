@@ -394,7 +394,17 @@ els.tubeMat.value = 'ND09';
 els.appType.value = 'Atmospheric Flue-Gas Air Preheater (ND Steel)';
 api.update();
 assert.ok(api.getState().dfmChecks.some(c => c.code === 'ND09_ACID_DEWPOINT'));
-assert.strictEqual(els['readiness-label'].textContent, '8 / 8 ready for 2D approval drawing');
+// Never infer a design pressure or claim drawing approval from completeness.
+assert.strictEqual(els['readiness-label'].textContent, '7 / 8 input groups complete');
+assert.deepStrictEqual(Array.from(api.getState().readiness.missing), ['Medium & Working Pressure']);
+els.medium.value = 'Atmospheric Flue Gas / Air-to-Air';
+els.pressure.value = '  ';
+api.update();
+assert.strictEqual(api.getState().readiness.done, 7);
+els.pressure.value = '0 kPa gauge';
+api.update();
+assert.strictEqual(els['readiness-label'].textContent, '8 / 8 input groups complete');
+assert.strictEqual(api.getState().readiness.missing.length, 0);
 
 // 3) CTQ checkboxes reflected in RFQ preview & JSON
 els['ctq-pressure'].checked = true;
@@ -402,7 +412,7 @@ els['ctq-mtr'].checked = true;
 api.update();
 assert.ok(els['rfq-preview'].textContent.includes('[X] 2D Approval Drawing [Included — Signed Before Steel Cut]'));
 assert.ok(els['rfq-preview'].textContent.includes('[X] Factory Pressure-Hold Test Record'));
-assert.ok(els['rfq-preview'].textContent.includes('[ ] Third-Party PMI / SGS / TÜV / BV Witness Inspection'));
+assert.ok(els['rfq-preview'].textContent.includes('[ ] Third-party witness required by buyer [Subject to review]'));
 
 // 4) Non-positive, sub-minimum manufacturing bounds & NaN blocking (0 degenerate STL)
 for (const bad of [
