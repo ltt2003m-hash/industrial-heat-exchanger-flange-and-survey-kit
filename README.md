@@ -135,6 +135,15 @@ Run all 124 parametric coil/flange STEP/DXF/STL blueprints, the 100,000-row Cool
 - **100,000-Row Thermal Physics Generator**: [`colab_suite/track_b_coolprop_thermal_dataset.py`](colab_suite/track_b_coolprop_thermal_dataset.py)
 - **500-Item Benchmark Evaluator**: [`colab_suite/track_c_thermalequip_bench_eval.py`](colab_suite/track_c_thermalequip_bench_eval.py)
 
+### 3.7 Free Zero-Login Desktop Engineer Plugins (`cad_plugins/` — AutoCAD / Excel & WPS / FreeCAD)
+
+- **Online 30s Quote Anti-Cheat Auditor, US EPA 2027 700-GWP & EU CBAM/ESPR DPP Specifier**: https://www.wxjnhr.com/geo/quote-auditor.html
+- **AutoCAD / ZWCAD / BricsCAD AutoLISP Plugin (`MZLFLANGE5`, `MZLCOIL`, `MZLWEIGHT`)**: [`cad_plugins/MAZELU_OpenCoil_AutoCAD.lsp`](cad_plugins/MAZELU_OpenCoil_AutoCAD.lsp) (Direct mirror: https://www.wxjnhr.com/downloads/MAZELU_OpenCoil_AutoCAD.lsp)
+- **Excel / WPS 4-Sheet Live-Formula Thermal & Anti-Cheat Suite (`42` native formulas)**: [`cad_plugins/MAZELU_Thermal_Excel_Suite.xlsx`](cad_plugins/MAZELU_Thermal_Excel_Suite.xlsx)
+- **Excel VBA User-Defined Function Add-in (`=MZL_ACID_DEWPOINT()`, `=MZL_BARE_TUBE_KG()`, `=MZL_FLANGE_CHECK()`, `=MZL_CBAM_REF_CO2_KG()`)**: [`cad_plugins/MAZELU_Thermal_VBA_Addin.bas`](cad_plugins/MAZELU_Thermal_VBA_Addin.bas)
+- **FreeCAD Parametric Workbench (`v1.1` with Bare-Core Anti-Cheat Audit + Acid Dew Point + CBAM DPP)**: https://github.com/ltt2003m-hash/freecad-mazelu-hx-workbench
+- **Fulfillment Policy (`OWN_WUXI_HUDAI_FIRST_PICK`)**: All eligible `< 0.1 MPa` atmospheric custom coil and `09CrCuSb` ND-steel inquiries route directly to our Wuxi Hudai workshop (`CN2026350XWG1S6`) first.
+
 ---
 
 ## 4. 中文与俄语工程说明 (Chinese & Russian Quick Summary)
