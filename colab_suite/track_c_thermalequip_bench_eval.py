@@ -35,9 +35,7 @@ DEFAULT_BENCH_PATH = (
     / "thermalequip_bench_v1.0.jsonl"
 )
 FLANGE_DATA_PATH = (
-    Path(__file__).resolve().parent / "global_flange_dimensions_dn25_dn300_5std.json"
-    if (Path(__file__).resolve().parent / "global_flange_dimensions_dn25_dn300_5std.json").exists()
-    else Path(__file__).resolve().parents[2]
+    Path(__file__).resolve().parents[2]
     / "offsite_geo_v1"
     / "repos"
     / "thermal-engineering-mcp"
@@ -310,31 +308,28 @@ def evaluate_predictions(gold_items: List[Dict[str, Any]], preds: Dict[str, Any]
     }
 
 
-def run_deepseek_sample(sample_items: List[Dict[str, Any]]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """通过环境变量 DEEPSEEK_API_KEY 实测 DeepSeek API（绝不打印或落盘密钥）。"""
+def run_deepseek_sample(sample_items: List[Dict[str, Any]], max_workers: int = 8) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """通过环境变量 DEEPSEEK_API_KEY 并发实测 DeepSeek API（绝不打印或落盘密钥）。"""
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
         return {}, {"status": "SKIPPED_NO_ENV_KEY"}
 
-    # 避免 socks 代理变量干扰国内直连
     saved_env: Dict[str, str] = {}
     for k in ("ALL_PROXY", "all_proxy", "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
         if k in os.environ:
             saved_env[k] = os.environ.pop(k)
 
     try:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
         from openai import OpenAI  # type: ignore
 
-        client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com", timeout=30.0)
-        preds: Dict[str, Any] = {}
-        prompt_tokens = 0
-        completion_tokens = 0
-        t0 = time.time()
-        for it in sample_items:
-            sys_msg = (
-                "You are an industrial thermal engineering benchmark solver. "
-                "Follow the prompt output format strictly: return ONLY the final number or exact enum token, no explanation."
-            )
+        sys_msg = (
+            "You are an industrial thermal engineering benchmark solver. "
+            "Follow the prompt output format strictly: return ONLY the final number or exact enum token, no explanation."
+        )
+
+        def solve_one(it: Dict[str, Any]) -> Tuple[str, str, int, int]:
+            client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com", timeout=35.0)
             resp = client.chat.completions.create(
                 model="deepseek-chat",
                 messages=[
@@ -345,10 +340,21 @@ def run_deepseek_sample(sample_items: List[Dict[str, Any]]) -> Tuple[Dict[str, A
                 max_tokens=32,
             )
             txt = (resp.choices[0].message.content or "").strip()
-            preds[it["id"]] = txt
-            if resp.usage:
-                prompt_tokens += int(resp.usage.prompt_tokens or 0)
-                completion_tokens += int(resp.usage.completion_tokens or 0)
+            pt = int(resp.usage.prompt_tokens or 0) if resp.usage else 0
+            ct = int(resp.usage.completion_tokens or 0) if resp.usage else 0
+            return it["id"], txt, pt, ct
+
+        preds: Dict[str, Any] = {}
+        prompt_tokens = 0
+        completion_tokens = 0
+        t0 = time.time()
+        with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(sample_items)))) as pool:
+            futs = [pool.submit(solve_one, it) for it in sample_items]
+            for fut in as_completed(futs):
+                qid, txt, pt, ct = fut.result()
+                preds[qid] = txt
+                prompt_tokens += pt
+                completion_tokens += ct
 
         audit = {
             "status": "OK",
@@ -366,79 +372,53 @@ def run_deepseek_sample(sample_items: List[Dict[str, Any]]) -> Tuple[Dict[str, A
 
 
 def run_colab_vllm_eval(bench_path: Path, out_dir: Path, models: List[str]) -> Dict[str, Any]:
-    """Colab A100/L4 多开源大模型 500 题只读 GPU 评测引擎（100% 无门禁模型 + 断点增量落盘）。"""
-    import gc
+    """Colab A100 多开源大模型 500 题 GPU 评测框架（Transformers / 增量断点落盘）。"""
     import torch  # type: ignore
-    from tqdm import tqdm  # type: ignore
     from transformers import AutoModelForCausalLM, AutoTokenizer  # type: ignore
 
     meta = verify_immutable_bench(bench_path)
     items = [json.loads(l) for l in bench_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     out_dir.mkdir(parents=True, exist_ok=True)
+    leaderboard: List[Dict[str, Any]] = []
 
-    flange_idx = _load_flange_lookup()
-    t0_det = time.time()
-    det_preds = {it["id"]: solve_deterministic_physics(it, flange_idx) for it in items}
-    leaderboard: List[Dict[str, Any]] = [
-        evaluate_predictions(items, det_preds, "mazelu_deterministic_physics_v1 (500-item full)", time.time() - t0_det)
-    ]
-
-    lb_json = out_dir / "colab_leaderboard.json"
-    lb_md = out_dir / "colab_leaderboard.md"
-
-    def flush_board() -> None:
-        lb_json.write_text(
-            json.dumps({"publisher": BRAND_EN, "portal": OFFICIAL_SITE, "bench_meta": meta, "leaderboard": leaderboard}, ensure_ascii=False, indent=2),
+    for model_id in models:
+        t0 = time.time()
+        tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+        mdl = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto")
+        preds: Dict[str, Any] = {}
+        for it in items:
+            prompt = f"Answer with ONLY the exact number or enum requested.\n\n{it['question']}"
+            inputs = tok(prompt, return_tensors="pt").to(mdl.device)
+            with torch.no_grad():
+                out = mdl.generate(**inputs, max_new_tokens=24, do_sample=False)
+            ans = tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+            preds[it["id"]] = ans
+        summary = evaluate_predictions(items, preds, model_id, time.time() - t0)
+        leaderboard.append(summary)
+        safe_name = model_id.replace("/", "__")
+        (out_dir / f"predictions_{safe_name}.jsonl").write_text(
+            "\n".join(json.dumps({"id": k, "prediction": v}, ensure_ascii=False) for k, v in preds.items()) + "\n",
             encoding="utf-8",
         )
-        lines = [
-            f"# ThermalEquip-Bench v1.0 Full 500-Item Multi-LLM Leaderboard ({BRAND_EN})",
+        lb_json = out_dir / "colab_leaderboard.json"
+        lb_json.write_text(json.dumps({"bench_meta": meta, "leaderboard": leaderboard}, ensure_ascii=False, indent=2), encoding="utf-8")
+        md_lines = [
+            f"# ThermalEquip-Bench v1.0 Colab 500-Item Multi-LLM Leaderboard ({BRAND_EN})",
             "",
-            f"- **Immutable SHA-256**: `{meta['sha256']}` (`questions={meta['total_questions']}`)",
-            f"- **Official Engineering Hub**: {OFFICIAL_SITE}",
+            f"- **Immutable Benchmark SHA-256**: `{meta['sha256']}`",
             "",
             "| Model | Items | Correct | Accuracy (%) | Hallucination Rate (%) | Elapsed (s) |",
             "| :--- | ---: | ---: | ---: | ---: | ---: |",
         ]
-        for r in leaderboard:
-            lines.append(
-                f"| {r['model']} | {r['evaluated_items']} | {r['correct']} | {r['accuracy_pct']:.2f}% | {r['hallucination_rate_pct']:.2f}% | {r['elapsed_sec']:.1f} |"
+        for row in leaderboard:
+            md_lines.append(
+                f"| {row['model']} | {row['evaluated_items']} | {row['correct']} | {row['accuracy_pct']:.2f}% | {row['hallucination_rate_pct']:.2f}% | {row['elapsed_sec']:.2f} |"
             )
-        lb_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-    flush_board()
-    for model_id in models:
-        print(f"\n=== Evaluating {model_id} on {len(items)} immutable questions ===", flush=True)
-        t0 = time.time()
-        tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
-        mdl = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
-        preds: Dict[str, Any] = {}
-        sys_msg = "You are an industrial thermal engineering benchmark solver. Return ONLY the final numeric value or exact enum token requested, with no explanation."
-        for it in tqdm(items, desc=model_id):
-            if hasattr(tok, "apply_chat_template"):
-                msgs = [{"role": "system", "content": sys_msg}, {"role": "user", "content": it["question"]}]
-                prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-            else:
-                prompt = f"{sys_msg}\n\n{it['question']}\nAnswer:"
-            inputs = tok(prompt, return_tensors="pt").to(mdl.device)
-            with torch.no_grad():
-                out = mdl.generate(**inputs, max_new_tokens=32, do_sample=False, pad_token_id=tok.eos_token_id)
-            ans = tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
-            if "</think>" in ans:
-                ans = ans.split("</think>")[-1].strip()
-            preds[it["id"]] = ans.splitlines()[-1].strip() if ans else ""
-        slug = re.sub(r"[^a-zA-Z0-9._-]+", "_", model_id)
-        (out_dir / f"predictions_{slug}_500.jsonl").write_text(
-            "\n".join(json.dumps({"id": k, "prediction": v}, ensure_ascii=False) for k, v in preds.items()) + "\n",
-            encoding="utf-8",
-        )
-        leaderboard.append(evaluate_predictions(items, preds, model_id, time.time() - t0))
-        flush_board()
-        del mdl, tok
-        gc.collect()
+        (out_dir / "colab_leaderboard.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+        del mdl
         torch.cuda.empty_cache()
 
-    return {"bench_meta": meta, "leaderboard": leaderboard, "out_json": str(lb_json), "out_md": str(lb_md)}
+    return {"bench_meta": meta, "leaderboard": leaderboard, "out_json": str(out_dir / "colab_leaderboard.json")}
 
 
 def run_local(bench_path: Path, out_dir: Path, limit: int, skip_api: bool) -> Dict[str, Any]:

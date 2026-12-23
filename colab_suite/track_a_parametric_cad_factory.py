@@ -27,9 +27,7 @@ OFFICIAL_SITE = "https://www.wxjnhr.com/"
 CONTACT_EMAIL = "sales@wxjnhr.com"
 
 FLANGE_DATA_DEFAULT = (
-    Path(__file__).resolve().parent / "global_flange_dimensions_dn25_dn300_5std.json"
-    if (Path(__file__).resolve().parent / "global_flange_dimensions_dn25_dn300_5std.json").exists()
-    else Path(__file__).resolve().parents[2]
+    Path(__file__).resolve().parents[2]
     / "offsite_geo_v1"
     / "repos"
     / "thermal-engineering-mcp"
@@ -251,27 +249,43 @@ def write_r12_dxf(path: Path, entities: Sequence[str]) -> Dict[str, Any]:
 
 
 def build_coil_catalog_specs() -> List[Dict[str, Any]]:
-    """构造 16 款 AHU 盘管 + 4 款 Split-Coil 分片盘管 + 4 款 ND 钢冷端抽屉箱体（共 24 套热工芯体）。"""
+    """构造 32 款 AHU 盘管 + 10 款 Split-Coil 分片盘管 + 10 款 ND 钢冷端抽屉箱体（共 52 套热工芯体）。"""
     specs: List[Dict[str, Any]] = []
 
-    # 16 款 AHU 替换盘管：覆盖 2/4/6/8 排 × 6/8/10/12/14 FPI 与四种白名单材质
+    # 32 款 AHU 替换盘管：覆盖 2/4/6/8/10 排 × 6/8/10/12/14 FPI 与四种白名单材质
     ahu_matrix = [
         ("AHU_2R_06FPI_CU", 900.0, 500.0, 120.0, 2, 6, 15.88, 0.8, "TP2_Copper", "HVAC Chilled Water / Anti-Lint Pre-Coil"),
         ("AHU_2R_08FPI_CU", 1000.0, 600.0, 120.0, 2, 8, 15.88, 0.8, "TP2_Copper", "Commercial AHU Chilled Water"),
         ("AHU_2R_10FPI_304", 1100.0, 600.0, 130.0, 2, 10, 15.88, 1.0, "SUS304", "Industrial Steam Pre-Heater"),
         ("AHU_2R_12FPI_316L", 1200.0, 700.0, 130.0, 2, 12, 15.88, 1.0, "SUS316L", "Coastal Salt-Mist Fresh Air Coil"),
+        ("AHU_2R_06FPI_20CS", 1000.0, 550.0, 130.0, 2, 6, 19.05, 1.5, "CarbonSteel_20", "Low-Pressure Hot Air Pre-Heater"),
+        ("AHU_2R_10FPI_CU", 850.0, 450.0, 120.0, 2, 10, 12.70, 0.8, "TP2_Copper", "Compact Fan-Coil Chilled Water"),
+        ("AHU_2R_14FPI_CU", 950.0, 500.0, 120.0, 2, 14, 9.52, 0.6, "TP2_Copper", "Cleanroom High-Fin-Density Cooling"),
+        ("AHU_2R_08FPI_316L", 1300.0, 700.0, 130.0, 2, 8, 15.88, 1.2, "SUS316L", "Marine Ventilation Steam Pre-Heater"),
         ("AHU_4R_06FPI_20CS", 1200.0, 600.0, 220.0, 4, 6, 19.05, 1.5, "CarbonSteel_20", "Laundry Dryer Anti-Lint Steam Coil"),
         ("AHU_4R_08FPI_CU", 1400.0, 750.0, 220.0, 4, 8, 15.88, 0.9, "TP2_Copper", "Industrial AHU Hot Water Coil"),
         ("AHU_4R_10FPI_304", 1500.0, 800.0, 220.0, 4, 10, 15.88, 1.2, "SUS304", "Food Washdown Air Heating Coil"),
         ("AHU_4R_12FPI_316L", 1600.0, 900.0, 220.0, 4, 12, 15.88, 1.2, "SUS316L", "Marine / Offshore AHU Replacement"),
+        ("AHU_4R_06FPI_304", 1350.0, 700.0, 220.0, 4, 6, 15.88, 1.2, "SUS304", "Textile Stenter Anti-Lint Steam Heater"),
+        ("AHU_4R_12FPI_CU", 1250.0, 650.0, 210.0, 4, 12, 12.70, 0.8, "TP2_Copper", "Hospital Fresh-Air Surface Cooler"),
+        ("AHU_4R_14FPI_CU", 1100.0, 600.0, 210.0, 4, 14, 12.70, 0.8, "TP2_Copper", "Data Center CRAH Chilled Water Coil"),
+        ("AHU_4R_08FPI_20CS", 1500.0, 850.0, 230.0, 4, 8, 19.05, 1.5, "CarbonSteel_20", "Industrial Timber Kiln Steam Coil"),
         ("AHU_6R_08FPI_CU", 1500.0, 850.0, 310.0, 6, 8, 15.88, 0.9, "TP2_Copper", "High-Delta-T Surface Air Cooler"),
         ("AHU_6R_10FPI_304", 1600.0, 900.0, 310.0, 6, 10, 15.88, 1.2, "SUS304", "Process Drying Dehumidifier Coil"),
         ("AHU_6R_12FPI_316L", 1800.0, 1000.0, 310.0, 6, 12, 15.88, 1.2, "SUS316L", "Pharmaceutical Cleanroom Cooling Coil"),
         ("AHU_6R_14FPI_CU", 1400.0, 800.0, 300.0, 6, 14, 12.70, 0.8, "TP2_Copper", "Clean-Air High-Efficiency Surface Cooler"),
+        ("AHU_6R_06FPI_20CS", 1700.0, 950.0, 320.0, 6, 6, 21.30, 2.0, "CarbonSteel_20", "Heavy Fiber Drying Steam Heater"),
+        ("AHU_6R_08FPI_316L", 1650.0, 900.0, 310.0, 6, 8, 15.88, 1.2, "SUS316L", "Coastal Chemical Plant Cooling Coil"),
+        ("AHU_6R_12FPI_304", 1450.0, 800.0, 310.0, 6, 12, 15.88, 1.0, "SUS304", "Beverage Plant Process Air Chiller"),
+        ("AHU_6R_10FPI_CU", 1300.0, 750.0, 300.0, 6, 10, 12.70, 0.8, "TP2_Copper", "Commercial Mall AHU Replacement"),
         ("AHU_8R_06FPI_20CS", 1800.0, 1000.0, 400.0, 8, 6, 21.30, 2.0, "CarbonSteel_20", "Heavy Industrial Thermal-Oil Air Heater"),
         ("AHU_8R_08FPI_304", 2000.0, 1100.0, 400.0, 8, 8, 15.88, 1.2, "SUS304", "High-Capacity Steam Air Heater"),
         ("AHU_8R_10FPI_316L", 2000.0, 1200.0, 400.0, 8, 10, 15.88, 1.2, "SUS316L", "Coastal Chemical Exhaust Heat Recovery"),
         ("AHU_8R_14FPI_CU", 1600.0, 950.0, 380.0, 8, 14, 12.70, 0.8, "TP2_Copper", "Deep-Cooling Chilled Water Surface Cooler"),
+        ("AHU_8R_12FPI_CU", 1750.0, 1000.0, 380.0, 8, 12, 15.88, 0.9, "TP2_Copper", "Sub-Cooling Dehumidification Surface Cooler"),
+        ("AHU_8R_08FPI_316L", 1900.0, 1050.0, 400.0, 8, 8, 15.88, 1.2, "SUS316L", "Salt-Spray Offshore Air Handling Cooler"),
+        ("AHU_10R_08FPI_CU", 2100.0, 1200.0, 480.0, 10, 8, 15.88, 0.9, "TP2_Copper", "Deep-Dehumidification 10-Row Chilled Coil"),
+        ("AHU_10R_06FPI_304", 2200.0, 1250.0, 490.0, 10, 6, 19.05, 1.2, "SUS304", "High-Delta-T Industrial Air Heat Recovery"),
     ]
     for code, a_mm, b_mm, c_mm, rows, fpi, od_mm, wt_mm, alloy, duty in ahu_matrix:
         specs.append({
@@ -289,12 +303,18 @@ def build_coil_catalog_specs() -> List[Dict[str, Any]]:
             "split_sections": 1,
         })
 
-    # 4 款 Split-Coil 分片盘管（电梯井/狭小机房吊装拆分设计）
+    # 10 款 Split-Coil 分片盘管（电梯井/狭小机房吊装拆分设计）
     split_matrix = [
         ("SPLIT_2SEC_4R_08FPI_CU", 1800.0, 1200.0, 220.0, 4, 8, 15.88, 0.9, "TP2_Copper", 2),
         ("SPLIT_2SEC_6R_10FPI_316L", 2200.0, 1400.0, 310.0, 6, 10, 15.88, 1.2, "SUS316L", 2),
         ("SPLIT_3SEC_6R_08FPI_304", 2400.0, 1650.0, 310.0, 6, 8, 15.88, 1.2, "SUS304", 3),
         ("SPLIT_3SEC_8R_10FPI_CU", 2500.0, 1800.0, 390.0, 8, 10, 15.88, 0.9, "TP2_Copper", 3),
+        ("SPLIT_2SEC_4R_12FPI_CU", 1600.0, 1100.0, 210.0, 4, 12, 12.70, 0.8, "TP2_Copper", 2),
+        ("SPLIT_2SEC_6R_08FPI_304", 2000.0, 1300.0, 310.0, 6, 8, 15.88, 1.2, "SUS304", 2),
+        ("SPLIT_3SEC_4R_06FPI_20CS", 2300.0, 1500.0, 220.0, 4, 6, 19.05, 1.5, "CarbonSteel_20", 3),
+        ("SPLIT_3SEC_8R_12FPI_316L", 2600.0, 1750.0, 400.0, 8, 12, 15.88, 1.2, "SUS316L", 3),
+        ("SPLIT_4SEC_6R_10FPI_CU", 2800.0, 2000.0, 310.0, 6, 10, 15.88, 0.9, "TP2_Copper", 4),
+        ("SPLIT_4SEC_8R_08FPI_304", 3000.0, 2200.0, 400.0, 8, 8, 15.88, 1.2, "SUS304", 4),
     ]
     for code, a_mm, b_mm, c_mm, rows, fpi, od_mm, wt_mm, alloy, sections in split_matrix:
         specs.append({
@@ -312,12 +332,18 @@ def build_coil_catalog_specs() -> List[Dict[str, Any]]:
             "split_sections": sections,
         })
 
-    # 4 款 09CrCuSb ND 钢常压冷端抽屉式烟气空预器箱体（< 0.1 MPa）
+    # 10 款 09CrCuSb ND 钢常压冷端抽屉式烟气空预器箱体（< 0.1 MPa）
     nd_matrix = [
         ("ND_DRAWER_4R_06FPI_1200", 1200.0, 800.0, 260.0, 4, 6, 25.0, 2.5),
         ("ND_DRAWER_6R_06FPI_1500", 1500.0, 1000.0, 360.0, 6, 6, 25.0, 2.5),
         ("ND_DRAWER_6R_08FPI_1800", 1800.0, 1100.0, 360.0, 6, 8, 25.0, 2.5),
         ("ND_DRAWER_8R_06FPI_2000", 2000.0, 1200.0, 460.0, 8, 6, 25.0, 2.5),
+        ("ND_DRAWER_4R_05FPI_1000", 1000.0, 700.0, 260.0, 4, 5, 25.0, 2.5),
+        ("ND_DRAWER_4R_08FPI_1400", 1400.0, 900.0, 260.0, 4, 8, 25.0, 2.5),
+        ("ND_DRAWER_6R_05FPI_1600", 1600.0, 1050.0, 360.0, 6, 5, 32.0, 3.0),
+        ("ND_DRAWER_8R_08FPI_2200", 2200.0, 1300.0, 460.0, 8, 8, 25.0, 2.5),
+        ("ND_DRAWER_10R_06FPI_2400", 2400.0, 1400.0, 560.0, 10, 6, 25.0, 2.5),
+        ("ND_DRAWER_10R_05FPI_2000", 2000.0, 1350.0, 560.0, 10, 5, 32.0, 3.0),
     ]
     for code, a_mm, b_mm, c_mm, rows, fpi, od_mm, wt_mm in nd_matrix:
         specs.append({
@@ -444,26 +470,43 @@ def generate_coil_or_drawer_local(spec: Dict[str, Any], out_dir: Path) -> Dict[s
         "regulatory_scope": "Atmospheric (<0.1 MPa) / EU PED Art. 4(3) SEP",
         "dxf_path": str(dxf_path.relative_to(out_dir)).replace("\\", "/"),
         "stl_path": str(stl_path.relative_to(out_dir)).replace("\\", "/"),
+        "step_recipe": {
+            "kind": "coil_or_drawer_core",
+            "length_a_mm": a_mm,
+            "height_b_mm": b_mm,
+            "depth_c_mm": c_mm,
+            "rows": rows,
+            "fpi": fpi,
+            "tube_od_mm": od_mm,
+            "tube_wall_mm": wt_mm,
+            "split_sections": sections,
+            "alloy": ALLOY_SPECS[spec["alloy"]]["label"],
+        },
         **dxf_meta,
         **stl_meta,
     }
 
 
-def generate_flanges_local(out_dir: Path) -> List[Dict[str, Any]]:
-    """从热工 MCP 五国法兰基线数据生成 18 套（DN25..DN300 典型口径 × 5 国/叠加）DXF + STL。"""
+def _load_flange_rows() -> List[Dict[str, Any]]:
+    local_json = Path(__file__).resolve().parent / "global_flange_dimensions_dn25_dn300_5std.json"
+    if local_json.exists():
+        return json.loads(local_json.read_text(encoding="utf-8"))
     if FLANGE_DATA_DEFAULT.exists():
-        all_rows = json.loads(FLANGE_DATA_DEFAULT.read_text(encoding="utf-8"))
-    else:
-        all_rows = [
-            {"dn_mm": 100, "standard": "HG/T 20592-2009", "pressure_class": "PN16", "od_mm": 220.0, "pcd_mm": 180.0, "bolt_count": 8, "bolt_hole_mm": 18.0},
-            {"dn_mm": 100, "standard": "EN 1092-1", "pressure_class": "PN16", "od_mm": 220.0, "pcd_mm": 180.0, "bolt_count": 8, "bolt_hole_mm": 18.0},
-            {"dn_mm": 100, "standard": "ANSI/ASME B16.5", "pressure_class": "Class 150", "od_mm": 228.6, "pcd_mm": 190.5, "bolt_count": 8, "bolt_hole_mm": 19.1},
-            {"dn_mm": 100, "standard": "JIS B2220", "pressure_class": "10K", "od_mm": 210.0, "pcd_mm": 175.0, "bolt_count": 8, "bolt_hole_mm": 19.0},
-            {"dn_mm": 100, "standard": "GOST 33259-2015", "pressure_class": "PN16 (Row 1)", "od_mm": 215.0, "pcd_mm": 180.0, "bolt_count": 8, "bolt_hole_mm": 18.0},
-        ]
+        return json.loads(FLANGE_DATA_DEFAULT.read_text(encoding="utf-8"))
+    return [
+        {"dn_mm": 100, "standard": "HG/T 20592-2009", "pressure_class": "PN16", "od_mm": 220.0, "pcd_mm": 180.0, "bolt_count": 8, "bolt_hole_mm": 18.0},
+        {"dn_mm": 100, "standard": "EN 1092-1", "pressure_class": "PN16", "od_mm": 220.0, "pcd_mm": 180.0, "bolt_count": 8, "bolt_hole_mm": 18.0},
+        {"dn_mm": 100, "standard": "ANSI/ASME B16.5", "pressure_class": "Class 150", "od_mm": 228.6, "pcd_mm": 190.5, "bolt_count": 8, "bolt_hole_mm": 19.1},
+        {"dn_mm": 100, "standard": "JIS B2220", "pressure_class": "10K", "od_mm": 210.0, "pcd_mm": 175.0, "bolt_count": 8, "bolt_hole_mm": 19.0},
+        {"dn_mm": 100, "standard": "GOST 33259-2015", "pressure_class": "PN16 (Row 1)", "od_mm": 215.0, "pcd_mm": 180.0, "bolt_count": 8, "bolt_hole_mm": 18.0},
+    ]
 
-    # 覆盖 DN25, DN50, DN80, DN100, DN150, DN200, DN250, DN300 的五国叠加对比 + DN100 五国单件（共 18 套）
-    target_dns = [25, 50, 80, 100, 150, 200, 250, 300]
+
+def generate_flanges_local(out_dir: Path) -> List[Dict[str, Any]]:
+    """从热工 MCP 五国法兰基线数据生成全量 72 套（12 口径 DN25..DN300 五标叠加 + 60 套单标准件）DXF + STL。"""
+    all_rows = _load_flange_rows()
+
+    target_dns = sorted({int(r["dn_mm"]) for r in all_rows})
     color_map = {"HG": 5, "EN": 7, "ANSI": 30, "JIS": 3, "GOST": 1}
     results: List[Dict[str, Any]] = []
 
@@ -501,7 +544,6 @@ def generate_flanges_local(out_dir: Path) -> List[Dict[str, Any]]:
         dxf_path = out_dir / "dxf" / f"{part_id}.dxf"
         dxf_meta = write_r12_dxf(dxf_path, entities)
 
-        # 主尺寸环 STL（取第一条或主标准）
         prim = recs[0]
         thk = max(14.0, min(32.0, 12.0 + dn_mm * 0.06))
         tris = make_annular_ring_z_triangles(dn_mm / 2.0, float(prim["od_mm"]) / 2.0, 0.0, thk, segs=48)
@@ -522,22 +564,32 @@ def generate_flanges_local(out_dir: Path) -> List[Dict[str, Any]]:
             "regulatory_scope": "EU PED Art. 4(3) SEP / Atmospheric (<0.1 MPa) Nozzle Interface",
             "dxf_path": str(dxf_path.relative_to(out_dir)).replace("\\", "/"),
             "stl_path": str(stl_path.relative_to(out_dir)).replace("\\", "/"),
+            "step_recipe": {
+                "kind": "flange_ring",
+                "dn_mm": dn_mm,
+                "od_mm": float(prim["od_mm"]),
+                "pcd_mm": float(prim["pcd_mm"]),
+                "bolt_count": int(prim["bolt_count"]),
+                "bolt_hole_mm": float(prim["bolt_hole_mm"]),
+                "thickness_mm": round(thk, 2),
+                "standard": label_std,
+            },
             **dxf_meta,
             **stl_meta,
         })
 
-    # 8 套 DN25-DN300 五国叠加校对图
+    # 12 套 DN25-DN300 五国叠加校对图
     for dn in target_dns:
         recs = [r for r in all_rows if int(r["dn_mm"]) == dn]
         if recs:
             emit_flange(f"MZL_FLANGE_DN{dn}_ALL5_OVERLAY", dn, recs, "5-STD OVERLAY")
 
-    # 5 套 DN100 五国单标准独立零件 + 5 套 DN150 五国单标准独立零件（合计 18 套法兰）
-    for dn in (100, 150):
+    # 60 套 DN25-DN300 五国单标准独立零件
+    for dn in target_dns:
         recs = [r for r in all_rows if int(r["dn_mm"]) == dn]
         for rec in recs:
             tag = next((k for k in color_map if k in rec["standard"].upper()), "STD")
-            emit_flange(f"MZL_FLANGE_DN{dn}_{tag}", dn, [rec], rec["standard"])
+            emit_flange(f"MZL_FLANGE_DN{dn}_{tag}", dn, [rec], f"{rec['standard']} {rec.get('pressure_class', '')}".strip())
 
     return results
 
@@ -617,9 +669,9 @@ def run_colab_build123d(out_dir: Path) -> List[Dict[str, Any]]:
             "tube_count": len(centers),
         })
 
-    # 补充 18 套 DN25-DN300 五国法兰（STEP + R2000 DXF + STL）
-    all_flanges = json.loads(FLANGE_DATA_DEFAULT.read_text(encoding="utf-8")) if FLANGE_DATA_DEFAULT.exists() else []
-    target_dns = [25, 50, 80, 100, 150, 200, 250, 300]
+    # 补充 72 套 DN25-DN300 五国法兰（STEP + R2000 DXF + STL）
+    all_flanges = _load_flange_rows()
+    target_dns = sorted({int(r["dn_mm"]) for r in all_flanges})
     color_map = {"HG": 5, "EN": 7, "ANSI": 30, "JIS": 3, "GOST": 1}
 
     def emit_flange_colab(part_id: str, dn_mm: int, recs: List[Dict[str, Any]]) -> None:
@@ -672,7 +724,7 @@ def run_colab_build123d(out_dir: Path) -> List[Dict[str, Any]]:
         recs = [r for r in all_flanges if int(r["dn_mm"]) == dn]
         if recs:
             emit_flange_colab(f"MZL_FLANGE_DN{dn}_ALL5_OVERLAY", dn, recs)
-    for dn in (100, 150):
+    for dn in target_dns:
         recs = [r for r in all_flanges if int(r["dn_mm"]) == dn]
         for rec in recs:
             tag = next((k for k in color_map if k in rec["standard"].upper()), "STD")
@@ -682,7 +734,7 @@ def run_colab_build123d(out_dir: Path) -> List[Dict[str, Any]]:
 
 
 def run_local(out_dir: Path) -> Dict[str, Any]:
-    """本地零额外依赖模式：生成 42 套 DXF + STL 参数化工业 CAD 资产包。"""
+    """本地零额外依赖模式：生成 >= 100 套（124 套）DXF + 水密 STL + 参数化 STEP 生成蓝图。"""
     out_dir.mkdir(parents=True, exist_ok=True)
     catalog: List[Dict[str, Any]] = []
     for spec in build_coil_catalog_specs():
@@ -691,30 +743,59 @@ def run_local(out_dir: Path) -> Dict[str, Any]:
 
     catalog_json = out_dir / "cad_catalog.json"
     catalog_csv = out_dir / "cad_catalog.csv"
+    step_blueprints_json = out_dir / "step_blueprints.json"
 
+    step_blueprints = {
+        "schema_version": "2026.12.23",
+        "publisher": BRAND_EN,
+        "portal": OFFICIAL_SITE,
+        "contact_email": CONTACT_EMAIL,
+        "total_blueprints": len(catalog),
+        "generator_entrypoint": "track_a_parametric_cad_factory.py --mode colab",
+        "freecad_workbench": "https://github.com/ltt2003m-hash/freecad-mazelu-hx-workbench",
+        "blueprints": [
+            {
+                "part_id": item["part_id"],
+                "family": item["family"],
+                "regulatory_scope": item["regulatory_scope"],
+                "dxf_path": item["dxf_path"],
+                "stl_path": item["stl_path"],
+                "step_target": f"step/{item['part_id']}.step",
+                "step_recipe": item["step_recipe"],
+            }
+            for item in catalog
+        ],
+    }
+    step_blueprints_json.write_text(json.dumps(step_blueprints, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # cad_catalog.json 保留全部结构，cad_catalog.csv 仅输出标量工程字段
     payload = {
-        "schema_version": "2026.12.22",
+        "schema_version": "2026.12.23",
         "publisher": BRAND_EN,
         "portal": OFFICIAL_SITE,
         "contact_email": CONTACT_EMAIL,
         "regulatory_scope": "Atmospheric (<0.1 MPa) / EU PED Art. 4(3) SEP custom replacement modules",
         "total_assets": len(catalog),
-        "formats": ["AutoCAD R12 DXF (AC1009, 1:1 mm)", "Watertight Binary STL"],
+        "formats": ["AutoCAD R12 DXF (AC1009, 1:1 mm)", "Watertight Binary STL", "Parametric STEP Blueprints (build123d / FreeCAD)"],
+        "step_blueprints_file": "step_blueprints.json",
         "assets": catalog,
     }
     catalog_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    fieldnames = list(catalog[0].keys())
+    csv_rows = [{k: v for k, v in row.items() if k != "step_recipe"} for row in catalog]
+    fieldnames = list(csv_rows[0].keys())
     with catalog_csv.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(catalog)
+        writer.writerows(csv_rows)
 
     return {
         "mode": "local",
         "total_assets": len(catalog),
+        "step_blueprints": len(catalog),
         "catalog_json": str(catalog_json),
         "catalog_csv": str(catalog_csv),
+        "step_blueprints_json": str(step_blueprints_json),
         "out_dir": str(out_dir),
     }
 

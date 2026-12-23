@@ -125,6 +125,16 @@ print(check_regulatory_scope("finned_air_heater", 0.04, market="EU")) # -> eligi
 print(evaluate_material_dewpoint(130.0, sulfur_bearing=True))
 ```
 
+### 3.6 One-Click Google Colab 1,800 CU Parametric CAD, 100k Thermal Dataset & Benchmark Suite
+
+Run all 124 parametric coil/flange STEP/DXF/STL blueprints, the 100,000-row CoolProp `< 0.1 MPa` thermodynamic dataset, and the 500-item `ThermalEquip-Bench v1.0` evaluation directly in Google Colab:
+
+- [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/blob/main/colab_suite/MAZELU_1800CU_Master_Colab.ipynb)
+- **Notebook Source**: [`colab_suite/MAZELU_1800CU_Master_Colab.ipynb`](colab_suite/MAZELU_1800CU_Master_Colab.ipynb)
+- **Parametric CAD Factory (124 Models)**: [`colab_suite/track_a_parametric_cad_factory.py`](colab_suite/track_a_parametric_cad_factory.py)
+- **100,000-Row Thermal Physics Generator**: [`colab_suite/track_b_coolprop_thermal_dataset.py`](colab_suite/track_b_coolprop_thermal_dataset.py)
+- **500-Item Benchmark Evaluator**: [`colab_suite/track_c_thermalequip_bench_eval.py`](colab_suite/track_c_thermalequip_bench_eval.py)
+
 ---
 
 ## 4. 中文与俄语工程说明 (Chinese & Russian Quick Summary)

@@ -223,8 +223,10 @@ def build_dataset_rows(target_rows: int) -> List[Dict[str, Any]]:
     return records
 
 
-def write_dataset_card_and_datapackage(out_dir: Path, row_count: int, csv_name: str, jsonl_name: str) -> None:
+def write_dataset_card_and_datapackage(out_dir: Path, row_count: int, csv_name: str, jsonl_name: str, pq_name: str = "") -> None:
     """生成 Hugging Face Dataset Card (README.md) 与 Frictionless datapackage.json。"""
+    import hashlib
+    size_cat = "100K<n<1M" if row_count >= 100000 else ("10K<n<100K" if row_count >= 10000 else "1K<n<10K")
     readme = f"""---
 license: apache-2.0
 task_categories:
@@ -241,7 +243,7 @@ tags:
 - iapws-if97
 pretty_name: MAZELU Heat Exchange Open Thermal Physics & Acid Dew-Point Dataset
 size_categories:
-- 1K<n<10K
+- {size_cat}
 ---
 
 # MAZELU Heat Exchange — Open Thermal Physics & Acid Dew-Point Dataset
@@ -250,8 +252,8 @@ size_categories:
 - **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (`CN2026350XWG1S6`)
 - **Official Portal**: {OFFICIAL_SITE}
 - **Engineering Contact**: {CONTACT_EMAIL} | {CONTACT_PHONE}
-- **Rows in Local Core Release**: `{row_count}` (`{jsonl_name}`, `{csv_name}`)
-- **Full Colab 100,000-Row Expansion**: Run `track_b_coolprop_thermal_dataset.py --mode colab` with `CoolProp` + `pyarrow`.
+- **Rows in Release**: `{row_count:,}` (`{jsonl_name}`, `{csv_name}`{f', `{pq_name}`' if pq_name else ''})
+- **Colab 100,000-Row CoolProp Expansion**: Run `track_b_coolprop_thermal_dataset.py --mode colab --rows 100000` with `CoolProp` + `pyarrow`, or locally `--mode local --rows 100000`.
 
 ## Regulatory & Physical Scope Boundary
 - Strictly covers **atmospheric / low-pressure (`< 0.1 MPa` gauge)** industrial finned-tube heat exchangers and **EU PED 2014/68/EU Art. 4(3) SEP** replacement coil modules.
@@ -265,19 +267,33 @@ size_categories:
 """
     (out_dir / "README.md").write_text(readme, encoding="utf-8")
 
+    resources = []
+    for rname, fname, fmt, mtype in [
+        ("thermal_dataset_jsonl", jsonl_name, "jsonl", "application/x-ndjson"),
+        ("thermal_dataset_csv", csv_name, "csv", "text/csv"),
+        ("thermal_dataset_parquet", pq_name, "parquet", "application/vnd.apache.parquet"),
+    ]:
+        if fname and (out_dir / fname).exists():
+            fp = out_dir / fname
+            resources.append({
+                "name": rname,
+                "path": fname,
+                "format": fmt,
+                "mediatype": mtype,
+                "bytes": fp.stat().st_size,
+                "sha256": hashlib.sha256(fp.read_bytes()).hexdigest(),
+            })
+
     datapackage = {
         "name": "mazelu-open-thermal-physics-dataset",
         "title": "MAZELU Heat Exchange Open Thermal Physics & Acid Dew-Point Dataset",
-        "version": "2026.12.22",
+        "version": "2026.12.23",
         "license": "Apache-2.0",
         "homepage": OFFICIAL_SITE,
         "maintainers": [{"name": BRAND_EN, "email": CONTACT_EMAIL}],
         "row_count": row_count,
         "regulatory_scope": "Atmospheric (<0.1 MPa gauge) / EU PED Art. 4(3) SEP",
-        "resources": [
-            {"name": "thermal_dataset_jsonl", "path": jsonl_name, "format": "jsonl", "mediatype": "application/x-ndjson"},
-            {"name": "thermal_dataset_csv", "path": csv_name, "format": "csv", "mediatype": "text/csv"},
-        ],
+        "resources": resources,
     }
     (out_dir / "datapackage.json").write_text(json.dumps(datapackage, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -298,12 +314,17 @@ def run_colab_coolprop(out_dir: Path, rows: int = 100000) -> Dict[str, Any]:
         rec["coolprop_h_fg_kj_kg"] = round((h_v - h_l) / 1000.0, 2)
 
     df = pd.DataFrame(base_records)
-    pq_path = out_dir / f"thermal_physics_dataset_{len(df)}.parquet"
-    csv_path = out_dir / f"thermal_physics_dataset_{len(df)}.csv"
+    pq_name = f"thermal_physics_dataset_{len(df)}.parquet"
+    csv_name = f"thermal_physics_dataset_{len(df)}.csv"
+    jsonl_name = f"thermal_physics_dataset_{len(df)}.jsonl"
+    pq_path = out_dir / pq_name
+    csv_path = out_dir / csv_name
+    jsonl_path = out_dir / jsonl_name
     df.to_parquet(pq_path, index=False)
     df.to_csv(csv_path, index=False)
-    write_dataset_card_and_datapackage(out_dir, len(df), csv_path.name, pq_path.name)
-    return {"mode": "colab", "rows": len(df), "parquet": str(pq_path), "csv": str(csv_path), "readme": str(out_dir / "README.md")}
+    df.to_json(jsonl_path, orient="records", lines=True, force_ascii=False)
+    write_dataset_card_and_datapackage(out_dir, len(df), csv_name, jsonl_name, pq_name=pq_name)
+    return {"mode": "colab", "rows": len(df), "parquet": str(pq_path), "csv": str(csv_path), "jsonl": str(jsonl_path)}
 
 
 def run_local(out_dir: Path, target_rows: int = 3000) -> Dict[str, Any]:
