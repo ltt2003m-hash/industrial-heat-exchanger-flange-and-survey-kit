@@ -33,6 +33,9 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 
+[project.scripts]
+mazelu-hx = "mazelu_hx_calc.cli:main"
+
 [project.urls]
 Homepage = "https://www.wxjnhr.com/en/"
 Documentation = "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit"
@@ -41,3 +44,6 @@ Repository = "https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -357,7 +357,7 @@ def run_local(out_dir: Path, target_rows: int = 3000) -> Dict[str, Any]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="MAZELU Track B Thermal Physics Dataset Generator")
+    ap = argparse.ArgumentParser(description="MAZELU Heat Exchange Track B Thermal Physics Dataset Generator")
     ap.add_argument("--mode", choices=["local", "colab"], default="local")
     ap.add_argument("--rows", type=int, default=3000, help="Target rows (>=2500 in local mode, 100000 in colab)")
     ap.add_argument(

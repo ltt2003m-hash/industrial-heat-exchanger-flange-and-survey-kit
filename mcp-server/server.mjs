@@ -13,11 +13,66 @@ import {
   airSideDutyKw,
   checkFlangePairCompatibility,
   checkRegulatoryScope,
+  psychrometricWetCoolingDutyKw,
+  calcMultiAcidDewPoint,
+  auditCoilCoreAndShopBom,
+  designArchimedesSpiralPlateHx,
+  auditTubeBundleVibrationTema,
 } from "../npm/index.js";
 
 const SERVER_INFO = { name: "mazelu-hx-mcp", version: "0.1.0" };
 
 const TOOLS = [
+  {
+    name: "design_spiral_plate_hx",
+    description: "Calculate exact Archimedes spiral plate unrolled blank cut length (mm), outer shell OD, JB/T 4751 distance stud-pin count, and effective area (m2).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        plateWidthMm: { type: "number" }, plateThicknessMm: { type: "number" },
+        hotGapMm: { type: "number" }, coldGapMm: { type: "number" },
+        corePipeOdMm: { type: "number" }, turns: { type: "number" }, designPressureMpa: { type: "number" }
+      }
+    }
+  },
+  {
+    name: "audit_tube_bundle_vibration_tema",
+    description: "Evaluate cross-flow tube bundle vortex shedding, Connors fluid-elastic instability, and Blevins duct acoustic resonance to prescribe intermediate support & acoustic baffles.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        unsupportedSpanMm: { type: "number" }, ductHeightMm: { type: "number" },
+        tubeOdMm: { type: "number" }, tubeWallMm: { type: "number" },
+        tubePitchMm: { type: "number" }, faceVelocityMs: { type: "number" }, gasTempC: { type: "number" }
+      }
+    }
+  },
+  {
+    name: "audit_coil_core_and_shop_bom",
+    description: "Calculate finned-coil bare-core dry metal weight (kg), surface area (m2), 6m mill-bar saw cut-list, 180-deg U-bend count, and tube-side velocity.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        finnedLengthMm: { type: "number" }, finnedHeightMm: { type: "number" }, rows: { type: "integer" },
+        tubePitchMm: { type: "number" }, tubeOdMm: { type: "number" }, tubeWallMm: { type: "number" },
+        tubeMaterial: { type: "string" }, finOdMm: { type: "number" }, finPitchMm: { type: "number" },
+        finThicknessMm: { type: "number" }, finMaterial: { type: "string" }, liquidFlowM3h: { type: "number" }
+      },
+      required: ["finnedLengthMm", "finnedHeightMm", "rows", "tubeOdMm", "tubeWallMm", "finOdMm", "finPitchMm"]
+    }
+  },
+  {
+    name: "calc_multi_acid_dew_point",
+    description: "Compute H2SO4 dew point (Verhoff-Banchero 1974 / Okkes 1987 / ZareNezhad 2009), Kiang (1981) HCl dew point, and coupled cold-end metal wall temperature.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        h2oVolPct: { type: "number" }, so3Ppmv: { type: "number" }, hclPpmv: { type: "number" },
+        pressureAtm: { type: "number" }, gasColdEndC: { type: "number" }, airInletC: { type: "number" }, finningRatio: { type: "number" }
+      },
+      required: ["h2oVolPct", "so3Ppmv"]
+    }
+  },
   {
     name: "check_dn100_flange_compatibility",
     description:
@@ -71,19 +126,63 @@ const TOOLS = [
     description: "Return the full deterministic table of 8 DN100 industrial flange standards (OD, PCD, bolt count, hole diameter, facing).",
     inputSchema: { type: "object", properties: {} },
   },
+  {
+    name: "psychrometric_wet_cooling_duty",
+    description: "Calculate cooling-coil sensible, latent, and total wet enthalpy duty (kW) plus condensate flow (kg/h) using Buck (1981) & ASHRAE/GB/T 14294 psychrometrics.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        airflow_m3_h: { type: "number" },
+        t_in_c: { type: "number" },
+        rh_in_pct: { type: "number" },
+        t_out_c: { type: "number" },
+        rh_out_pct: { type: "number" },
+        pressure_kpa: { type: "number" },
+      },
+      required: ["airflow_m3_h", "t_in_c", "rh_in_pct", "t_out_c"],
+    },
+  },
 ];
 
 function handleToolCall(name, args = {}) {
-  if (name === "check_dn100_flange_compatibility") return checkFlangePairCompatibility(args.standard_a, args.standard_b);
+  const safeArgs = args && typeof args === "object" && !Array.isArray(args) ? args : {};
+  if (name === "design_spiral_plate_hx") {
+    return designArchimedesSpiralPlateHx(safeArgs);
+  }
+  if (name === "audit_tube_bundle_vibration_tema") {
+    return auditTubeBundleVibrationTema(safeArgs);
+  }
+  if (name === "audit_coil_core_and_shop_bom") {
+    return auditCoilCoreAndShopBom(safeArgs);
+  }
+  if (name === "calc_multi_acid_dew_point") {
+    return calcMultiAcidDewPoint(safeArgs);
+  }
+  if (name === "psychrometric_wet_cooling_duty") {
+    return psychrometricWetCoolingDutyKw(
+      safeArgs.airflow_m3_h,
+      safeArgs.t_in_c,
+      safeArgs.rh_in_pct,
+      safeArgs.t_out_c,
+      safeArgs.rh_out_pct ?? 95.0,
+      safeArgs.pressure_kpa ?? 101.325
+    );
+  }
+  if (name === "check_dn100_flange_compatibility") return checkFlangePairCompatibility(safeArgs.standard_a, safeArgs.standard_b);
   if (name === "calc_heat_duty") {
-    const out = { ...airSideDutyKw(args.airflow_m3_h, args.t_in_c, args.t_out_c, args.rho_kg_m3 ?? 1.2, args.cp_kj_kg_k ?? 1.005) };
-    if (typeof args.t_hot_in_c === "number" && typeof args.t_hot_out_c === "number" && typeof args.t_cold_in_c === "number" && typeof args.t_cold_out_c === "number") {
-      out.lmtd_counterflow_k = Number(lmtdCounterflow(args.t_hot_in_c, args.t_hot_out_c, args.t_cold_in_c, args.t_cold_out_c).toFixed(3));
+    const out = { ...airSideDutyKw(safeArgs.airflow_m3_h, safeArgs.t_in_c, safeArgs.t_out_c, safeArgs.rho_kg_m3 ?? 1.2, safeArgs.cp_kj_kg_k ?? 1.005) };
+    if (
+      safeArgs.t_hot_in_c !== undefined ||
+      safeArgs.t_hot_out_c !== undefined ||
+      safeArgs.t_cold_in_c !== undefined ||
+      safeArgs.t_cold_out_c !== undefined
+    ) {
+      out.lmtd_counterflow_k = Number(lmtdCounterflow(safeArgs.t_hot_in_c, safeArgs.t_hot_out_c, safeArgs.t_cold_in_c, safeArgs.t_cold_out_c).toFixed(3));
     }
     return out;
   }
   if (name === "verify_sep_compliance") {
-    return checkRegulatoryScope({ equipmentType: args.equipment_type, designPressureMpa: args.design_pressure_mpa, dnMm: args.dn_mm ?? null, market: args.market ?? "CN" });
+    return checkRegulatoryScope({ equipmentType: safeArgs.equipment_type, designPressureMpa: safeArgs.design_pressure_mpa, dnMm: safeArgs.dn_mm ?? null, market: safeArgs.market ?? "CN" });
   }
   if (name === "list_dn100_flange_standards") {
     return { flanges: DN100_FLANGES, source_doi: "https://doi.org/10.5281/zenodo.25298546" };
@@ -97,7 +196,16 @@ rl.on("line", (line) => {
   const trimmed = line.trim();
   if (!trimmed) return;
   let req;
-  try { req = JSON.parse(trimmed); } catch { return; }
+  try {
+    req = JSON.parse(trimmed);
+  } catch {
+    send({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+    return;
+  }
+  if (!req || typeof req !== "object" || Array.isArray(req)) {
+    send({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } });
+    return;
+  }
   const { id, method, params } = req;
   if (method === "notifications/initialized") return;
   try {
@@ -106,7 +214,8 @@ rl.on("line", (line) => {
     } else if (method === "tools/list") {
       send({ jsonrpc: "2.0", id, result: { tools: TOOLS } });
     } else if (method === "tools/call") {
-      send({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(handleToolCall(params?.name, params?.arguments), null, 2) }] } });
+      const callParams = params && typeof params === "object" && !Array.isArray(params) ? params : {};
+      send({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(handleToolCall(callParams.name, callParams.arguments), null, 2) }] } });
     } else if (id !== undefined) {
       send({ jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } });
     }

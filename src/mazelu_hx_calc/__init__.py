@@ -18,6 +18,16 @@ from .advanced_audit import (
 __all__ = [
     "air_side_duty_kw",
     "lmtd_counterflow",
+    "psychrometric_wet_cooling_duty_kw",
+    "finned_bank_thermohydraulic_audit",
+    "design_coil_circuiting_and_tubeside",
+    "rate_wet_or_dry_finned_coil",
+    "generate_workshop_cutlist_and_bom",
+    "evaluate_multi_acid_flue_gas_corrosion",
+    "generate_coil_approval_dxf_r12",
+    "design_archimedes_spiral_plate_hx",
+    "generate_spiral_plate_dxf_r12",
+    "audit_tube_bundle_vibration_tema",
     "face_velocity_m_s",
     "DN100_FLANGES",
     "identify_dn100_flange",
@@ -34,3 +44,14 @@ __all__ = [
     "audit_finned_coil_core_mass",
 ]
 __version__ = "0.1.2"
+
+from .shopfloor_production import (
+    design_coil_circuiting_and_tubeside,
+    evaluate_multi_acid_flue_gas_corrosion,
+    generate_coil_approval_dxf_r12,
+    generate_workshop_cutlist_and_bom,
+    audit_tube_bundle_vibration_tema,
+    design_archimedes_spiral_plate_hx,
+    generate_spiral_plate_dxf_r12,
+    rate_wet_or_dry_finned_coil,
+)

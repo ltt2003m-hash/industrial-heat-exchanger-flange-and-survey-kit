@@ -14,10 +14,11 @@
    - `3_DN25_DN300_5Std_Flanges`: Quick reference table across five international flange standards.
    - `4_EU_CBAM_DPP_and_EPA2027`: EU CBAM-ready steel/aluminum embodied carbon screening & US EPA 2027 700-GWP checklist.
 3. **`MAZELU_Thermal_VBA_Addin.bas`** — Optional Excel VBA UDF module (`Alt+F11` -> Import):
-   - `=MZL_ACID_DEWPOINT(so3_ppmv, h2o_pct)`
-   - `=MZL_BARE_TUBE_KG(len_mm, height_mm, rows, pitch_mm, od_mm, wall_mm, density)`
-   - `=MZL_FLANGE_CHECK(dn_mm, std_a, std_b)`
-   - `=MZL_CBAM_REF_CO2_KG(steel_kg, ss_kg, al_kg, cu_kg)`
+   - `=MZL_ACID_DEWPOINT(so3_ppmv, h2o_vol_pct)`
+   - `=MZL_BARE_TUBE_KG(length_A_mm, height_B_mm, rows, tube_od_mm, tube_wall_mm, alloy_code)`
+   - `=MZL_FLANGE_CHECK(dn_mm, std_code)`
+   - `=MZL_CBAM_REF_CO2_KG(steel_kg, stainless_kg, aluminum_kg)`
+   - `=MZL_CHORD_TO_PCD(adjacent_chord_mm, bolt_count)`
 
 ## Online Companion Tools & Official Contact
 

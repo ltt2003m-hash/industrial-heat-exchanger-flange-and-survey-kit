@@ -28,7 +28,7 @@
     (32  . (("HG"   140.0 100.0  4 18.0 5) ("EN"   140.0 100.0  4 18.0 7) ("GOST" 135.0 100.0  4 18.0 1) ("ANSI" 117.5  88.9  4 15.9 30) ("JIS" 135.0 100.0  4 19.0 3)))
     (40  . (("HG"   150.0 110.0  4 18.0 5) ("EN"   150.0 110.0  4 18.0 7) ("GOST" 145.0 110.0  4 18.0 1) ("ANSI" 127.0  98.4  4 15.9 30) ("JIS" 140.0 105.0  4 19.0 3)))
     (50  . (("HG"   165.0 125.0  4 18.0 5) ("EN"   165.0 125.0  4 18.0 7) ("GOST" 160.0 125.0  4 18.0 1) ("ANSI" 152.4 120.7  4 19.1 30) ("JIS" 155.0 120.0  4 19.0 3)))
-    (65  . (("HG"   185.0 145.0  4 18.0 5) ("EN"   185.0 145.0  4 18.0 7) ("GOST" 180.0 145.0  4 18.0 1) ("ANSI" 177.8 139.7  4 19.1 30) ("JIS" 175.0 140.0  4 19.0 3)))
+    (65  . (("HG"   185.0 145.0  4 18.0 5) ("EN"   185.0 145.0  8 18.0 7) ("GOST" 180.0 145.0  4 18.0 1) ("ANSI" 177.8 139.7  4 19.1 30) ("JIS" 175.0 140.0  4 19.0 3)))
     (80  . (("HG"   200.0 160.0  8 18.0 5) ("EN"   200.0 160.0  8 18.0 7) ("GOST" 195.0 160.0  8 18.0 1) ("ANSI" 190.5 152.4  4 19.1 30) ("JIS" 185.0 150.0  8 19.0 3)))
     (100 . (("HG"   220.0 180.0  8 18.0 5) ("EN"   220.0 180.0  8 18.0 7) ("GOST" 215.0 180.0  8 18.0 1) ("ANSI" 228.6 190.5  8 19.1 30) ("JIS" 210.0 175.0  8 19.0 3)))
     (125 . (("HG"   250.0 210.0  8 18.0 5) ("EN"   250.0 210.0  8 18.0 7) ("GOST" 245.0 210.0  8 18.0 1) ("ANSI" 254.0 215.9  8 22.4 30) ("JIS" 250.0 210.0  8 23.0 3)))
@@ -107,7 +107,7 @@
         0
         (strcat "DN" (itoa dn) " (" std ") 1:1 mm | MAZELU Heat Exchange (www.wxjnhr.com | sales@wxjnhr.com)")
       )
-      (princ "\n[MAZELU OpenCoil] Flange drawn 1:1 mm. Audit/Quote: https://www.wxjnhr.com/geo/quote-auditor.html")
+      (princ "\n[MAZELU Heat Exchange OpenCoil] Flange drawn 1:1 mm. Audit/Quote: https://www.wxjnhr.com/geo/quote-auditor.html")
     )
   )
   (setvar "OSMODE" oldosm)
@@ -124,6 +124,14 @@
   (setq B (getreal "\nEnter Casing Height B (mm) <800>: "))  (if (not B) (setq B 800.0))
   (setq C (getreal "\nEnter Casing Depth C (mm) <220>: "))   (if (not C) (setq C 220.0))
   (setq D (getreal "\nEnter Nozzle Center Distance D (mm) <560>: ")) (if (not D) (setq D 560.0))
+  (if (or (<= A 0.0) (<= B 0.0) (<= C 0.0) (<= D 0.0) (>= D B))
+    (progn
+      (princ "\n[ERROR] Require A > 0, B > 0, C > 0, and 0 < D < B!")
+      (setvar "OSMODE" oldosm)
+      (setvar "CLAYER" oldlay)
+      (exit)
+    )
+  )
   (initget "RH LH")
   (setq hand (getkword "\nConnection Handing FACING AIRFLOW [RH/LH] <RH>: "))
   (if (not hand) (setq hand "RH"))
@@ -176,7 +184,7 @@
   (command "_.TEXT" (list x0 (- y0 110.0) 0.0) 18.0 0
     "MAZELU Heat Exchange (<0.1 MPa Wuxi Hudai Direct) | Audit & Quote: https://www.wxjnhr.com/geo/quote-auditor.html | sales@wxjnhr.com")
 
-  (princ (strcat "\n[MAZELU OpenCoil] Coil envelope " (rtos A 2 0) "x" (rtos B 2 0) "x" (rtos C 2 0) " mm (" hand ") drawn cleanly."))
+  (princ (strcat "\n[MAZELU Heat Exchange OpenCoil] Coil envelope " (rtos A 2 0) "x" (rtos B 2 0) "x" (rtos C 2 0) " mm (" hand ") drawn cleanly."))
   (setvar "OSMODE" oldosm)
   (setvar "CLAYER" oldlay)
   (princ)
@@ -192,22 +200,25 @@
   (initget "CU 304 316L CS20 ND")
   (setq mat  (getkword "\nTube Alloy [CU/304/316L/CS20/ND] <ND>: "))
   (if (not mat) (setq mat "ND"))
+  (if (or (<= A 0.0) (<= B 0.0) (< rows 1) (<= tod 0.0) (<= tw 0.0) (>= (* 2.0 tw) tod))
+    (progn (princ "\n[ERROR] Require A > 0, B > 0, rows >= 1, and Tube OD > 2 x Wall Thickness!") (exit))
+  )
   (setq rho (cond ((= mat "CU") 8960.0) ((= mat "304") 7930.0) ((= mat "316L") 7980.0) (T 7850.0)))
-  (setq tpr (max 1 (fix (/ B (max 38.0 (* tod 2.35)))))
+  (setq tpr (max 1 (fix (/ (+ B 1e-6) (max 38.0 (* tod 2.35)))))
         ntubes (* tpr rows)
         tlen (* ntubes (/ A 1000.0))
         tid (- tod (* 2.0 tw))
         vol_t (* (/ pi 4.0) (- (expt (/ tod 1000.0) 2) (expt (/ tid 1000.0) 2)) tlen)
         mass_t (* vol_t rho))
   (princ (strcat "\n=========================================================="
-                 "\n[MAZELU Bare-Core Anti-Cheat Audit]"
+                 "\n[MAZELU Heat Exchange Bare-Core Anti-Cheat Audit]"
                  "\n  Alloy=" mat " | Tubes=" (itoa ntubes) " (" (itoa tpr) "/row x " (itoa rows) " rows)"
                  "\n  Total Base Tube Length=" (rtos tlen 2 2) " m"
-                 "\n  Minimum Bare Base-Tube Weight=" (rtos mass_t 2 2) " kg (excluding fins/headers/casing)"
+                 "\n  Minimum Bare Base-Tube Weight=" (rtos mass_t 2 2) " kg | Saw Cut Length=" (rtos (+ A 37.0) 2 1) " mm x " (itoa ntubes) " pcs | Return U-Bends=" (itoa (- ntubes tpr))
                  "\n  Full Thermal + Dew-Point + CBAM Audit: https://www.wxjnhr.com/geo/quote-auditor.html"
                  "\n=========================================================="))
   (princ)
 )
 
-(princ "\n[MAZELU OpenCoil AutoCAD Plugin v1.0 Loaded] Commands: MZLFLANGE5 | MZLCOIL | MZLWEIGHT | https://www.wxjnhr.com/\n")
+(princ "\n[MAZELU Heat Exchange OpenCoil AutoCAD Plugin v1.0 Loaded] Commands: MZLFLANGE5 | MZLCOIL | MZLWEIGHT | https://www.wxjnhr.com/\n")
 (princ)

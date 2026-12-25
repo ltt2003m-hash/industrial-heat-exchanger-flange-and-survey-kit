@@ -30,8 +30,8 @@
       "case_id": "MZL-SRH",
       "name_en": "Removable-Cover Steam Air Heater (MZL-SRH)",
       "name_zh": "可拆盖蒸汽空气加热器 (MZL-SRH)",
-      "hot_medium_en": "Saturated steam (150 C -> 120 C)",
-      "hot_medium_zh": "饱和蒸汽（150 °C -> 120 °C）",
+      "hot_medium_en": "Pressurized hot water / steam-condensate subcooling reference (150 C -> 120 C)",
+      "hot_medium_zh": "高温热水 / 蒸汽凝结过冷参考算例（150 °C -> 120 °C）",
       "t_hot_in_c": 150.0,
       "t_hot_out_c": 120.0,
       "t_cold_in_c": 20.0,
@@ -62,8 +62,8 @@
       "name_zh": "工业表冷器与空冷器 (MZL-SAC)",
       "hot_medium_en": "Process air cooled (32 C -> 16 C by chilled water 7 C -> 12 C)",
       "hot_medium_zh": "工业湿热空气冷却（32 °C -> 16 °C，冷媒 7 °C -> 12 °C）",
-      "t_hot_in_c": 65.0,
-      "t_hot_out_c": 35.0,
+      "t_hot_in_c": 32.0,
+      "t_hot_out_c": 16.0,
       "t_cold_in_c": 7.0,
       "t_cold_out_c": 12.0,
       "airflow_m3_h": 12000.0,
@@ -73,17 +73,24 @@
       "finned_length_mm": 1200.0,
       "recommended_fin_en": "Plate/collar or extruded integral fin",
       "recommended_fin_zh": "套片 / 整体轧制翅片",
-      "lmtd_c": 39.1796,
+      "lmtd_c": 13.7757,
       "air_side_duty": {
         "mass_flow_kg_s": 4.0,
         "delta_t_k": 16.0,
         "duty_kw": 64.32,
-        "note": "Preliminary sensible-heat estimate only; final sizing requires engineer verification per GB/T 151 practice."
+        "note": "Dry-bulb sensible duty (64.32 kW); at 60% inlet RH (dew point 23.25 C), wet condensing total duty reaches 129.85 kW with 95.3 kg/h condensate per GB/T 14294 psychrometric enthalpy balance."
       },
       "face_velocity": {
         "face_area_m2": 1.2,
         "face_velocity_m_s": 2.778,
         "assessment": "typical_industrial_range (2.0-5.5 m/s)"
+      },
+      "wet_cooling_60pct_rh_reference": {
+        "inlet_rh_pct": 60.0,
+        "inlet_dew_point_c": 23.25,
+        "total_wet_duty_kw": 129.85,
+        "sensible_heat_ratio_shr": 0.491,
+        "condensate_kg_h": 95.3
       }
     },
     {

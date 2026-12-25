@@ -20,7 +20,7 @@ DN50,50,"2""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,152
 DN50,50,50A,JIS B2220,10K,Japan / East & Southeast Asia,155.0,120.0,4,19.0,GOST Row 1 OD is 160 mm vs EN 165 mm; ANSI 120.7 mm and JIS 120.0 mm are 0.7 mm apart—verify with caliper.
 DN50,50,"2""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,160.0,125.0,4,18.0,GOST Row 1 OD is 160 mm vs EN 165 mm; ANSI 120.7 mm and JIS 120.0 mm are 0.7 mm apart—verify with caliper.
 DN65,65,"2-1/2""",HG/T 20592-2009,PN16,China (European Metric Series),185.0,145.0,4,18.0,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
-DN65,65,"2-1/2""",EN 1092-1,PN16,Europe / UK / Ukraine,185.0,145.0,4,18.0,Modern EN 1092-1 DN65 PN16 specifies 8 holes (older 4 holes); verify hole count. EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
+DN65,65,"2-1/2""",EN 1092-1,PN16,Europe / UK / Ukraine,185.0,145.0,8,18.0,Modern EN 1092-1 DN65 PN16 specifies 8 holes (older 4 holes); verify hole count. EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
 DN65,65,"2-1/2""",ANSI/ASME B16.5,Class 150,North America / Global Petrochemical,177.8,139.7,4,19.1,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
 DN65,65,65A,JIS B2220,10K,Japan / East & Southeast Asia,175.0,140.0,4,19.0,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!
 DN65,65,"2-1/2""",GOST 33259-2015,PN16 (Row 1),CIS / Russia / Kazakhstan / EAEU,180.0,145.0,4,18.0,EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!

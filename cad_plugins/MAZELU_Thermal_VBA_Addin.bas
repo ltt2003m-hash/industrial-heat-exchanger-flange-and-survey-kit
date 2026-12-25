@@ -25,7 +25,7 @@ Public Function MZL_ACID_DEWPOINT(ByVal so3_ppmv As Double, ByVal h2o_vol_pct As
     pSO3 = (so3_ppmv / 1000000#) * 760#
     lnH2O = Log(pH2O)
     lnSO3 = Log(pSO3)
-    invTK = (2.276 - 0.0294 * lnH2O - 0.0858 * lnSO3 + 0.0062 * lnH2O * lnSO3) / 1000#
+    invTK = (2.276 - 0.02943 * lnH2O - 0.0858 * lnSO3 + 0.0062 * lnH2O * lnSO3) / 1000#
     MZL_ACID_DEWPOINT = Round((1# / invTK) - 273.15, 2)
 End Function
 
@@ -53,7 +53,7 @@ Public Function MZL_BARE_TUBE_KG( _
     End Select
     pt = tube_od_mm * 2.35
     If pt < 38# Then pt = 38#
-    tpr = Int(height_B_mm / pt)
+    tpr = Int((height_B_mm + 0.000001) / pt)
     If tpr < 1 Then tpr = 1
     ntubes = tpr * rows
     odM = tube_od_mm / 1000#
@@ -83,4 +83,13 @@ Public Function MZL_CBAM_REF_CO2_KG(ByVal steel_kg As Double, ByVal stainless_kg
     ' Conservative EU CBAM-ready indicative embodied CO2e estimate (kg CO2e) for BOM pre-screening
     ' Indicative default factors (verify against mill MTR actuals): Carbon/ND Steel ~2.1, Stainless ~4.5, Aluminum ~8.6 kgCO2e/kg
     MZL_CBAM_REF_CO2_KG = Round(steel_kg * 2.1 + stainless_kg * 4.5 + aluminum_kg * 8.6, 1)
+End Function
+
+Public Function MZL_CHORD_TO_PCD(ByVal adjacent_chord_mm As Double, ByVal bolt_count As Long) As Variant
+    ' Pipe-obstructed caliper helper: compute Bolt Circle PCD (mm) from adjacent hole chord L and bolt count N
+    If adjacent_chord_mm <= 0# Or bolt_count < 3 Then
+        MZL_CHORD_TO_PCD = CVErr(xlErrNum)
+        Exit Function
+    End If
+    MZL_CHORD_TO_PCD = Round(adjacent_chord_mm / Sin(3.14159265358979 / CDbl(bolt_count)), 2)
 End Function

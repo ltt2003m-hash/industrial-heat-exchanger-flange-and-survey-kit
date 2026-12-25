@@ -218,7 +218,7 @@ def _dxf_rect(x0: float, y0: float, x1: float, y1: float, layer: str, color: int
 
 
 def _dxf_text(x: float, y: float, height: float, text: str, layer: str, color: int) -> List[str]:
-    safe = text.replace("\n", " ").replace("\r", " ")
+    safe = text.replace("\n", " ").replace("\r", " ").encode("ascii", errors="replace").decode("ascii")
     return [
         "0", "TEXT", "8", layer, "62", str(color),
         "10", f"{x:.4f}", "20", f"{y:.4f}", "30", "0.0",
@@ -226,25 +226,117 @@ def _dxf_text(x: float, y: float, height: float, text: str, layer: str, color: i
     ]
 
 
+def _extract_dxf_layers_and_extents(entities: Sequence[str]) -> Tuple[List[Tuple[str, int, str]], Tuple[float, float], Tuple[float, float]]:
+    """从实体组码序列中提取图层清单及二维包围盒 ($EXTMIN / $EXTMAX)。"""
+    layer_colors: Dict[str, int] = {"0": 7}
+    xs: List[float] = []
+    ys: List[float] = []
+
+    i = 0
+    n = len(entities)
+    while i + 1 < n:
+        code = str(entities[i]).strip()
+        val = str(entities[i + 1]).strip()
+        if code == "0":
+            etype = val.upper()
+            cur_layer = "0"
+            cur_color = 7
+            x1 = y1 = x2 = y2 = rad = th = None
+            j = i + 2
+            while j + 1 < n and str(entities[j]).strip() != "0":
+                gc = str(entities[j]).strip()
+                gv = str(entities[j + 1]).strip()
+                if gc == "8":
+                    cur_layer = gv or "0"
+                elif gc == "62":
+                    try:
+                        cur_color = int(gv)
+                    except ValueError:
+                        pass
+                elif gc == "10":
+                    x1 = float(gv)
+                elif gc == "20":
+                    y1 = float(gv)
+                elif gc == "11":
+                    x2 = float(gv)
+                elif gc == "21":
+                    y2 = float(gv)
+                elif gc == "40":
+                    if etype == "CIRCLE":
+                        rad = float(gv)
+                    elif etype == "TEXT":
+                        th = float(gv)
+                j += 2
+            if cur_layer not in layer_colors:
+                layer_colors[cur_layer] = cur_color
+            if x1 is not None and y1 is not None:
+                if etype == "CIRCLE" and rad is not None:
+                    xs.extend([x1 - rad, x1 + rad])
+                    ys.extend([y1 - rad, y1 + rad])
+                elif etype == "TEXT" and th is not None:
+                    xs.append(x1)
+                    ys.extend([y1, y1 + th])
+                else:
+                    xs.append(x1)
+                    ys.append(y1)
+            if x2 is not None and y2 is not None:
+                xs.append(x2)
+                ys.append(y2)
+            i = j
+        else:
+            i += 2
+
+    if not xs or not ys:
+        ext_min, ext_max = (0.0, 0.0), (100.0, 100.0)
+    else:
+        ext_min = (min(xs) - 10.0, min(ys) - 10.0)
+        ext_max = (max(xs) + 10.0, max(ys) + 10.0)
+
+    layers = [
+        (lname, lcol, "DASHDOT" if lname in ("CENTERLINES", "CENTER") else "CONTINUOUS")
+        for lname, lcol in layer_colors.items()
+    ]
+    return layers, ext_min, ext_max
+
+
 def write_r12_dxf(path: Path, entities: Sequence[str]) -> Dict[str, Any]:
-    """写入 AutoCAD R12 (AC1009) 1:1 毫米级 2D DXF。"""
+    """写入严格符合 AutoCAD R12 (AC1009) 语法规范的 1:1 毫米级纯 ASCII 2D DXF。"""
     path.parent.mkdir(parents=True, exist_ok=True)
+    layers, ext_min, ext_max = _extract_dxf_layers_and_extents(entities)
     lines = [
         "0", "SECTION",
         "2", "HEADER",
-        "9", "$ACADVER",
-        "1", "AC1009",
-        "9", "$INSUNITS",
-        "70", "4",
+        "9", "$ACADVER", "1", "AC1009",
+        "9", "$MEASUREMENT", "70", "1",
+        "9", "$LUNITS", "70", "2",
+        "9", "$EXTMIN", "10", f"{ext_min[0]:.3f}", "20", f"{ext_min[1]:.3f}", "30", "0.0",
+        "9", "$EXTMAX", "10", f"{ext_max[0]:.3f}", "20", f"{ext_max[1]:.3f}", "30", "0.0",
+        "0", "ENDSEC",
+        "0", "SECTION",
+        "2", "TABLES",
+        "0", "TABLE", "2", "LTYPE", "70", "2",
+        "0", "LTYPE", "2", "CONTINUOUS", "70", "0", "3", "Solid line", "72", "65", "73", "0", "40", "0.0",
+        "0", "LTYPE", "2", "DASHDOT", "70", "0", "3", "Center line", "72", "65", "73", "4", "40", "18.0",
+        "49", "10.0", "49", "-3.0", "49", "2.0", "49", "-3.0",
+        "0", "ENDTAB",
+        "0", "TABLE", "2", "LAYER", "70", str(len(layers)),
+    ]
+    for lname, lcol, ltype in layers:
+        lines.extend(["0", "LAYER", "2", lname, "70", "0", "62", str(lcol), "6", ltype])
+    lines.extend([
+        "0", "ENDTAB",
+        "0", "ENDSEC",
+        "0", "SECTION",
+        "2", "BLOCKS",
         "0", "ENDSEC",
         "0", "SECTION",
         "2", "ENTITIES",
         *entities,
         "0", "ENDSEC",
         "0", "EOF",
-    ]
+    ])
     content = "\n".join(lines) + "\n"
-    path.write_bytes(content.encode("utf-8"))
+    path.write_bytes(content.encode("ascii"))
     return {"dxf_bytes": path.stat().st_size}
 
 
@@ -491,6 +583,9 @@ def _load_flange_rows() -> List[Dict[str, Any]]:
     local_json = Path(__file__).resolve().parent / "global_flange_dimensions_dn25_dn300_5std.json"
     if local_json.exists():
         return json.loads(local_json.read_text(encoding="utf-8"))
+    repo_data_json = Path(__file__).resolve().parents[1] / "data" / "global_flange_dimensions_dn25_dn300_5std.json"
+    if repo_data_json.exists():
+        return json.loads(repo_data_json.read_text(encoding="utf-8"))
     if FLANGE_DATA_DEFAULT.exists():
         return json.loads(FLANGE_DATA_DEFAULT.read_text(encoding="utf-8"))
     return [
@@ -801,7 +896,7 @@ def run_local(out_dir: Path) -> Dict[str, Any]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="MAZELU Track A Parametric CAD Factory")
+    ap = argparse.ArgumentParser(description="MAZELU Heat Exchange Track A Parametric CAD Factory")
     ap.add_argument("--mode", choices=["local", "colab"], default="local")
     ap.add_argument(
         "--out-dir",

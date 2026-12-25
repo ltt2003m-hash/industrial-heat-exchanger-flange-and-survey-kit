@@ -507,7 +507,7 @@ def run_local(bench_path: Path, out_dir: Path, limit: int, skip_api: bool) -> Di
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="MAZELU Track C ThermalEquip-Bench Evaluator")
+    ap = argparse.ArgumentParser(description="MAZELU Heat Exchange Track C ThermalEquip-Bench Evaluator")
     ap.add_argument("--mode", choices=["local", "colab"], default="local")
     ap.add_argument("--bench", default=str(DEFAULT_BENCH_PATH))
     ap.add_argument("--limit", type=int, default=20, help="Stratified sample size for local live check")

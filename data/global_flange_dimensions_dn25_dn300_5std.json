@@ -281,7 +281,7 @@
     "region": "Europe / UK / Ukraine",
     "od_mm": 185.0,
     "pcd_mm": 145.0,
-    "bolt_count": 4,
+    "bolt_count": 8,
     "bolt_hole_mm": 18.0,
     "notes": "Modern EN 1092-1 DN65 PN16 specifies 8 holes (older 4 holes); verify hole count. EN 1092-1 DN65 PN16 exists in 4-hole (legacy/HG/GOST) and 8-hole (newer EN) patterns—ALWAYS count holes!"
   },
