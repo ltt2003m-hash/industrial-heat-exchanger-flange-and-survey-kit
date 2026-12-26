@@ -299,19 +299,27 @@ size_categories:
 
 
 def run_colab_coolprop(out_dir: Path, rows: int = 100000) -> Dict[str, Any]:
-    """Google Colab 模式：使用 CoolProp + pandas + pyarrow 导出 100,000 行 Parquet + CSV。"""
+    """Google Colab 模式：使用 CoolProp + pandas + pyarrow 导出 100,000 行 Parquet + CSV + Summary + 500-Row Sample。"""
+    import hashlib
+    import CoolProp  # type: ignore
     import CoolProp.CoolProp as CP  # type: ignore
     import pandas as pd  # type: ignore
 
     out_dir.mkdir(parents=True, exist_ok=True)
     base_records = build_dataset_rows(min(rows, 100000))
+    if len(base_records) < 100000 and rows >= 100000:
+        raise RuntimeError(f"Expected 100000 rows, generated {len(base_records)}")
+
+    prop_cache: Dict[float, Tuple[float, float]] = {}
     for rec in base_records:
-        p_abs_pa = 101325.0 + rec["steam_pressure_mpa_g"] * 1e6
-        t_sat_k = CP.PropsSI("T", "P", p_abs_pa, "Q", 1, "Water")
-        h_v = CP.PropsSI("H", "P", p_abs_pa, "Q", 1, "Water")
-        h_l = CP.PropsSI("H", "P", p_abs_pa, "Q", 0, "Water")
-        rec["coolprop_t_sat_c"] = round(t_sat_k - 273.15, 3)
-        rec["coolprop_h_fg_kj_kg"] = round((h_v - h_l) / 1000.0, 2)
+        pg = float(rec["steam_pressure_mpa_g"])
+        if pg not in prop_cache:
+            p_abs_pa = 101325.0 + pg * 1e6
+            t_sat_k = CP.PropsSI("T", "P", p_abs_pa, "Q", 1, "Water")
+            h_v = CP.PropsSI("H", "P", p_abs_pa, "Q", 1, "Water")
+            h_l = CP.PropsSI("H", "P", p_abs_pa, "Q", 0, "Water")
+            prop_cache[pg] = (round(t_sat_k - 273.15, 3), round((h_v - h_l) / 1000.0, 2))
+        rec["coolprop_t_sat_c"], rec["coolprop_h_fg_kj_kg"] = prop_cache[pg]
 
     df = pd.DataFrame(base_records)
     pq_name = f"thermal_physics_dataset_{len(df)}.parquet"
@@ -324,7 +332,82 @@ def run_colab_coolprop(out_dir: Path, rows: int = 100000) -> Dict[str, Any]:
     df.to_csv(csv_path, index=False)
     df.to_json(jsonl_path, orient="records", lines=True, force_ascii=False)
     write_dataset_card_and_datapackage(out_dir, len(df), csv_name, jsonl_name, pq_name=pq_name)
-    return {"mode": "colab", "rows": len(df), "parquet": str(pq_path), "csv": str(csv_path), "jsonl": str(jsonl_path)}
+
+    # 生成 500 行分层抽样 CSV（每种管材 100 行）与统计摘要 JSON
+    sample_parts = [
+        grp.sample(n=min(100, len(grp)), random_state=42)
+        for _, grp in df.groupby("tube_alloy", sort=True)
+    ]
+    sample_df = pd.concat(sample_parts, ignore_index=True).head(500)
+    sample_csv_path = out_dir / "coolprop_sample_500.csv"
+    sample_df.to_csv(sample_csv_path, index=False)
+
+    num_cols = [
+        "steam_pressure_mpa_g",
+        "coolprop_t_sat_c",
+        "coolprop_h_fg_kj_kg",
+        "face_velocity_m_s",
+        "tube_rows",
+        "fpi",
+        "fin_pitch_mm",
+        "air_in_c",
+        "air_out_c",
+        "lmtd_c",
+        "reynolds_num",
+        "air_side_h_w_m2k",
+        "overall_u_w_m2k",
+        "air_pressure_drop_pa",
+        "heat_duty_kw_per_m2_face",
+        "steam_flow_kg_h_per_m2_face",
+        "flue_h2o_vol_pct",
+        "flue_so3_ppmv",
+        "sulfuric_acid_dew_point_c",
+    ]
+    numeric_ranges = {
+        c: {
+            "min": round(float(df[c].min()), 4),
+            "max": round(float(df[c].max()), 4),
+            "mean": round(float(df[c].mean()), 4),
+        }
+        for c in num_cols
+        if c in df.columns
+    }
+    summary_payload = {
+        "dataset_name": "MAZELU Heat Exchange CoolProp 100K Thermal Physics & Acid Dew-Point Dataset",
+        "publisher": BRAND_EN,
+        "portal": OFFICIAL_SITE,
+        "license": "Apache-2.0",
+        "coolprop_version": getattr(CoolProp, "__version__", "unknown"),
+        "regulatory_scope": "Atmospheric (<0.1 MPa gauge) / EU PED Art. 4(3) SEP",
+        "total_rows": int(len(df)),
+        "sample_rows": int(len(sample_df)),
+        "parquet_file": pq_name,
+        "parquet_bytes": int(pq_path.stat().st_size),
+        "parquet_sha256": hashlib.sha256(pq_path.read_bytes()).hexdigest(),
+        "csv_file": csv_name,
+        "csv_bytes": int(csv_path.stat().st_size),
+        "csv_sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest(),
+        "sample_csv_sha256": hashlib.sha256(sample_csv_path.read_bytes()).hexdigest(),
+        "columns": list(df.columns),
+        "tube_alloy_distribution": {str(k): int(v) for k, v in df["tube_alloy"].value_counts().items()},
+        "fin_material_distribution": {str(k): int(v) for k, v in df["fin_material"].value_counts().items()},
+        "anti_lint_suitable_count": int(df["anti_lint_suitable"].sum()),
+        "nd_steel_recommended_count": int(df["nd_steel_09crcusb_recommended"].sum()),
+        "numeric_ranges": numeric_ranges,
+    }
+    summary_path = out_dir / "coolprop_100k_summary.json"
+    summary_path.write_text(json.dumps(summary_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    return {
+        "mode": "colab",
+        "rows": int(len(df)),
+        "coolprop_version": summary_payload["coolprop_version"],
+        "parquet": str(pq_path),
+        "parquet_sha256": summary_payload["parquet_sha256"],
+        "csv": str(csv_path),
+        "summary_json": str(summary_path),
+        "sample_csv": str(sample_csv_path),
+    }
 
 
 def run_local(out_dir: Path, target_rows: int = 3000) -> Dict[str, Any]:

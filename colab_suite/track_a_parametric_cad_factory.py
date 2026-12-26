@@ -689,26 +689,40 @@ def generate_flanges_local(out_dir: Path) -> List[Dict[str, Any]]:
     return results
 
 
-def run_colab_build123d(out_dir: Path) -> List[Dict[str, Any]]:
-    """Google Colab L4/A100 模式：使用 build123d + ezdxf 导出水密 B-Rep .STEP + .DXF + .STL。"""
-    from build123d import (  # type: ignore
-        BuildPart,
-        BuildSketch,
-        Circle,
-        Locations,
-        Mode,
-        Plane,
-        Rectangle,
-        export_step,
-        export_stl,
-        extrude,
-    )
-    import ezdxf  # type: ignore
+def run_colab_build123d(out_dir: Path) -> Dict[str, Any]:
+    """Google Colab L4/A100 模式：使用 build123d + ezdxf (AC1009 R12) 导出 >= 124 套水密 B-Rep .STEP + .DXF + .STL + cad_catalog.json/.csv。"""
+    import hashlib
+    import sys
+
+    try:
+        import build123d  # type: ignore
+        from build123d import (  # type: ignore
+            BuildPart,
+            BuildSketch,
+            Circle,
+            Locations,
+            Mode,
+            Plane,
+            Rectangle,
+            export_step,
+            export_stl,
+            extrude,
+        )
+        import ezdxf  # type: ignore
+    except Exception as exc:
+        raise RuntimeError(
+            f"HARD FAIL: build123d/ezdxf required for --mode colab (never falls back to local): {exc}"
+        ) from exc
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "step").mkdir(parents=True, exist_ok=True)
     (out_dir / "dxf").mkdir(parents=True, exist_ok=True)
     (out_dir / "stl").mkdir(parents=True, exist_ok=True)
+
+    def _save_r12_rect(msp: Any, x0: float, y0: float, x1: float, y1: float, layer: str, color: int) -> None:
+        pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        for i in range(4):
+            msp.add_line(pts[i], pts[(i + 1) % 4], dxfattribs={"layer": layer, "color": color})
 
     catalog: List[Dict[str, Any]] = []
     for spec in build_coil_catalog_specs():
@@ -717,16 +731,26 @@ def run_colab_build123d(out_dir: Path) -> List[Dict[str, Any]]:
         b_mm = float(spec["height_b_mm"])
         c_mm = float(spec["depth_c_mm"])
         rows = int(spec["rows"])
+        fpi = int(spec["fpi"])
         od_mm = float(spec["tube_od_mm"])
         wt_mm = float(spec["tube_wall_mm"])
-        tubes_per_row = max(4, int((b_mm - 70.0) / max(od_mm * 1.9, 38.0)) + 1)
+        sections = int(spec.get("split_sections", 1))
+
+        tube_pitch_y = max(od_mm * 1.9, 38.0)
+        tubes_per_row = max(4, int((b_mm - 70.0) / tube_pitch_y) + 1)
+        sec_h = b_mm / sections
+        tubes_per_sec_row = max(2, tubes_per_row // sections)
         pitch_x = (c_mm - 60.0) / max(1, rows - 1) if rows > 1 else 0.0
-        pitch_y = (b_mm - 60.0) / max(1, tubes_per_row - 1)
-        centers = [
-            (-c_mm / 2.0 + 30.0 + r * pitch_x, -b_mm / 2.0 + 30.0 + t * pitch_y)
-            for r in range(rows)
-            for t in range(tubes_per_row)
-        ]
+
+        centers: List[Tuple[float, float]] = []
+        for s in range(sections):
+            y_base = -b_mm / 2.0 + s * sec_h
+            local_pitch_y = (sec_h - 60.0) / max(1, tubes_per_sec_row - 1)
+            for r in range(rows):
+                cx = -c_mm / 2.0 + 30.0 + r * pitch_x
+                for t in range(tubes_per_sec_row):
+                    cy = y_base + 30.0 + t * local_pitch_y
+                    centers.append((cx, cy))
 
         with BuildPart() as core:
             for z_pos in (0.0, a_mm - 3.0):
@@ -747,29 +771,56 @@ def run_colab_build123d(out_dir: Path) -> List[Dict[str, Any]]:
         export_step(core.part, str(step_path))
         export_stl(core.part, str(stl_path))
 
-        doc = ezdxf.new("R2000")
+        doc = ezdxf.new("R12")
+        doc.header["$MEASUREMENT"] = 1
+        doc.header["$LUNITS"] = 2
+        for lname, lcol in (("TUBESHEET", 5), ("TUBE_HOLES", 1), ("CENTERLINES", 8), ("ANNOTATIONS", 7)):
+            if lname not in doc.layers:
+                doc.layers.add(lname, color=lcol)
         msp = doc.modelspace()
         hx, hy = c_mm / 2.0, b_mm / 2.0
-        msp.add_lwpolyline([(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)], close=True)
+        _save_r12_rect(msp, -hx, -hy, hx, hy, "TUBESHEET", 5)
+        msp.add_line((-hx - 20.0, 0.0), (hx + 20.0, 0.0), dxfattribs={"layer": "CENTERLINES", "color": 8})
         for cx, cy in centers:
-            msp.add_circle((cx, cy), radius=od_mm / 2.0 + 0.15)
+            msp.add_circle((cx, cy), radius=od_mm / 2.0 + 0.15, dxfattribs={"layer": "TUBE_HOLES", "color": 1})
+        msp.add_text(
+            f"{part_id} | {a_mm:g}x{b_mm:g}x{c_mm:g}mm | {rows}R {fpi}FPI | {BRAND_EN}",
+            height=12.0,
+            dxfattribs={"layer": "ANNOTATIONS", "color": 7, "insert": (-hx, -hy - 30.0)},
+        )
         doc.saveas(str(dxf_path))
+
+        total_tubes = len(centers)
+        cross_m2 = math.pi * ((od_mm / 1000.0) ** 2 - ((od_mm - 2.0 * wt_mm) / 1000.0) ** 2) / 4.0
+        tube_mass_kg = round(cross_m2 * (a_mm / 1000.0) * total_tubes * ALLOY_SPECS[spec["alloy"]]["density_kg_m3"], 2)
 
         catalog.append({
             "part_id": part_id,
             "family": spec["family"],
+            "alloy": ALLOY_SPECS[spec["alloy"]]["label"],
+            "fin_material": ALLOY_SPECS[spec["alloy"]]["fin"],
+            "envelope_mm": f"{a_mm:g}x{b_mm:g}x{c_mm:g}",
+            "rows": rows,
+            "fpi": fpi,
+            "fin_pitch_mm": round(25.4 / fpi, 2),
+            "tube_count": total_tubes,
+            "bare_tube_mass_kg": tube_mass_kg,
+            "regulatory_scope": "Atmospheric (<0.1 MPa) / EU PED Art. 4(3) SEP",
             "step_path": str(step_path.relative_to(out_dir)).replace("\\", "/"),
             "dxf_path": str(dxf_path.relative_to(out_dir)).replace("\\", "/"),
             "stl_path": str(stl_path.relative_to(out_dir)).replace("\\", "/"),
-            "tube_count": len(centers),
+            "step_bytes": step_path.stat().st_size,
+            "dxf_bytes": dxf_path.stat().st_size,
+            "stl_bytes": stl_path.stat().st_size,
+            "step_sha256": hashlib.sha256(step_path.read_bytes()).hexdigest(),
         })
 
-    # 补充 72 套 DN25-DN300 五国法兰（STEP + R2000 DXF + STL）
+    # 补充 72 套 DN25-DN300 五国法兰（STEP + AutoCAD R12 AC1009 DXF + STL）
     all_flanges = _load_flange_rows()
     target_dns = sorted({int(r["dn_mm"]) for r in all_flanges})
     color_map = {"HG": 5, "EN": 7, "ANSI": 30, "JIS": 3, "GOST": 1}
 
-    def emit_flange_colab(part_id: str, dn_mm: int, recs: List[Dict[str, Any]]) -> None:
+    def emit_flange_colab(part_id: str, dn_mm: int, recs: List[Dict[str, Any]], label_std: str) -> None:
         prim = recs[0]
         od = float(prim["od_mm"])
         pcd = float(prim["pcd_mm"])
@@ -794,38 +845,131 @@ def run_colab_build123d(out_dir: Path) -> List[Dict[str, Any]]:
         export_step(flg.part, str(step_path))
         export_stl(flg.part, str(stl_path))
 
-        doc = ezdxf.new("R2000")
+        doc = ezdxf.new("R12")
+        doc.header["$MEASUREMENT"] = 1
+        doc.header["$LUNITS"] = 2
+        for lname, lcol in (("CENTERLINES", 8), ("NOMINAL_BORE", 8), ("ANNOTATIONS", 7)):
+            if lname not in doc.layers:
+                doc.layers.add(lname, color=lcol)
         msp = doc.modelspace()
-        msp.add_circle((0.0, 0.0), radius=dn_mm / 2.0)
+        max_od = max(float(r["od_mm"]) for r in recs)
+        ext = max_od * 0.62
+        msp.add_line((-ext, 0.0), (ext, 0.0), dxfattribs={"layer": "CENTERLINES", "color": 8})
+        msp.add_line((0.0, -ext), (0.0, ext), dxfattribs={"layer": "CENTERLINES", "color": 8})
+        msp.add_circle((0.0, 0.0), radius=dn_mm / 2.0, dxfattribs={"layer": "NOMINAL_BORE", "color": 8})
         for r in recs:
+            std_key = next((k for k in color_map if k in r["standard"].upper()), "EN")
+            col = color_map[std_key]
+            for suffix in ("OD", "PCD", "HOLES"):
+                lname = f"FLANGE_{std_key}_{suffix}"
+                if lname not in doc.layers:
+                    doc.layers.add(lname, color=col)
             r_od, r_pcd, r_n, r_hd = float(r["od_mm"]), float(r["pcd_mm"]), int(r["bolt_count"]), float(r["bolt_hole_mm"])
-            msp.add_circle((0.0, 0.0), radius=r_od / 2.0)
-            msp.add_circle((0.0, 0.0), radius=r_pcd / 2.0)
+            msp.add_circle((0.0, 0.0), radius=r_od / 2.0, dxfattribs={"layer": f"FLANGE_{std_key}_OD", "color": col})
+            msp.add_circle((0.0, 0.0), radius=r_pcd / 2.0, dxfattribs={"layer": f"FLANGE_{std_key}_PCD", "color": col})
             for k in range(r_n):
                 ang = 2.0 * math.pi * k / r_n + math.pi / r_n
-                msp.add_circle(((r_pcd / 2.0) * math.cos(ang), (r_pcd / 2.0) * math.sin(ang)), radius=r_hd / 2.0)
+                msp.add_circle(
+                    ((r_pcd / 2.0) * math.cos(ang), (r_pcd / 2.0) * math.sin(ang)),
+                    radius=r_hd / 2.0,
+                    dxfattribs={"layer": f"FLANGE_{std_key}_HOLES", "color": col},
+                )
+        msp.add_text(
+            f"DN{dn_mm} {label_std} 1:1 mm | {BRAND_EN}",
+            height=max(4.5, max_od * 0.025),
+            dxfattribs={"layer": "ANNOTATIONS", "color": 7, "insert": (-max_od * 0.55, -max_od * 0.68)},
+        )
         doc.saveas(str(dxf_path))
 
         catalog.append({
             "part_id": part_id,
             "family": "Five_Standard_Flange",
+            "alloy": "SUS304 / SUS316L / Carbon Steel 20#",
+            "fin_material": "N/A",
+            "envelope_mm": f"OD {prim['od_mm']} x {thk:g} (DN{dn_mm})",
+            "rows": 0,
+            "fpi": 0,
+            "fin_pitch_mm": 0.0,
+            "tube_count": n,
+            "bare_tube_mass_kg": 0.0,
+            "regulatory_scope": "EU PED Art. 4(3) SEP / Atmospheric (<0.1 MPa) Nozzle Interface",
             "step_path": str(step_path.relative_to(out_dir)).replace("\\", "/"),
             "dxf_path": str(dxf_path.relative_to(out_dir)).replace("\\", "/"),
             "stl_path": str(stl_path.relative_to(out_dir)).replace("\\", "/"),
-            "tube_count": n,
+            "step_bytes": step_path.stat().st_size,
+            "dxf_bytes": dxf_path.stat().st_size,
+            "stl_bytes": stl_path.stat().st_size,
+            "step_sha256": hashlib.sha256(step_path.read_bytes()).hexdigest(),
         })
 
     for dn in target_dns:
         recs = [r for r in all_flanges if int(r["dn_mm"]) == dn]
         if recs:
-            emit_flange_colab(f"MZL_FLANGE_DN{dn}_ALL5_OVERLAY", dn, recs)
+            emit_flange_colab(f"MZL_FLANGE_DN{dn}_ALL5_OVERLAY", dn, recs, "5-STD OVERLAY")
     for dn in target_dns:
         recs = [r for r in all_flanges if int(r["dn_mm"]) == dn]
         for rec in recs:
             tag = next((k for k in color_map if k in rec["standard"].upper()), "STD")
-            emit_flange_colab(f"MZL_FLANGE_DN{dn}_{tag}", dn, [rec])
+            emit_flange_colab(f"MZL_FLANGE_DN{dn}_{tag}", dn, [rec], f"{rec['standard']} {rec.get('pressure_class', '')}".strip())
 
-    return catalog
+    # 强制物理校验：必须 >= 124 个有效 ISO-10303-21 .step 文件且全部 DXF 为 AC1009 (R12)
+    step_files = sorted((out_dir / "step").glob("*.step"))
+    dxf_files = sorted((out_dir / "dxf").glob("*.dxf"))
+    stl_files = sorted((out_dir / "stl").glob("*.stl"))
+    if len(step_files) < 124:
+        raise RuntimeError(f"HARD FAIL: Expected >= 124 .step files, found {len(step_files)}")
+    for sp in step_files:
+        head = sp.read_bytes()[:256]
+        if b"ISO-10303-21" not in head or sp.stat().st_size < 200:
+            raise RuntimeError(f"HARD FAIL: Invalid STEP file {sp}")
+    for dp in dxf_files:
+        head = dp.read_bytes()[:512]
+        if b"AC1009" not in head:
+            raise RuntimeError(f"HARD FAIL: DXF {dp} is not AutoCAD R12 (AC1009)")
+
+    catalog_json = out_dir / "cad_catalog.json"
+    catalog_csv = out_dir / "cad_catalog.csv"
+
+    payload = {
+        "schema_version": "2026.12.26",
+        "publisher": BRAND_EN,
+        "portal": OFFICIAL_SITE,
+        "contact_email": CONTACT_EMAIL,
+        "mode": "colab_build123d",
+        "build123d_version": getattr(build123d, "__version__", "unknown"),
+        "ezdxf_version": getattr(ezdxf, "__version__", "unknown"),
+        "dxf_acad_version": "AC1009 (AutoCAD R12)",
+        "regulatory_scope": "Atmospheric (<0.1 MPa) / EU PED Art. 4(3) SEP custom replacement modules",
+        "total_assets": len(catalog),
+        "step_count": len(step_files),
+        "dxf_count": len(dxf_files),
+        "stl_count": len(stl_files),
+        "formats": [
+            "Watertight B-Rep AP214/AP203 STEP (build123d)",
+            "AutoCAD R12 DXF (AC1009, 1:1 mm)",
+            "Watertight Binary STL",
+        ],
+        "assets": catalog,
+    }
+    catalog_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    fieldnames = list(catalog[0].keys())
+    with catalog_csv.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(catalog)
+
+    return {
+        "mode": "colab",
+        "total_assets": len(catalog),
+        "step_count": len(step_files),
+        "dxf_count": len(dxf_files),
+        "stl_count": len(stl_files),
+        "dxf_acad_version": "AC1009",
+        "catalog_json": str(catalog_json),
+        "catalog_csv": str(catalog_csv),
+        "out_dir": str(out_dir),
+    }
 
 
 def run_local(out_dir: Path) -> Dict[str, Any]:
@@ -896,6 +1040,8 @@ def run_local(out_dir: Path) -> Dict[str, Any]:
 
 
 def main() -> int:
+    import sys
+
     ap = argparse.ArgumentParser(description="MAZELU Heat Exchange Track A Parametric CAD Factory")
     ap.add_argument("--mode", choices=["local", "colab"], default="local")
     ap.add_argument(
@@ -907,8 +1053,12 @@ def main() -> int:
     out_dir = Path(args.out_dir)
 
     if args.mode == "colab":
-        cat = run_colab_build123d(out_dir)
-        print(json.dumps({"mode": "colab", "total_assets": len(cat), "out_dir": str(out_dir)}, ensure_ascii=False))
+        try:
+            summary = run_colab_build123d(out_dir)
+        except Exception as exc:
+            print(f"[ERROR] Track A Colab build123d failed: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
     else:
         summary = run_local(out_dir)
         print(json.dumps(summary, ensure_ascii=False, indent=2))
