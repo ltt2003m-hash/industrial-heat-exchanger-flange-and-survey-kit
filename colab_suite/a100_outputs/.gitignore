@@ -1,0 +1,3 @@
+# Keep 129 MB STEP B-Rep binaries local while tracking receipts, catalog, DXFs, Parquet & eval JSONLs
+track_a_cad/step/
+*.zip

@@ -1,0 +1,41 @@
+{
+  "name": "mazelu-open-thermal-physics-dataset",
+  "title": "MAZELU Heat Exchange Open Thermal Physics & Acid Dew-Point Dataset",
+  "version": "2026.12.23",
+  "license": "Apache-2.0",
+  "homepage": "https://www.wxjnhr.com/",
+  "maintainers": [
+    {
+      "name": "MAZELU Heat Exchange",
+      "email": "sales@wxjnhr.com"
+    }
+  ],
+  "row_count": 100000,
+  "regulatory_scope": "Atmospheric (<0.1 MPa gauge) / EU PED Art. 4(3) SEP",
+  "resources": [
+    {
+      "name": "thermal_dataset_jsonl",
+      "path": "thermal_physics_dataset_100000.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "bytes": 80543009,
+      "sha256": "39ca41b79cc8daa11dbe9b71303cea70bc708d8869cde65840a90268c4a4af6a"
+    },
+    {
+      "name": "thermal_dataset_csv",
+      "path": "thermal_physics_dataset_100000.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 26543473,
+      "sha256": "b3ab31a2be51fec9329fad34b47d53070baa8662f2ea5806d1b08dc62e504de8"
+    },
+    {
+      "name": "thermal_dataset_parquet",
+      "path": "thermal_physics_dataset_100000.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 785908,
+      "sha256": "2bdcd9f03e3f602aed8823f4822a443e79191fe622be7086a72e322a8f491cd3"
+    }
+  ]
+}
