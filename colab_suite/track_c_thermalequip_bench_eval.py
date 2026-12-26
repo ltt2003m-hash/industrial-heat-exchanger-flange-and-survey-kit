@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 IMMUTABLE_BENCH_SHA256 = "16ea200a2729905b25b55f8a3f48c1917dd421dc097c44247556d79e6a9364fa"
+IMMUTABLE_BENCH_SHA256_LF = "ae8db47169c27e2e85ac1a32f8f9e1d77258dc17becd333a5f3a705824b60565"
 DEFAULT_BENCH_PATH = (
     Path(__file__).resolve().parents[2]
     / "ThermalEquip-Bench"
@@ -42,16 +43,24 @@ OFFICIAL_SITE = "https://www.wxjnhr.com/"
 
 
 def verify_immutable_bench(bench_path: Path) -> Dict[str, Any]:
-    """只读校验 ThermalEquip-Bench 原文件 SHA-256 不可变锁。"""
+    """只读校验 ThermalEquip-Bench 原文件 SHA-256 不可变锁（兼容 Linux LF 与 Windows CRLF）。"""
     if not bench_path.exists():
         raise FileNotFoundError(f"Benchmark file missing: {bench_path}")
-    actual = hashlib.sha256(bench_path.read_bytes()).hexdigest().lower()
-    if actual != IMMUTABLE_BENCH_SHA256:
+    raw = bench_path.read_bytes()
+    actual_raw = hashlib.sha256(raw).hexdigest().lower()
+    actual_lf = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest().lower()
+    if actual_lf != IMMUTABLE_BENCH_SHA256_LF:
         raise RuntimeError(
-            f"SHA-256 mismatch on {bench_path}! expected={IMMUTABLE_BENCH_SHA256}, actual={actual}"
+            f"SHA-256 mismatch on {bench_path}! expected_lf={IMMUTABLE_BENCH_SHA256_LF}, actual_lf={actual_lf}, actual_raw={actual_raw}"
         )
     lines = [l for l in bench_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    return {"bench_path": str(bench_path), "sha256": actual, "total_questions": len(lines), "verified": True}
+    return {
+        "bench_path": str(bench_path),
+        "sha256": actual_raw,
+        "sha256_lf": actual_lf,
+        "total_questions": len(lines),
+        "verified": True,
+    }
 
 
 def parse_number(val: Any) -> Optional[float]:
