@@ -1,12 +1,12 @@
 # Coastal AHU Chilled-Water & Split-Coil Replacement Guide (Salt-Spray Corrosion, Face Velocity & Export Compliance)
 
-> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Export Entity: Wuxi Mazelu Heat Exchange Technology Co., Ltd., USCC `91320211MAE9BLQ11B` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Wuxi, Jiangsu, China | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-21**.
+> Maintained by **MAZELU Heat Exchange** Engineering (`https://www.wxjnhr.com/` | Export Entity: Kunshan Mazelu Machinery Technology Co., Ltd., USCC `91320583MA1MKWGX7C` | Manufacturing Workshop: No. 18 Dingxiang East Road, Hudai Town, Wuxi, Jiangsu, China | Engineering Contact: `sales@wxjnhr.com` · `+86 187 9561 3962`). Updated: **2026-12-21**.
 
 ## Prepare a chilled-water coil enquiry
 
 Send the existing coil dimensions and the narrowest doorway, turn and access opening separately. Include chilled-water temperatures, airflow and photos of the drain pan. Ask for a one-piece and a split option if access is uncertain.
 
-[Record AHU operating data (中文)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [Email Wuxi Mazelu for overseas projects](mailto:sales@wxjnhr.com?subject=%5BDOCS-AHU%5D%20Replacement%20AHU%20coil) · [Verify the contracting company](https://www.wxjnhr.com/en/about/entity-profile.html)
+[Record AHU operating data (中文)](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html) · [Email Kunshan Mazelu for overseas projects](mailto:sales@wxjnhr.com?subject=%5BDOCS-AHU%5D%20Replacement%20AHU%20coil) · [Verify the contracting company](https://www.wxjnhr.com/en/about/entity-profile.html)
 
 
 HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commercial Air Handling Units (AHUs) in coastal or tropical salt-spray climates (e.g., Singapore, Caribbean, Australia, UK, Middle East) face three recurring retrofit challenges:
@@ -33,7 +33,7 @@ HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commerc
 - **Interactive DFM, Split-Coil Door Check & CAD (`.SCAD`/`.DXF`/`.STL`) RFQ Builder**: [overseas-coil-rfq-builder.html](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html?series=SAC&mat=316L)
 - **Parametric Coil Catalog (15+ Base Configurations)**: [parametric-coil-catalog.html](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html)
 - **Live Auto-Calc Sizing, Face-Velocity & DN100 Flange Workbook (`.xlsx`)**: [mazelu-hx-selection-and-replacement-workbook-en.xlsx](downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx) (4 sheets, 13 native Excel formulas, zero macros)
-- **No-Drawing Field Survey ("No tag? No problem / Obsolete unit?")**: Download the [Blank Coil Measurement Sheet (Printable A4 PDF)](downloads/mazelu-coil-measurement-sheet-a4-en.pdf) · [High-Res PNG (2400px)](downloads/mazelu-coil-measurement-diagram-en.png) · [Vector SVG](downloads/mazelu-coil-measurement-diagram-en.svg) with Split-Coil checkbox and **FPI / inch** (`8–12 FPI`, `2.12–3.18 mm`) conversion.
+- **No-Drawing Field Survey ("No tag? No problem / Obsolete unit?")**: Download the [Blank Coil Measurement Sheet (Printable A4 PDF)](downloads/mazelu-coil-measurement-sheet-a4-en.pdf?rev=1.1) · [High-Res PNG (2400px)](downloads/mazelu-coil-measurement-diagram-en.png?rev=1.1) · [Vector SVG](downloads/mazelu-coil-measurement-diagram-en.svg?rev=1.1) with Split-Coil checkbox and **FPI / inch** (`8–12 FPI`, `2.12–3.18 mm`) conversion.
 
 ---
 

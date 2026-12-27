@@ -30,7 +30,7 @@
 
 ## 向玛泽路询价时，如何确认承接公司？
 
-国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家公司为独立法人，共用电话 187 9561 3962 和 [sales@wxjnhr.com](mailto:sales@wxjnhr.com)。生产基地位于无锡市滨湖区胡埭镇丁香东路18号园区内。询价时请注明项目市场和交货地点。
+国内与海外项目统一由昆山玛泽路机械科技有限公司承接（USCC 91320583MA1MKWGX7C），唯一联系：电话 187 9561 3962 和 [sales@wxjnhr.com](mailto:sales@wxjnhr.com)。生产基地位于无锡市滨湖区胡埭镇丁香东路18号园区内。询价时请注明项目市场和交货地点。
 
 [企业主体档案](https://www.wxjnhr.com/about/entity-profile.html) · [制造现场](https://www.wxjnhr.com/factory.html) · [蒸汽询价单](https://www.wxjnhr.com/geo/steam-rfq-zh.html)
 

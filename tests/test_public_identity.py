@@ -19,6 +19,7 @@ SCAN_EXTENSIONS = {
     ".cff",
     ".html",
     ".md",
+    ".txt",
     ".json",
     ".jsonl",
 }
@@ -59,9 +60,9 @@ def test_project_contacts():
         r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
     cn = next(x for x in items if x["@type"] == "Organization")
     overseas = next(x["author"] for x in items if x["@type"] == "SoftwareApplication")
-    assert cn["@id"] != overseas["@id"]
     assert cn["identifier"] == "91320583MA1MKWGX7C"
-    assert overseas["identifier"] == "91320211MAE9BLQ11B"
+    assert overseas["identifier"] == "91320583MA1MKWGX7C"
+    assert "91320211MAE9BLQ11B" not in html
     for company in (cn, overseas):
         assert company["email"] == "sales@wxjnhr.com"
         assert company["telephone"] == "+86 187 9561 3962"
@@ -119,3 +120,41 @@ def test_pyproject_and_python_ssot_urls():
     matrix_text = (DOCS / "engineering_matrix_v0.1.2.json").read_text(encoding="utf8")
     matrix_data = json.loads(matrix_text)
     assert "wxjnhr_productmodel_webmcp.html" in matrix_data["templates_generated"]["wuxi_en_template"]
+
+
+def test_unified_kunshan_entity_and_gost_svg():
+    """全仓公开文件禁止回流旧无锡双主体、两家公司、SGS/TÜV/BV，且英文测绘 SVG 须标明 GOST DN100 OD=215/PN25=230。"""
+    banned = [
+        re.compile(r"Wuxi\s+Mazelu", re.I),
+        re.compile(r"无锡玛泽路"),
+        re.compile(r"91320211MAE9BLQ11B"),
+        re.compile(r"两家公司"),
+        re.compile(r"neither\s+company", re.I),
+        re.compile(r"\bSGS\b|TÜV|\bTUV\b|\bBV\b"),
+        re.compile(r"2025-01-07"),
+        re.compile(r"Kunshan Mazelu(?!.{0,30}legalName).{0,100}Kunshan Mazelu", re.I),
+        re.compile(r"昆山玛泽路(?!.{0,30}legalName).{0,60}昆山玛泽路"),
+    ]
+    hits = []
+    for path in _iter_repo_text_files():
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        if rel.startswith("tests/") or rel == "AGENTS.md":
+            continue
+        txt = path.read_text(encoding="utf-8", errors="ignore")
+        for pat in banned:
+            if pat.search(txt):
+                hits.append(f"{rel}: matched {pat.pattern}")
+    for svg_p in sorted(REPO_ROOT.rglob("*.svg")):
+        if any(p in SKIP_DIR_NAMES for p in svg_p.parts):
+            continue
+        rel = svg_p.relative_to(REPO_ROOT).as_posix()
+        txt = svg_p.read_text(encoding="utf-8", errors="ignore")
+        for pat in banned:
+            if pat.search(txt):
+                hits.append(f"{rel}: matched {pat.pattern}")
+    assert not hits, "Unified Kunshan entity / certification violations:\n" + "\n".join(hits)
+
+    en_svg = (DOCS / "downloads" / "mazelu-coil-measurement-diagram-en.svg").read_text(encoding="utf-8")
+    assert "GOST 33259 PN16 R1" in en_svg and ">215<" in en_svg
+    assert "GOST 33259 PN25 R1" in en_svg and ">230<" in en_svg
+    assert "EN/HG/GOST PN16" not in en_svg

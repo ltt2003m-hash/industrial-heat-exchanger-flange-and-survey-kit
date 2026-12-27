@@ -1,6 +1,6 @@
 # MAZELU Heat Exchange — Zero-Login Desktop Engineer Plugins (`AutoCAD` + `Excel / WPS` + `FreeCAD`)
 
-> **Direct Workshop Fulfillment (`OWN_WUXI_HUDAI_FIRST_PICK`)**: Built by **MAZELU Heat Exchange** (`Kunshan Mazelu Machinery Technology Co., Ltd.`, USCC `91320583MA1MKWGX7C` · `Wuxi Mazelu Heat Exchange Technology Co., Ltd.`, USCC `91320211MAE9BLQ11B` · Wuxi Hudai Workshop OS ID: `CN2026350XWG1S6`). All eligible `< 0.1 MPa` atmospheric custom finned-tube coil and `09CrCuSb` ND-steel orders are quoted and fabricated directly in our own Wuxi Hudai workshop first.
+> **Direct Workshop Fulfillment (`OWN_WUXI_HUDAI_FIRST_PICK`)**: Built by **MAZELU Heat Exchange** (`Kunshan Mazelu Machinery Technology Co., Ltd.` (Unified Domestic & Export, USCC `91320583MA1MKWGX7C`) · Wuxi Hudai Workshop OS ID: `CN2026350XWG1S6`). All eligible `< 0.1 MPa` atmospheric custom finned-tube coil and `09CrCuSb` ND-steel orders are quoted and fabricated directly in our own Wuxi Hudai workshop first.
 
 ## Included Files
 

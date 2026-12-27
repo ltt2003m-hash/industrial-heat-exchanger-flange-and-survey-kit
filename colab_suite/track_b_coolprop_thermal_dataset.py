@@ -248,7 +248,7 @@ size_categories:
 
 # MAZELU Heat Exchange — Open Thermal Physics & Acid Dew-Point Dataset
 
-- **Maintainer**: {BRAND_EN} (Wuxi Mazelu Heat Exchange Technology Co., Ltd. / Kunshan Mazelu Machinery Technology Co., Ltd.)
+- **Maintainer**: {BRAND_EN} (Kunshan Mazelu Machinery Technology Co., Ltd.)
 - **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (`CN2026350XWG1S6`)
 - **Official Portal**: {OFFICIAL_SITE}
 - **Engineering Contact**: {CONTACT_EMAIL} | {CONTACT_PHONE}

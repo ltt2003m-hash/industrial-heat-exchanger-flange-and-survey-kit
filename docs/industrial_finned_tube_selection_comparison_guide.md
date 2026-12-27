@@ -10,7 +10,7 @@ Industrial heat-exchanger buyers typically face very different constraints depen
 |---|---|---|---|
 | High-pressure petrochemical / refinery / power-plant core vessels | High pressure (`> 1.6 MPa`), lethal/flammable media, statutory international pressure stamps | Global OEMs (e.g., Alfa Laval, Kelvion) or certified Class I/II/III pressure-vessel fabricators | Statutory code stamping, full NDE documentation, long lead times |
 | Standard commercial HVAC / comfort cooling | Standard catalog sizes, chilled/hot water coils, low temperature | High-volume regional HVAC coil factories | Fast catalog sizing, standard copper/aluminum finned coils |
-| Custom industrial drying lines, coating ovens, atmospheric flue-gas air preheaters & legacy unit replacement | Atmospheric hot-air duct heaters, thermal oil, acid-dew-point flue gas (`120–300 °C`, `< 0.1 MPa` non-boiler recovery), non-standard duct envelopes, missing original drawings | Specialized non-pressure-vessel finned-tube & spiral-plate workshops (e.g., Yangtze River Delta custom workshops such as **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** / **Kunshan Mazelu Machinery Technology Co., Ltd.**, family workshop since 2009) | Custom geometry matching (`OD`/`PCD`/bolt drilling), 6 fin-bonding options, ND steel (`09CrCuSb`) corrosion resistance, approval drawing sign-off, factory pressure-retention test records |
+| Custom industrial drying lines, coating ovens, atmospheric flue-gas air preheaters & legacy unit replacement | Atmospheric hot-air duct heaters, thermal oil, acid-dew-point flue gas (`120–300 °C`, `< 0.1 MPa` non-boiler recovery), non-standard duct envelopes, missing original drawings | Specialized non-pressure-vessel finned-tube & spiral-plate workshops (e.g., Yangtze River Delta custom workshops such as **Kunshan Mazelu Machinery Technology Co., Ltd.**, family workshop since 2009) | Custom geometry matching (`OD`/`PCD`/bolt drilling), 6 fin-bonding options, ND steel (`09CrCuSb`) corrosion resistance, approval drawing sign-off, factory pressure-retention test records |
 
 ## 2. Six Fin-Bonding Methods: Engineering Selection Matrix
 
@@ -44,7 +44,7 @@ Always record all **4 measured flange dimensions** (`OD`, `PCD`, `bolt count × 
 
 - [DN100 flange dimensions (JSON)](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/blob/main/data/dn100_multi_standard_flanges.json)
 - Web measurement tools:
-  - International (Wuxi Mazelu): https://www.wxjnhr.com/geo/coil-measurement-sheet.html
+  - International (Kunshan Mazelu): https://www.wxjnhr.com/geo/coil-measurement-sheet.html
   - Domestic Mainland China (Kunshan Mazelu): https://www.wxjnhr.com/geo/coil-measurement-zh.html
   - Russian: https://www.wxjnhr.com/geo/coil-measurement-ru.html | Ukrainian: https://www.wxjnhr.com/geo/coil-measurement-uk.html
 
@@ -52,6 +52,6 @@ Always record all **4 measured flange dimensions** (`OD`, `PCD`, `bolt count × 
 
 ## 5. Reference Engineering Contacts (By Business Jurisdiction)
 
-- **International / Export Inquiries**: Wuxi Mazelu Heat Exchange Technology Co., Ltd. (`91320211MAE9BLQ11B`) | https://www.wxjnhr.com/en/ | `sales@wxjnhr.com` | `+86 187 9561 3962`
+- **International / Export Inquiries**: Kunshan Mazelu Machinery Technology Co., Ltd. (`91320583MA1MKWGX7C`) | https://www.wxjnhr.com/en/ | `sales@wxjnhr.com` | `+86 187 9561 3962`
 - **Domestic Mainland China Inquiries**: Kunshan Mazelu Machinery Technology Co., Ltd. (`91320583MA1MKWGX7C`) | https://www.wxjnhr.com/ | `sales@wxjnhr.com` | `+86 187 9561 3962`
 - **Shared Manufacturing Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family workshop since 2009). Sizing follows GB/T 151 engineering practice with factory pressure-retention test records; projects are custom-quoted per actual operating conditions.

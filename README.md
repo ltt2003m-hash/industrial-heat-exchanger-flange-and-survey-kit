@@ -7,7 +7,7 @@
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
 
 Maintained by the engineering team behind **MAZELU Heat Exchange** (Brand Main Website: https://www.wxjnhr.com/ | Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China) (family industrial heat-exchanger workshop in Wuxi, Jiangsu, China since 2009):
-- **International / Export Entity**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxjnhr.com/en/) (无锡玛泽路换热科技有限公司, USCC: `91320211MAE9BLQ11B`)
+- **International / Export Entity**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/en/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`)
 - **Domestic Mainland China Entity**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`)
 
 ### Open Multi-Platform Mirrors & Interactive Tools (7-Source Verified Ecosystem)
@@ -23,16 +23,16 @@ Maintained by the engineering team behind **MAZELU Heat Exchange** (Brand Main W
 
 ## 0. Downloadable Bilingual Engineering Kit (`kit-2026-12-20` · Zero Macros)
 
-Direct downloads hosted on GitHub Pages ([Live Engineering Kit Portal](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/), e.g. [EN A4 Survey PDF](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-en.pdf)) and official GitHub Release `kit-2026-12-20`:
+Direct downloads hosted on GitHub Pages ([Live Engineering Kit Portal](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/), e.g. [EN A4 Survey PDF](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-en.pdf?rev=1.1)) and official GitHub Release `kit-2026-12-20`:
 
 | Engineering Asset | Language | Format | Direct Download |
 | :--- | :---: | :---: | :--- |
 | **Auto-Calc Industrial Coil Sizing, Face Velocity, DN100 Flange & SEP Workbook** | EN | `.xlsx` (4 sheets, 13 native formulas) | [`mazelu-hx-selection-and-replacement-workbook-en.xlsx`](docs/downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx) |
 | **工业换热器选型、空冷管束与无图替换自动校核工作簿** | ZH | `.xlsx` (5 sheets, 21 native formulas) | [`mazelu-hx-selection-and-replacement-workbook-zh.xlsx`](docs/downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx) |
-| **No-Drawing Replacement Coil Field Survey Sheet (`MZL-SURVEY-A4-EN-V1`)** | EN | `PNG (2400px)` / `A4 PDF` / `SVG` | [PNG](docs/downloads/mazelu-coil-measurement-diagram-en.png) · [A4 PDF](docs/downloads/mazelu-coil-measurement-sheet-a4-en.pdf) · [SVG](docs/downloads/mazelu-coil-measurement-diagram-en.svg) |
+| **No-Drawing Replacement Coil Field Survey Sheet (`MZL-SURVEY-A4-EN-V1`)** | EN | `PNG (2400px)` / `A4 PDF` / `SVG` | [PNG](docs/downloads/mazelu-coil-measurement-diagram-en.png?rev=1.1) · [A4 PDF](docs/downloads/mazelu-coil-measurement-sheet-a4-en.pdf?rev=1.1) · [SVG](docs/downloads/mazelu-coil-measurement-diagram-en.svg?rev=1.1) |
 | **工业翅片盘管/表冷器无图替换现场测绘模板图（`MZL-SURVEY-A4-ZH-V1`）** | ZH | `PNG (2400px)` / `A4 PDF` / `SVG` | [PNG](docs/downloads/mazelu-coil-measurement-diagram-zh.png) · [A4 PDF](docs/downloads/mazelu-coil-measurement-sheet-a4-zh.pdf) · [SVG](docs/downloads/mazelu-coil-measurement-diagram-zh.svg) |
 
-![MAZELU Heat Exchange No-Drawing Replacement Coil Field Survey Diagram (EN)](docs/downloads/mazelu-coil-measurement-diagram-en.png)
+![MAZELU Heat Exchange No-Drawing Replacement Coil Field Survey Diagram (EN)](docs/downloads/mazelu-coil-measurement-diagram-en.png?rev=1.1)
 
 ### Field Retrofit Engineering Guides, Interactive RFQ Builder & Open CAD Pack (Updated 2026-12-21)
 - **Interactive DFM, CAD & Overseas Coil RFQ Builder (ProDesk 7-Rule DFM + Client `.SCAD`/`.DXF`/`.STL`/`.JSON`/Print Spec)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html
@@ -49,7 +49,7 @@ Direct downloads hosted on GitHub Pages ([Live Engineering Kit Portal](https://l
 - **Anonymised Real Fabrication CAD Drawings (PDF)**: [BWBL12 100 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl12-100m2-coil-drawing.pdf) · [BWBL4 50 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl4-50m2-coil-drawing.pdf) · [AHU Coil Module Sample](docs/downloads/mazelu-drawing-ahu-coil-module-sample.pdf) · [4-Row Coil Sample](docs/downloads/mazelu-drawing-4row-coil-sample-a.pdf)
 - **44s Uncut Workshop Walkthrough Video, Machinery Ledger & Buyer Guarantees**: [Wuxi Hudai Plant Audit (ZH)](https://www.wxjnhr.com/factory.html) · [Wuxi Hudai Plant Audit (EN)](https://www.wxjnhr.com/en/factory.html) · [Quality & Buyer Guarantees (EN)](https://www.wxjnhr.com/en/trust.html) · [质量交付档案与透明承诺 (ZH)](https://www.wxjnhr.com/trust.html)
 
-> **Unified Verified Contact & Transparent Contracting**: `sales@wxjnhr.com` · Tel / WhatsApp / WeChat: `+86 187 9561 3962`. Contracts, invoices, and corporate bank accounts strictly match the named legal entity; 20-minute live video walkthrough of our Hudai bay & single-unit trial orders welcomed. We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication; factory pressure-hold test record, heat-number MTR, third-party PMI/SGS/TÜV/BV witness inspection, and export plywood crating are available per project specification / on request. Direct fabrication covers non-statutory industrial replacement equipment (see China TSG 21-2016 Clause 1.5 and EU/UK PED Art. 4(3) SEP; code-stamped scopes co-executed with licensed partner fabricators).
+> **Unified Verified Contact & Transparent Contracting**: `sales@wxjnhr.com` · Tel / WhatsApp / WeChat: `+86 187 9561 3962`. Contracts, invoices, and corporate bank accounts strictly match the named legal entity; 20-minute live video walkthrough of our Hudai bay & single-unit trial orders welcomed. We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication; factory pressure-hold test record, heat-number MTR, factory pressure-hold logs and mill MTRs inspection, and export plywood crating are available per project specification / on request. Direct fabrication covers non-statutory industrial replacement equipment (see China TSG 21-2016 Clause 1.5 and EU/UK PED Art. 4(3) SEP; code-stamped scopes co-executed with licensed partner fabricators).
 
 ---
 
@@ -151,12 +151,12 @@ Run all 124 parametric coil/flange STEP/DXF/STL blueprints, the 100,000-row Cool
 ### 中文说明（玛泽路换热 · 中国大陆业务归口：昆山玛泽路机械科技有限公司）
 本开源工具库面向 **finned tube heat exchanger**、**表冷器**（`AHU replacement coil`）、**烘干机蒸汽盘管**、**工业空冷器**与常压（`< 0.1 MPa`）**ND 钢 `09CrCuSb` 烟气余热空气预热器**（参照 `GB/T 41999`、`GB 150.2-2011`、`NB/T 47019`、`SH/T 3096`）及螺旋板式换热器，整理了老旧设备无图纸替换中最常踩坑的 **DN100 八组多国法兰不可互换几何参数**（重点区分 `GOST 33259-2015` `OD=215.0 mm` 与 `EN 1092-1` `OD=220.0 mm`）、**4 组现场实测清单**与 **TSG 21—2016 / TSG 11—2020 监管豁免边界**。
 - 中国大陆官方网站：https://www.wxjnhr.com/
-- 官方双主体架构与透明合作保障：https://www.wxjnhr.com/about/entity-profile.html · https://www.wxjnhr.com/trust.html
+- 昆山单核主体档案与透明履约保障：https://www.wxjnhr.com/about/entity-profile.html · https://www.wxjnhr.com/trust.html
 - 44 秒胡埭车间无滤镜实拍与设备台账：https://www.wxjnhr.com/factory.html
 - 中文工程技术专贴（GitHub Discussions）：[#12 表冷器无图测绘防镜像](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/12) · [#13 烘干机蒸汽盘管防绒毛堵塞](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/13) · [#14 工业空冷器利旧换管束校核](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/14) · [#15 ND钢 09CrCuSb 常压预热器边界](https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit/discussions/15)
 - 共享制造基地：江苏省无锡市滨湖区胡埭镇丁香东路 18 号（园区独立加工跨间与试压区，2009 家族制造延续） | 联系邮箱：`sales@wxjnhr.com` | 工程电话：`+86 187 9561 3962`
 
-### Краткая справка (Экспортные проекты: Wuxi Mazelu Heat Exchange Technology Co., Ltd.)
+### Краткая справка (Экспортные проекты: Kunshan Mazelu Machinery Technology Co., Ltd.)
 Открытый инженерный справочник по несовместимости фланцев DN100 (ГОСТ 33259, EN 1092-1, HG/T 20592, ANSI B16.5, JIS B2220), замерам оребрённых паровых калориферов без чертежей и подбору кислотостойкой стали ND (`09CrCuSb`) для утилизации тепла дымовых газов.
 - Русская версия сайта: https://www.wxjnhr.com/ru/
 - Контакты и запрос расчёта: https://www.wxjnhr.com/ru/contact.html | Email: `sales@wxjnhr.com` | Тел./Telegram: `+86 187 9561 3962` (`https://t.me/+8618795613962`)

@@ -101,8 +101,9 @@ def test_unbranded_buyer_keyword_gaps_and_gost_correction():
         txt = (DOCS / ahu_page).read_text(encoding="utf-8")
         assert re.search(r"No tag\?|Missing nameplate", txt, re.I), ahu_page
         assert "obsolete unit" in txt.lower(), ahu_page
-        pdf = "downloads/mazelu-coil-measurement-sheet-a4-en.pdf"
-        assert f'href="{pdf}"' in txt and (DOCS / pdf).read_bytes().startswith(b"%PDF"), ahu_page
+        pdf_file = "downloads/mazelu-coil-measurement-sheet-a4-en.pdf"
+        pdf_href = f"{pdf_file}?rev=1.1"
+        assert f'href="{pdf_href}"' in txt and (DOCS / pdf_file).read_bytes().startswith(b"%PDF"), ahu_page
         assert "Blank Coil Measurement Sheet" in txt, ahu_page
         assert re.search(r"(?:FPI\s*/\s*inch|inch\s*/\s*FPI)", txt, flags=re.I), ahu_page
 

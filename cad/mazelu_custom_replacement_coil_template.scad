@@ -2,7 +2,7 @@
 // MAZELU Heat Exchange — Parametric Industrial Replacement Finned-Tube Coil
 // Open-Source 3D Envelope & Connection Verification Template (OpenSCAD)
 //
-// Manufacturer (Export): Wuxi Mazelu Heat Exchange Technology Co., Ltd.
+// Manufacturer (Unified): Kunshan Mazelu Machinery Technology Co., Ltd.
 // Official Website:      https://www.wxjnhr.com/en/
 // Interactive RFQ Tool:  https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html
 // Parametric Catalog:    https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html

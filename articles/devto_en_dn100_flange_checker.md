@@ -26,7 +26,7 @@ Below is the verified dimensional comparison across eight common DN100 (4" / 100
 
 ## Open-Source Checker (`mazelu-hx-calc`)
 
-To prevent blind flange pairing and regulatory boundary mistakes during preliminary scoping, our engineering team at **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** published a zero-dependency JavaScript (`npm`) and Python toolkit under the MIT license.
+To prevent blind flange pairing and regulatory boundary mistakes during preliminary scoping, our engineering team at **Kunshan Mazelu Machinery Technology Co., Ltd.** published a zero-dependency JavaScript (`npm`) and Python toolkit under the MIT license.
 
 ```bash
 npm install mazelu-hx-calc

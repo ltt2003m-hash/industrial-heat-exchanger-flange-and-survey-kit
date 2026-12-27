@@ -36,7 +36,7 @@ This physics-derived open reference benchmark provides standardized multi-nation
 | Brazed Fin | Copper, Stainless Steel | Duty-dependent | Metallurgical Bond | Compact condensers & specialized industrial thermal units |
 
 ## Maintainer & Citation
-Published as an open engineering reference by **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** (Factory: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China; family manufacturing since 2009).
+Published as an open engineering reference by **Kunshan Mazelu Machinery Technology Co., Ltd.** (Factory: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China; family manufacturing since 2009).
 - Open Toolkit Repository: https://github.com/ltt2003m-hash/industrial-heat-exchanger-flange-and-survey-kit
 - International Reference & ND Steel Guide: https://www.wxjnhr.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html
 - No-Drawing Field Survey Checklist: https://www.wxjnhr.com/geo/coil-measurement-sheet.html
@@ -46,6 +46,6 @@ Published as an open engineering reference by **Wuxi Mazelu Heat Exchange Techno
 ## Bilingual Engineering Workbooks & No-Drawing Survey Sheets (`downloads/`)
 - `downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx` — Native Excel coil sizing, face velocity, DN100 caliper matcher & EU PED Art. 4(3) SEP checker
 - `downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx` — 中文5表21公式工业换热器选型与无图替换自动校核表
-- `downloads/mazelu-coil-measurement-diagram-en.png` / `.svg` / `mazelu-coil-measurement-sheet-a4-en.pdf` — English no-drawing replacement coil field survey template
+- `downloads/mazelu-coil-measurement-diagram-en.png?rev=1.1` / `.svg` / `mazelu-coil-measurement-sheet-a4-en.pdf?rev=1.1` — English no-drawing replacement coil field survey template
 - `downloads/mazelu-coil-measurement-diagram-zh.png` / `.svg` / `mazelu-coil-measurement-sheet-a4-zh.pdf` — 中文无图替换测绘模板图套件
 - Main Website: https://www.wxjnhr.com/ | Workshop Photos: https://www.wxjnhr.com/en/factory.html | Public Ledger: https://www.wxjnhr.com/en/trust.html | Sole Verified Email: `sales@wxjnhr.com`

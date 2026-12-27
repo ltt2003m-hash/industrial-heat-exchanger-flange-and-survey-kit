@@ -42,7 +42,7 @@
 
   <rect x="26" y="26" width="1548" height="82" fill="#1B365D"/>
   <text x="48" y="60" class="title-main">MAZELU Heat Exchange · Industrial Coil Replacement Field Survey Sheet (No-Drawing)</text>
-  <text x="48" y="89" class="title-sub">[HANDING DATUM] Stand facing the AIR-INLET (Entering Air) face; set Bottom-Left casing corner as Origin O(0,0), then measure A×B×C×D &amp; H/I/J/K.</text>
+  <text x="48" y="89" class="title-sub">[HANDING DATUM] Stand facing the AIR-INLET (Entering Air) face; set Bottom-Left casing corner as Origin O(0,0), then measure A, B, C and J. Record D separately.</text>
 
   <rect x="1152" y="42" width="400" height="48" rx="6" fill="#B91C1C"/>
   <text x="1352" y="62" text-anchor="middle" class="badge-txt">3-Step Survey: 1. Photo Front+Tag  2. Caliper Flange  3. Fill Grid</text>
@@ -272,47 +272,54 @@
   <text x="1334" y="500" text-anchor="middle" class="tbl-head">Holes n×Φd</text>
   <text x="1466" y="500" text-anchor="middle" class="tbl-head">Compatibility Alert</text>
 
-  <rect x="998" y="510" width="549" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
-  <text x="1006" y="531" class="tbl-cell-b">EN/HG/GOST PN16</text>
-  <text x="1174" y="531" text-anchor="middle" class="tbl-cell">220</text>
-  <text x="1246" y="531" text-anchor="middle" class="tbl-cell-b">180</text>
-  <text x="1334" y="531" text-anchor="middle" class="tbl-cell">8 × Φ18</text>
-  <text x="1394" y="531" class="tbl-cell">Same PCD; verify face</text>
+  <rect x="998" y="510" width="549" height="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="529" class="tbl-cell-b">EN 1092-1 / HG PN16</text>
+  <text x="1174" y="529" text-anchor="middle" class="tbl-cell">220</text>
+  <text x="1246" y="529" text-anchor="middle" class="tbl-cell-b">180</text>
+  <text x="1334" y="529" text-anchor="middle" class="tbl-cell">8 × Φ18</text>
+  <text x="1394" y="529" class="tbl-cell">Standard EN/HG PN16</text>
 
-  <rect x="998" y="542" width="549" height="32" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
-  <text x="1006" y="563" class="tbl-cell-b">GOST 33259 PN25</text>
-  <text x="1174" y="563" text-anchor="middle" class="tbl-cell">235</text>
-  <text x="1246" y="563" text-anchor="middle" class="tbl-cell-b">190</text>
-  <text x="1334" y="563" text-anchor="middle" class="tbl-cell">8 × Φ22</text>
-  <text x="1394" y="563" class="tbl-cell">No fit with PN16 (180)</text>
+  <rect x="998" y="538" width="549" height="28" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="557" class="tbl-warn">GOST 33259 PN16 R1</text>
+  <text x="1174" y="557" text-anchor="middle" class="tbl-warn">215</text>
+  <text x="1246" y="557" text-anchor="middle" class="tbl-cell-b">180</text>
+  <text x="1334" y="557" text-anchor="middle" class="tbl-cell">8 × Φ18</text>
+  <text x="1394" y="557" class="tbl-warn">-5mm OD vs EN (215!)</text>
 
-  <rect x="998" y="574" width="549" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="0.8"/>
-  <text x="1006" y="595" class="tbl-warn">ANSI B16.5 150#</text>
-  <text x="1174" y="595" text-anchor="middle" class="tbl-cell">228.6</text>
-  <text x="1246" y="595" text-anchor="middle" class="tbl-warn">190.5</text>
-  <text x="1334" y="595" text-anchor="middle" class="tbl-cell">8 × Φ19.1</text>
-  <text x="1394" y="595" class="tbl-warn">+10.5mm vs EN PN16!</text>
+  <rect x="998" y="566" width="549" height="28" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="585" class="tbl-cell-b">GOST 33259 PN25 R1</text>
+  <text x="1174" y="585" text-anchor="middle" class="tbl-cell">230</text>
+  <text x="1246" y="585" text-anchor="middle" class="tbl-cell-b">190</text>
+  <text x="1334" y="585" text-anchor="middle" class="tbl-cell">8 × Φ22</text>
+  <text x="1394" y="585" class="tbl-cell">No fit with PN16 (180)</text>
 
-  <rect x="998" y="606" width="549" height="32" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
-  <text x="1006" y="627" class="tbl-cell-b">ANSI B16.5 300#</text>
-  <text x="1174" y="627" text-anchor="middle" class="tbl-cell">254.0</text>
-  <text x="1246" y="627" text-anchor="middle" class="tbl-cell-b">200.2</text>
-  <text x="1334" y="627" text-anchor="middle" class="tbl-cell">8 × Φ22.4</text>
-  <text x="1394" y="627" class="tbl-cell">Heavy ASME pairing</text>
+  <rect x="998" y="594" width="549" height="28" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="613" class="tbl-warn">ANSI B16.5 150#</text>
+  <text x="1174" y="613" text-anchor="middle" class="tbl-cell">228.6</text>
+  <text x="1246" y="613" text-anchor="middle" class="tbl-warn">190.5</text>
+  <text x="1334" y="613" text-anchor="middle" class="tbl-cell">8 × Φ19.1</text>
+  <text x="1394" y="613" class="tbl-warn">+10.5mm vs EN PN16!</text>
 
-  <rect x="998" y="638" width="549" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="0.8"/>
-  <text x="1006" y="659" class="tbl-warn">JIS B2220 10K</text>
-  <text x="1174" y="659" text-anchor="middle" class="tbl-cell">210</text>
-  <text x="1246" y="659" text-anchor="middle" class="tbl-warn">175</text>
-  <text x="1334" y="659" text-anchor="middle" class="tbl-cell">8 × Φ19</text>
-  <text x="1394" y="659" class="tbl-warn">-5mm vs EN PN16!</text>
+  <rect x="998" y="622" width="549" height="28" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="641" class="tbl-cell-b">ANSI B16.5 300#</text>
+  <text x="1174" y="641" text-anchor="middle" class="tbl-cell">254.0</text>
+  <text x="1246" y="641" text-anchor="middle" class="tbl-cell-b">200.2</text>
+  <text x="1334" y="641" text-anchor="middle" class="tbl-cell">8 × Φ22.4</text>
+  <text x="1394" y="641" class="tbl-cell">Heavy ASME pairing</text>
 
-  <rect x="998" y="670" width="549" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
-  <text x="1006" y="691" class="tbl-cell-b">JIS B2220 20K</text>
-  <text x="1174" y="691" text-anchor="middle" class="tbl-cell">225</text>
-  <text x="1246" y="691" text-anchor="middle" class="tbl-cell-b">185</text>
-  <text x="1334" y="691" text-anchor="middle" class="tbl-cell">8 × Φ23</text>
-  <text x="1394" y="691" class="tbl-cell">Non-interchangeable</text>
+  <rect x="998" y="650" width="549" height="28" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="669" class="tbl-warn">JIS B2220 10K</text>
+  <text x="1174" y="669" text-anchor="middle" class="tbl-cell">210</text>
+  <text x="1246" y="669" text-anchor="middle" class="tbl-warn">175</text>
+  <text x="1334" y="669" text-anchor="middle" class="tbl-cell">8 × Φ19</text>
+  <text x="1394" y="669" class="tbl-warn">-5mm vs EN PN16!</text>
+
+  <rect x="998" y="678" width="549" height="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1006" y="697" class="tbl-cell-b">JIS B2220 20K</text>
+  <text x="1174" y="697" text-anchor="middle" class="tbl-cell">225</text>
+  <text x="1246" y="697" text-anchor="middle" class="tbl-cell-b">185</text>
+  <text x="1334" y="697" text-anchor="middle" class="tbl-cell">8 × Φ23</text>
+  <text x="1394" y="697" class="tbl-cell">Non-interchangeable</text>
 
   <line x1="1138" y1="480" x2="1138" y2="702" stroke="#CBD5E1" stroke-width="0.9"/>
   <line x1="1210" y1="480" x2="1210" y2="702" stroke="#CBD5E1" stroke-width="0.9"/>
@@ -369,7 +376,7 @@
   <line x1="1296" y1="800" x2="1296" y2="836" stroke="#94A3B8" stroke-width="1"/>
   <line x1="1430" y1="800" x2="1430" y2="836" stroke="#94A3B8" stroke-width="1"/>
   <text x="1058" y="823" class="tb-key">Doc No.:</text><text x="1116" y="823" class="tb-val">MZL-SURVEY-A4-EN-V1</text>
-  <text x="1308" y="823" class="tb-key">Rev:</text><text x="1344" y="823" class="tb-val">1.0</text>
+  <text x="1308" y="823" class="tb-key">Rev:</text><text x="1344" y="823" class="tb-val">1.1</text>
   <text x="1442" y="823" class="tb-key">Unit:</text><text x="1480" y="823" class="tb-val">mm</text>
 
   <line x1="1046" y1="874" x2="1560" y2="874" stroke="#94A3B8" stroke-width="1"/>
@@ -377,8 +384,8 @@
   <text x="1152" y="860" class="tb-val" style="font-weight:700;">https://www.wxjnhr.com/ (MAZELU Heat Exchange)</text>
 
   <line x1="1046" y1="912" x2="1560" y2="912" stroke="#94A3B8" stroke-width="1"/>
-  <text x="1058" y="898" class="tb-key">Export Entity:</text>
-  <text x="1148" y="898" class="tb-val">Wuxi Mazelu Heat Exchange Technology Co., Ltd.</text>
+  <text x="1058" y="898" class="tb-key">Project desk:</text>
+  <text x="1148" y="898" class="tb-val">Kunshan Mazelu Machinery Technology Co., Ltd.</text>
 
   <line x1="1046" y1="950" x2="1560" y2="950" stroke="#94A3B8" stroke-width="1"/>
   <text x="1058" y="936" class="tb-key">Workshop:</text>
@@ -388,11 +395,11 @@
   <line x1="1046" y1="1002" x2="1560" y2="1002" stroke="#1B365D" stroke-width="1.2"/>
   <text x="1058" y="973" class="tb-key" style="fill:#1D4ED8;">RFQ &amp; Drawing Review Email:</text>
   <text x="1238" y="973" style="font-size:13.5px; font-weight:700; fill:#0F172A;">sales@wxjnhr.com</text>
-  <text x="1058" y="994" class="tb-key" style="fill:#1D4ED8;">Tel / WhatsApp / WeChat:</text>
+  <text x="1058" y="994" class="tb-key" style="fill:#1D4ED8;">Telephone:</text>
   <text x="1220" y="994" style="font-size:13.5px; font-weight:700; fill:#0F172A;">+86 187 9561 3962</text>
 
-  <text x="1058" y="1023" class="tb-small">• Supply &amp; QA Scope: Custom non-statutory industrial replacement equipment; 2D approval</text>
-  <text x="1066" y="1040" class="tb-small">drawing signed before cutting. MTR &amp; pressure-hold logs available per project specification.</text>
-  <text x="1058" y="1059" class="tb-small">• Regulatory Boundary: Pressure limits confirmed on 2D drawing prior to fabrication (EU</text>
-  <text x="1066" y="1077" class="tb-small">PED 2014/68/EU Art. 4(3) SEP without CE marking). Export crating available on request.</text>
+  <text x="1058" y="1023" class="tb-small">• Scope Notice: Custom non-statutory &lt;0.1 MPa / EU PED Art. 4(3) SEP replacement cores.</text>
+  <text x="1066" y="1040" class="tb-small">Specify material test reports and individual pressure test records in your request.</text>
+  <text x="1058" y="1059" class="tb-small">• Same-side vertical pair: upper H = 510 mm, lower I = 60 mm gives J = 450 mm.</text>
+  <text x="1066" y="1077" class="tb-small">Example only. Use J for d_connection_center_mm. D is nozzle size (DN/OD).</text>
 </svg>

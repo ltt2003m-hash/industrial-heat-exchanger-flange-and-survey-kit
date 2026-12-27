@@ -12,10 +12,10 @@
 
 Welcome to the Read the Docs static engineering documentation for **mazelu-hx-calc** and the **Industrial Heat Exchanger Engineering Reference Kit**.
 
-- **International / Export Maintainer**: [Wuxi Mazelu Heat Exchange Technology Co., Ltd.](https://www.wxjnhr.com/en/) (USCC: `91320211MAE9BLQ11B`)
+- **International / Export Maintainer**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/en/) (USCC: `91320583MA1MKWGX7C`)
 - **Domestic Mainland China Affiliate**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (USCC: `91320583MA1MKWGX7C`)
 - **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (family manufacturing since 2009) | Export: `sales@wxjnhr.com` · Mainland China: `sales@wxjnhr.com` | `+86 187 9561 3962`
-- **Project scope** — Atmospheric and micro-positive-pressure inquiries only. Confirm drawings, individual test records and material reports in the order. Neither company currently holds ISO, ASME, PED, SGS or TÜV certification.
+- **Project scope** — Atmospheric and micro-positive-pressure inquiries only. Confirm drawings, individual test records and material reports in the order. Kunshan Mazelu Machinery Technology Co., Ltd. currently holds ISO, ASME, PED, independent inspection or factory pressure-hold test certification.
 
 ## Core Capabilities
 

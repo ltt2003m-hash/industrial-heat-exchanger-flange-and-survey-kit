@@ -4,7 +4,7 @@
 > Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (Open Supply Hub CN2026350XWG1S6)
 ## 采购与询价 / Buyer resources
 
-- 国内项目由昆山玛泽路机械科技有限公司承接，海外项目由无锡玛泽路换热科技有限公司承接。两家公司为同一实际控制人下的独立法人，共用 sales@wxjnhr.com 和 +86 187 9561 3962。
+- 国内与海外项目统一由昆山玛泽路机械科技有限公司承接（USCC 91320583MA1MKWGX7C），唯一联系： sales@wxjnhr.com 和 +86 187 9561 3962。
 - For atmospheric and micro-positive-pressure inquiries only. Confirm the required inspection documents and applicable project scope with MAZELU Heat Exchange before ordering. Individual test records and material reports do not establish certification.
 - [烘干机蒸汽加热器无图纸测绘](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/dryer-steam-coil-survey-zh.html)
 - [表冷器及空冷器管束更换工况表](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooling-survey.html)
@@ -22,7 +22,7 @@
 - Interactive Checker & Static Tables: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
 - EN Auto-Calc Sizing & Flange Workbook (.xlsx): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx
 - ZH Auto-Calc Sizing & Flange Workbook (.xlsx): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-hx-selection-and-replacement-workbook-zh.xlsx
-- EN 2400px No-Drawing Survey Diagram (PNG / A4 PDF): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-diagram-en.png | https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-en.pdf
+- EN 2400px No-Drawing Survey Diagram (PNG / A4 PDF): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-diagram-en.png?rev=1.1 | https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-en.pdf?rev=1.1
 - ZH 2400px No-Drawing Survey Diagram (PNG / A4 PDF): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-diagram-zh.png | https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/downloads/mazelu-coil-measurement-sheet-a4-zh.pdf
 - Deterministic JSON Matrix: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/engineering_matrix_v0.1.2.json
 

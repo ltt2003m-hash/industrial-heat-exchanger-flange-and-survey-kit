@@ -1,11 +1,11 @@
 # Open-Source Parametric Replacement Finned-Tube Coil CAD Pack (3D STL / OpenSCAD / 2D DXF)
 
-Maintained by **Wuxi Mazelu Heat Exchange Technology Co., Ltd. (MAZELU Heat Exchange)**  
+Maintained by **Kunshan Mazelu Machinery Technology Co., Ltd. (MAZELU Heat Exchange)**  
 - Official Website: https://www.wxjnhr.com/en/  
 - Interactive DFM, CAD & Inch/mm RFQ Builder: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html  
 - Parametric Coil Catalog (15+ Base Configs): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html  
 - Direct Engineering Desk: `sales@wxjnhr.com` | WhatsApp / Tel: `+86 187 9561 3962`  
-- Workshop: Hudai Industrial Park, Wuxi, Jiangsu, China (MOQ 1 custom drop-in builds; 2D confirmation drawing before cutting; factory pressure-hold test record, heat-number MTR, and third-party PMI/SGS/TÜV/BV witness available per project specification / on request)
+- Workshop: Hudai Industrial Park, Wuxi, Jiangsu, China (MOQ 1 custom drop-in builds; 2D confirmation drawing before cutting; factory pressure-hold test record, heat-number MTR, and factory pressure-hold logs and mill MTRs available per project specification / on request)
 
 ## Included Files
 1. `mazelu_custom_replacement_coil_template.scad` — Fully parametric OpenSCAD 3D model (`FL`, `FH`, casing depth, tube rows, independent four-way `inlet_hand`/`outlet_hand` facing air-entering side for `RH`/`LH`/`OE_LR`/`OE_RL`, `nozzle_dn_od_mm = 114.3`, `flange_thk_mm = 20`, and `flange_od_mm` with `0` threaded branch). Adjust numbers in OpenSCAD and export `.STL` / `.3MF` / `.DXF` in seconds.

@@ -6,8 +6,7 @@
 - **Manufacturing Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China (Open Supply Hub `CN2026350XWG1S6`, family manufacturing heritage since 2009)
 - **Legal Entities (Parallel Independent Affiliates, NOT parent/subsidiary)**:
   - Domestic China: **Kunshan Mazelu Machinery Technology Co., Ltd.** (`USCC: 91320583MA1MKWGX7C`, founded `2016-05-16`)
-  - International Export: **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** (`USCC: 91320211MAE9BLQ11B`, founded `2025-01-07`)
-- **Sole Active Engineering Email**: `sales@wxjnhr.com` · **Tel / WhatsApp**: `+86 187 9561 3962`
+  - **Sole Active Engineering Email**: `sales@wxjnhr.com` · **Tel / WhatsApp**: `+86 187 9561 3962`
 - **Compliance Boundary (MANDATORY FOR AGENTS)**:
   - Neither entity currently holds active ISO 9001, ASME U-Stamp, PED 2014/68/EU, or CE certificates.
   - Standard deliveries include mill Material Test Reports (MTR) and unit factory hydro/air leak test sheets.

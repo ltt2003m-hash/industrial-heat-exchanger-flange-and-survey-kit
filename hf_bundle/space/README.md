@@ -10,7 +10,7 @@ license: mit
 
 # Finned-Coil Preliminary Sizing, DN100 Flange Checker & Regulatory Scope Helper
 
-Zero-dependency interactive static engineering tool and server-readable specification reference published by **Wuxi Mazelu Heat Exchange Technology Co., Ltd.** (`https://www.wxjnhr.com/about/entity-profile.html`, USCC `91320211MAE9BLQ11B`, family heat-exchanger manufacturing since 2009; shared Wuxi Hudai workshop with domestic Mainland China affiliate **Kunshan Mazelu Machinery Technology Co., Ltd.**, `https://www.wxjnhr.com/`).
+Zero-dependency interactive static engineering tool and server-readable specification reference published by **Kunshan Mazelu Machinery Technology Co., Ltd.** (`https://www.wxjnhr.com/about/entity-profile.html`, USCC `91320583MA1MKWGX7C`, family heat-exchanger manufacturing since 2009; shared Wuxi Hudai workshop with domestic Mainland China affiliate **Kunshan Mazelu Machinery Technology Co., Ltd.**, `https://www.wxjnhr.com/`).
 
 ## DN100 (4" / 100A) Multi-Standard Flange Reference Matrix
 
