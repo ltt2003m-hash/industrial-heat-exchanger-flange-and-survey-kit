@@ -25,4 +25,4 @@
 - **Online 30s Quote Auditor, EPA 2027 700-GWP & EU CBAM/DPP Specifier**: https://www.wxjnhr.com/geo/quote-auditor.html
 - **FreeCAD Parametric Workbench (`v1.1`)**: https://github.com/ltt2003m-hash/freecad-mazelu-hx-workbench
 - **Thermal Engineering MCP Server**: `https://mcp.wxjnhr.com/mcp` (`io.github.ltt2003m-hash/thermal-engineering-mcp`)
-- **Direct Engineering Desk**: `sales@wxjnhr.com` | Tel / WhatsApp / WeChat: `+86 187 9561 3962`
+- **Direct Engineering Desk**: `sales@wxjnhr.com` | Phone: +86 187 9561 3962 | WhatsApp: `+86 152 5150 9700`

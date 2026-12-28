@@ -42,4 +42,4 @@ HVAC retrofit contractors maintaining hotels, hospitals, cleanrooms, and commerc
 - **Workshop Verification**: [Wuxi Hudai Workshop Photos](https://www.wxjnhr.com/en/factory.html) · [Public Trust & Entity Ledger](https://www.wxjnhr.com/en/trust.html) · [Open Supply Hub `CN2026350XWG1S6`](https://opensupplyhub.org/production-locations/CN2026350XWG1S6)
 - Specify the drawing revision, individual test records and material reports in the inquiry. Confirm inspection requirements and delivery timing in writing. These records do not establish certification.
 - MAZELU Heat Exchange accepts preliminary inquiries for atmospheric and micro-positive-pressure applications only. Technical and regulatory review is required before ordering.
-- **Direct Engineering RFQ**: **`sales@wxjnhr.com`** | Tel / WhatsApp: **`+86 187 9561 3962`**
+- **Direct Engineering RFQ**: **`sales@wxjnhr.com`** | Phone: +86 187 9561 3962 | WhatsApp: **`+86 152 5150 9700`**

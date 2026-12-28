@@ -457,7 +457,7 @@
         </div>
 
         <div class="cta-stack">
-          <a id="wa-link" class="btn btn-wa" target="_blank" rel="noopener" href="#">WhatsApp (+86 187 9561 3962)</a>
+          <a id="wa-link" class="btn btn-wa" target="_blank" rel="noopener" href="#">WhatsApp (+86 152 5150 9700)</a>
           <a id="mail-link" class="btn btn-mail" href="#">Email RFQ (sales@wxjnhr.com)</a>
           <button type="button" id="copy-btn" class="btn btn-sec">Copy Structured RFQ Text</button>
           <button type="button" id="print-btn" class="btn btn-sec">Print / Save PDF Spec Sheet</button>
@@ -506,7 +506,7 @@
   </div>
 
   <div class="footer">
-    Published by <strong>MAZELU Heat Exchange</strong> — Unified Contracting Entity: Kunshan Mazelu Machinery Technology Co., Ltd. · Wuxi Hudai Manufacturing Plant (Open Supply Hub: <code>CN2026350XWG1S6</code>) · Direct Desk: <a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a> · WhatsApp / Tel: <a href="https://wa.me/8618795613962" target="_blank" rel="noopener">+86 187 9561 3962</a> · Portal: <a href="https://www.wxjnhr.com/en/">https://www.wxjnhr.com/en/</a> · Updated: 2026-12-22
+    Published by <strong>MAZELU Heat Exchange</strong> — Unified Contracting Entity: Kunshan Mazelu Machinery Technology Co., Ltd. · Wuxi Hudai Manufacturing Plant (Open Supply Hub: <code>CN2026350XWG1S6</code>) · Direct Desk: <a href="mailto:sales@wxjnhr.com">sales@wxjnhr.com</a> · WhatsApp / Tel: <a href="https://wa.me/8615251509700" target="_blank" rel="noopener">+86 152 5150 9700</a> · Portal: <a href="https://www.wxjnhr.com/en/">https://www.wxjnhr.com/en/</a> · Updated: 2026-12-22
   </div>
 </div>
 
@@ -1132,7 +1132,7 @@
         brand: 'MAZELU Heat Exchange',
         export_entity: 'Kunshan Mazelu Machinery Technology Co., Ltd.',
         email: 'sales@wxjnhr.com',
-        whatsapp: '+86 187 9561 3962',
+        whatsapp: '+86 152 5150 9700',
         portal: 'https://www.wxjnhr.com/en/'
       }
     }, null, 2);
@@ -1554,7 +1554,7 @@ els.statusBox.textContent = cfg.pressure.trim() && cfg.medium ? 'Preliminary che
 
     const rfqText = [
       '=== MAZELU HEAT EXCHANGE — OVERSEAS REPLACEMENT COIL RFQ ===',
-      'Date: ' + cfg.draftDate + ' | Desk: sales@wxjnhr.com | WhatsApp: +86 187 9561 3962',
+      'Date: ' + cfg.draftDate + ' | Desk: sales@wxjnhr.com | WhatsApp: +86 152 5150 9700',
       'Configuration Code: ' + cfg.modelCode,
       'Buyer / Company: ' + (els.buyerName.value.trim() || '[Please fill name/company]'),
       'Destination Country / Port: ' + (els.buyerCountry.value.trim() || '[Please fill port/city]'),
@@ -1590,7 +1590,7 @@ els.statusBox.textContent = cfg.pressure.trim() && cfg.medium ? 'Preliminary che
     els.rfqPreview.textContent = rfqText;
     const subj = encodeURIComponent('RFQ [' + cfg.modelCode + '] Qty ' + cfg.qty);
     const mailHref = 'mailto:sales@wxjnhr.com?subject=' + subj + '&body=' + encodeURIComponent(rfqText);
-    const waHref = 'https://wa.me/8618795613962?text=' + encodeURIComponent(rfqText);
+    const waHref = 'https://wa.me/8615251509700?text=' + encodeURIComponent(rfqText);
     els.mailLink.href = mailHref;
     els.waLink.href = waHref;
     if (els.mobileMailLink) els.mobileMailLink.href = mailHref;

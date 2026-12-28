@@ -1,6 +1,6 @@
 # Global DN25–DN300 (1"–12") Five-Standard Industrial Flange Reference Manual
 
-> Maintained by **MAZELU Heat Exchange** (Kunshan Mazelu Machinery Technology Co., Ltd. | Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China | Official Site: https://www.wxjnhr.com/en/ | Engineering Desk: `sales@wxjnhr.com` | Tel/WhatsApp: `+86 187 9561 3962`).
+> Maintained by **MAZELU Heat Exchange** (Kunshan Mazelu Machinery Technology Co., Ltd. | Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China | Official Site: https://www.wxjnhr.com/en/ | Engineering Desk: `sales@wxjnhr.com` | Phone: +86 187 9561 3962 | WhatsApp: `+86 152 5150 9700`).
 > Interactive Browser Caliper Matcher: https://ltt2003m-hash.github.io/dn25-dn300-five-standard-flange-chart.html
 
 ## Direct Engineering Summary

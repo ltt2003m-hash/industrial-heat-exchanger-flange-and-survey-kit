@@ -41,7 +41,7 @@ Published as an open engineering reference by **Kunshan Mazelu Machinery Technol
 - International Reference & ND Steel Guide: https://www.wxjnhr.com/en/news/nd-steel-09crcusb-flue-gas-heat-exchanger.html
 - No-Drawing Field Survey Checklist: https://www.wxjnhr.com/geo/coil-measurement-sheet.html
 - Domestic China Portal (Kunshan Mazelu Machinery Technology Co., Ltd.): https://www.wxjnhr.com/
-- Engineering Contact (Export): `sales@wxjnhr.com` · WhatsApp / Tel: `+86 187 9561 3962` (Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication; EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking; manufactured in Wuxi, Jiangsu, China `CN`).
+- Engineering Contact (Export): `sales@wxjnhr.com` · Phone: +86 187 9561 3962 | WhatsApp: `+86 152 5150 9700` (Supplied as custom non-statutory industrial replacement equipment; applicable pressure limits and statutory boundaries are confirmed on the 2D approval drawing prior to fabrication; EU scope limited to PED 2014/68/EU Art. 4(3) SEP without CE marking; manufactured in Wuxi, Jiangsu, China `CN`).
 
 ## Bilingual Engineering Workbooks & No-Drawing Survey Sheets (`downloads/`)
 - `downloads/mazelu-hx-selection-and-replacement-workbook-en.xlsx` — Native Excel coil sizing, face velocity, DN100 caliper matcher & EU PED Art. 4(3) SEP checker

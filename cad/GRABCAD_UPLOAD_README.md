@@ -4,7 +4,7 @@ Maintained by **Kunshan Mazelu Machinery Technology Co., Ltd. (MAZELU Heat Excha
 - Official Website: https://www.wxjnhr.com/en/  
 - Interactive DFM, CAD & Inch/mm RFQ Builder: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html  
 - Parametric Coil Catalog (15+ Base Configs): https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html  
-- Direct Engineering Desk: `sales@wxjnhr.com` | WhatsApp / Tel: `+86 187 9561 3962`  
+- Direct Engineering Desk: `sales@wxjnhr.com` | Phone: +86 187 9561 3962 | WhatsApp: `+86 152 5150 9700`<br>
 - Workshop: Hudai Industrial Park, Wuxi, Jiangsu, China (MOQ 1 custom drop-in builds; 2D confirmation drawing before cutting; factory pressure-hold test record, heat-number MTR, and factory pressure-hold logs and mill MTRs available per project specification / on request)
 
 ## Included Files
@@ -15,7 +15,7 @@ Maintained by **Kunshan Mazelu Machinery Technology Co., Ltd. (MAZELU Heat Excha
 ## How to Use for Drop-In Replacement Coils (MOQ 1)
 1. Drop the `.STL` or `.DXF` into your AHU / dryer / duct assembly to verify rigging clearance and whether a **Split-Coil** (stacked or side-by-side) is needed.
 2. Edit dimensions in `mazelu_custom_replacement_coil_template.scad` (or configure directly in the [Custom DFM, CAD & RFQ Builder](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html) and [Parametric Coil Catalog](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html)).
-3. Send your updated dimensions or photos via `sales@wxjnhr.com` or WhatsApp `+86 187 9561 3962`. MAZELU Heat Exchange aims to return a budgetary quote within 1 working day (EXW / FOB Shanghai / CIF / Air Freight per project specification) and a **2D fabrication confirmation drawing** prior to cutting metal.
+3. Send your updated dimensions or photos via `sales@wxjnhr.com` or WhatsApp `+86 152 5150 9700`. MAZELU Heat Exchange aims to return a budgetary quote within 1 working day (EXW / FOB Shanghai / CIF / Air Freight per project specification) and a **2D fabrication confirmation drawing** prior to cutting metal.
 
 ## Compliance & Material Scope (Truthful Engineering Disclosure)
 - Verified workshop tube/fin materials: **TP2 Copper, 304 SS, 316L SS, 20# Carbon Steel, 09CrCuSb (ND Steel)** for sulfuric-acid dew-point atmospheric flue-gas heat recovery.

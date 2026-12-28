@@ -64,11 +64,11 @@ def test_english_files_link_en_factory_not_zh_factory():
 
 
 def test_whatsapp_coverage_and_plain_email():
-    """7 个重点页面必须提供 wa.me/8618795613962 与 +86 187 9561 3962，coastal-ahu 含明文邮箱。"""
+    """7 个重点页面必须提供 wa.me/8615251509700 与 +86 152 5150 9700，coastal-ahu 含明文邮箱。"""
     for name in KEY_SEVEN_PAGES:
         text = (DOCS / name).read_text(encoding="utf-8")
-        assert "https://wa.me/8618795613962" in text, f"Missing wa.me link in {name}"
-        assert "+86 187 9561 3962" in text, f"Missing +86 187 9561 3962 in {name}"
+        assert "https://wa.me/8615251509700" in text, f"Missing wa.me link in {name}"
+        assert "+86 152 5150 9700" in text, f"Missing +86 152 5150 9700 in {name}"
         assert "sales@wxjnhr.com" in text, f"Missing sales@wxjnhr.com in {name}"
 
     coastal = (DOCS / "coastal-ahu-split-coil-replacement.html").read_text(encoding="utf-8")
@@ -161,3 +161,10 @@ def test_no_proactive_uncertified_disclosures_or_bare_downloads_dir_url():
             if re.search(r"https?://[^\s`\"')>]+/downloads/(?:\s|`|\)|$)", line):
                 hits.append(f"{rel}:{idx}: bare /downloads/ directory 404 prefix")
     assert not hits, "Gate-1 compliance/link violations:\n" + "\n".join(hits)
+
+def test_whatsapp_and_phone_routes():
+    for page in DOCS.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        assert "wa.me/8618795613962" not in text, page
+        assert "tel:+8615251509700" not in text, page
+    assert "tel:+8618795613962" in (DOCS / "index.html").read_text(encoding="utf-8")
