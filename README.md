@@ -6,11 +6,14 @@
 
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
 
-Maintained by the engineering team behind **MAZELU Heat Exchange** (Brand Main Website: https://www.wxjnhr.com/ | Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China) (family industrial heat-exchanger workshop in Wuxi, Jiangsu, China since 2009):
-- **International / Export Entity**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/en/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`)
-- **Domestic Mainland China Entity**: [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`)
+## Field tools for replacement projects
 
-### Open Multi-Platform Mirrors & Interactive Tools (7-Source Verified Ecosystem)
+- **Have a flange but no drawing?** [Compare flange dimensions and download a DXF](https://www.wxjnhr.com/en/flange-match-dxf.html). Check the outside diameter, bolt circle, hole count and hole diameter. A dimensional match alone does not establish interchangeability.
+- **Replacing a finned tube coil?** [Record measurements without an OEM drawing](https://www.wxjnhr.com/en/replacement-coil-survey.html). Mark the airflow direction and the side of each connection before measuring offsets.
+
+**MAZELU Heat Exchange** · [Kunshan Mazelu Machinery Technology Co., Ltd.](https://www.wxjnhr.com/) (昆山玛泽路机械科技有限公司, USCC: `91320583MA1MKWGX7C`) handles domestic and international projects. Workshop: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China.
+
+### Project documentation and mirrors
 - **Live Interactive Web Calculator & JSONL Benchmark (GitHub Pages)**: https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/
 - **Read the Docs Engineering Manual**: https://industrial-heat-exchanger-flange-and-survey-kit.readthedocs.io/en/latest/
 - **npm Package (`mazelu-hx-calc`)**: https://www.npmjs.com/package/mazelu-hx-calc
@@ -49,7 +52,7 @@ Direct downloads hosted on GitHub Pages ([Live Engineering Kit Portal](https://l
 - **Anonymised Real Fabrication CAD Drawings (PDF)**: [BWBL12 100 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl12-100m2-coil-drawing.pdf) · [BWBL4 50 m² SUS304 Cooler GA](docs/downloads/mazelu-ga-bwbl4-50m2-coil-drawing.pdf) · [AHU Coil Module Sample](docs/downloads/mazelu-drawing-ahu-coil-module-sample.pdf) · [4-Row Coil Sample](docs/downloads/mazelu-drawing-4row-coil-sample-a.pdf)
 - **44s Uncut Workshop Walkthrough Video, Machinery Ledger & Buyer Guarantees**: [Wuxi Hudai Plant Audit (ZH)](https://www.wxjnhr.com/factory.html) · [Wuxi Hudai Plant Audit (EN)](https://www.wxjnhr.com/en/factory.html) · [Quality & Buyer Guarantees (EN)](https://www.wxjnhr.com/en/trust.html) · [质量交付档案与透明承诺 (ZH)](https://www.wxjnhr.com/trust.html)
 
-> **Unified Verified Contact & Transparent Contracting**: `sales@wxjnhr.com` · Tel / WhatsApp / WeChat: `+86 187 9561 3962`. Contracts, invoices, and corporate bank accounts strictly match the named legal entity; 20-minute live video walkthrough of our Hudai bay & single-unit trial orders welcomed. We aim to return a budgetary quote within 1 working day and a 2D confirmation drawing before fabrication; factory pressure-hold test record, heat-number MTR, factory pressure-hold logs and mill MTRs inspection, and export plywood crating are available per project specification / on request. Direct fabrication covers non-statutory industrial replacement equipment (see China TSG 21-2016 Clause 1.5 and EU/UK PED Art. 4(3) SEP; code-stamped scopes co-executed with licensed partner fabricators).
+> **Engineering contact:** `sales@wxjnhr.com` · Phone / WeChat: `+86 187 9561 3962` · [WhatsApp: +86 152 5150 9700](https://wa.me/8615251509700). Ask for the individual unit test record and material test report (MTR) when reviewing a replacement.
 
 ---
 
