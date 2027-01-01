@@ -14,6 +14,11 @@ MAZELU Heat Exchange (玛泽路换热) — Track A 参数化工业 CAD 工厂 (6
 
 from __future__ import annotations
 
+if __package__:
+    from . import flange_reference as ref
+else:
+    import flange_reference as ref
+
 import argparse
 import csv
 import json
@@ -180,6 +185,9 @@ def write_binary_stl(path: Path, triangles: Sequence[Tri], header_label: str) ->
     """写入标准 80 字节头 + 小端序 Binary STL，并强制校验零开放边与零非流形边。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     header_bytes = f"{header_label[:70]} | {BRAND_EN}".encode("ascii", errors="ignore")[:80].ljust(80, b" ")
+    if header_label.startswith("NOT FOR FABRICATION"):
+        header_bytes = (header_label + " | " + ref.ZH).encode("utf8").ljust(80, b" ")
+        if len(header_bytes) != 80: raise ValueError("STL header too long")
     buf = bytearray(header_bytes)
     buf.extend(struct.pack("<I", len(triangles)))
     for v0, v1, v2 in triangles:
@@ -606,69 +614,29 @@ def generate_flanges_local(out_dir: Path) -> List[Dict[str, Any]]:
     results: List[Dict[str, Any]] = []
 
     def emit_flange(part_id: str, dn_mm: int, recs: List[Dict[str, Any]], label_std: str) -> None:
-        max_od = max(float(r["od_mm"]) for r in recs)
-        ext = max_od * 0.62
-        entities: List[str] = [
-            *_dxf_line(-ext, 0.0, ext, 0.0, "CENTERLINES", 8),
-            *_dxf_line(0.0, -ext, 0.0, ext, "CENTERLINES", 8),
-            *_dxf_circle(0.0, 0.0, dn_mm / 2.0, "NOMINAL_BORE", 8),
-        ]
-        for rec in recs:
-            std_key = next((k for k in color_map if k in rec["standard"].upper()), "EN")
-            col = color_map[std_key]
-            od = float(rec["od_mm"])
-            pcd = float(rec["pcd_mm"])
-            n = int(rec["bolt_count"])
-            hd = float(rec["bolt_hole_mm"])
-            entities.extend(_dxf_circle(0.0, 0.0, od / 2.0, f"FLANGE_{std_key}_OD", col))
-            entities.extend(_dxf_circle(0.0, 0.0, pcd / 2.0, f"FLANGE_{std_key}_PCD", col))
-            for k in range(n):
-                ang = (2.0 * math.pi * k / n) + (math.pi / n)
-                entities.extend(_dxf_circle((pcd / 2.0) * math.cos(ang), (pcd / 2.0) * math.sin(ang), hd / 2.0, f"FLANGE_{std_key}_HOLES", col))
-
-        entities.extend(
-            _dxf_text(
-                -max_od * 0.55,
-                -max_od * 0.68,
-                max(4.5, max_od * 0.025),
-                f"DN{dn_mm} {label_std} 1:1 mm | {BRAND_EN} | {OFFICIAL_SITE}",
-                "ANNOTATIONS",
-                7,
-            )
-        )
         dxf_path = out_dir / "dxf" / f"{part_id}.dxf"
-        dxf_meta = write_r12_dxf(dxf_path, entities)
-
-        prim = recs[0]
-        thk = max(14.0, min(32.0, 12.0 + dn_mm * 0.06))
-        tris = make_annular_ring_z_triangles(dn_mm / 2.0, float(prim["od_mm"]) / 2.0, 0.0, thk, segs=48)
+        dxf_path.parent.mkdir(parents=True, exist_ok=True)
+        dxf_path.write_bytes(ref.drawing(recs).encode("ascii"))
+        dxf_meta = {"dxf_bytes": dxf_path.stat().st_size}
         stl_path = out_dir / "stl" / f"{part_id}.stl"
-        stl_meta = write_binary_stl(stl_path, tris, part_id)
+        stl_meta = write_binary_stl(stl_path, ref.triangles(recs), "NOT FOR FABRICATION | BOLT MARKERS ONLY")
+        prim = recs[0]
 
         results.append({
             "part_id": part_id,
             "family": "Five_Standard_Flange",
-            "alloy": "SUS304 / SUS316L / Carbon Steel 20#",
+            "alloy": "N/A",
             "fin_material": "N/A",
-            "envelope_mm": f"OD {prim['od_mm']} x {thk:g} (DN{dn_mm})",
+            "envelope_mm": f"DN{dn_mm} | bolt position markers only | NOT FOR FABRICATION",
             "rows": 0,
             "fpi": 0,
             "fin_pitch_mm": 0.0,
             "tube_count": int(prim["bolt_count"]),
             "bare_tube_mass_kg": 0.0,
-            "regulatory_scope": "EU PED Art. 4(3) SEP / Atmospheric (<0.1 MPa) Nozzle Interface",
+            "regulatory_scope": "Reference only. Bore and thickness unknown. Verify actual drilling.",
             "dxf_path": str(dxf_path.relative_to(out_dir)).replace("\\", "/"),
             "stl_path": str(stl_path.relative_to(out_dir)).replace("\\", "/"),
-            "step_recipe": {
-                "kind": "flange_ring",
-                "dn_mm": dn_mm,
-                "od_mm": float(prim["od_mm"]),
-                "pcd_mm": float(prim["pcd_mm"]),
-                "bolt_count": int(prim["bolt_count"]),
-                "bolt_hole_mm": float(prim["bolt_hole_mm"]),
-                "thickness_mm": round(thk, 2),
-                "standard": label_std,
-            },
+            "step_recipe": ref.recipe(recs),
             **dxf_meta,
             **stl_meta,
         })
@@ -821,78 +789,33 @@ def run_colab_build123d(out_dir: Path) -> Dict[str, Any]:
     color_map = {"HG": 5, "EN": 7, "ANSI": 30, "JIS": 3, "GOST": 1}
 
     def emit_flange_colab(part_id: str, dn_mm: int, recs: List[Dict[str, Any]], label_std: str) -> None:
+        # The interface table has no measured bore or thickness. Export reference marks only.
         prim = recs[0]
-        od = float(prim["od_mm"])
-        pcd = float(prim["pcd_mm"])
         n = int(prim["bolt_count"])
-        hd = float(prim["bolt_hole_mm"])
-        thk = max(14.0, min(32.0, 12.0 + dn_mm * 0.06))
-        bolt_pts = [
-            ((pcd / 2.0) * math.cos(2.0 * math.pi * k / n + math.pi / n), (pcd / 2.0) * math.sin(2.0 * math.pi * k / n + math.pi / n))
-            for k in range(n)
-        ]
         with BuildPart() as flg:
-            with BuildSketch(Plane.XY):
-                Circle(od / 2.0)
-                Circle(dn_mm / 2.0, mode=Mode.SUBTRACT)
-                with Locations(bolt_pts):
-                    Circle(hd / 2.0, mode=Mode.SUBTRACT)
-            extrude(amount=thk)
-
+            for x, y, radius, z in ref.markers(recs):
+                with Locations((x, y, z + .5)):
+                    build123d.Cylinder(radius, 1)
+        flg.part.label = "BOLT MARKERS ONLY - NOT FOR FABRICATION"
         step_path = out_dir / "step" / f"{part_id}.step"
         stl_path = out_dir / "stl" / f"{part_id}.stl"
         dxf_path = out_dir / "dxf" / f"{part_id}.dxf"
         export_step(flg.part, str(step_path))
-        export_stl(flg.part, str(stl_path))
-
-        doc = ezdxf.new("R12")
-        doc.header["$MEASUREMENT"] = 1
-        doc.header["$LUNITS"] = 2
-        for lname, lcol in (("CENTERLINES", 8), ("NOMINAL_BORE", 8), ("ANNOTATIONS", 7)):
-            if lname not in doc.layers:
-                doc.layers.add(lname, color=lcol)
-        msp = doc.modelspace()
-        max_od = max(float(r["od_mm"]) for r in recs)
-        ext = max_od * 0.62
-        msp.add_line((-ext, 0.0), (ext, 0.0), dxfattribs={"layer": "CENTERLINES", "color": 8})
-        msp.add_line((0.0, -ext), (0.0, ext), dxfattribs={"layer": "CENTERLINES", "color": 8})
-        msp.add_circle((0.0, 0.0), radius=dn_mm / 2.0, dxfattribs={"layer": "NOMINAL_BORE", "color": 8})
-        for r in recs:
-            std_key = next((k for k in color_map if k in r["standard"].upper()), "EN")
-            col = color_map[std_key]
-            for suffix in ("OD", "PCD", "HOLES"):
-                lname = f"FLANGE_{std_key}_{suffix}"
-                if lname not in doc.layers:
-                    doc.layers.add(lname, color=col)
-            r_od, r_pcd, r_n, r_hd = float(r["od_mm"]), float(r["pcd_mm"]), int(r["bolt_count"]), float(r["bolt_hole_mm"])
-            msp.add_circle((0.0, 0.0), radius=r_od / 2.0, dxfattribs={"layer": f"FLANGE_{std_key}_OD", "color": col})
-            msp.add_circle((0.0, 0.0), radius=r_pcd / 2.0, dxfattribs={"layer": f"FLANGE_{std_key}_PCD", "color": col})
-            for k in range(r_n):
-                ang = 2.0 * math.pi * k / r_n + math.pi / r_n
-                msp.add_circle(
-                    ((r_pcd / 2.0) * math.cos(ang), (r_pcd / 2.0) * math.sin(ang)),
-                    radius=r_hd / 2.0,
-                    dxfattribs={"layer": f"FLANGE_{std_key}_HOLES", "color": col},
-                )
-        msp.add_text(
-            f"DN{dn_mm} {label_std} 1:1 mm | {BRAND_EN}",
-            height=max(4.5, max_od * 0.025),
-            dxfattribs={"layer": "ANNOTATIONS", "color": 7, "insert": (-max_od * 0.55, -max_od * 0.68)},
-        )
-        doc.saveas(str(dxf_path))
+        write_binary_stl(stl_path, ref.triangles(recs), "NOT FOR FABRICATION | BOLT MARKERS ONLY")
+        dxf_path.write_bytes(ref.drawing(recs).encode("ascii"))
 
         catalog.append({
             "part_id": part_id,
             "family": "Five_Standard_Flange",
-            "alloy": "SUS304 / SUS316L / Carbon Steel 20#",
+            "alloy": "N/A",
             "fin_material": "N/A",
-            "envelope_mm": f"OD {prim['od_mm']} x {thk:g} (DN{dn_mm})",
+            "envelope_mm": f"DN{dn_mm} | bolt position markers only | NOT FOR FABRICATION",
             "rows": 0,
             "fpi": 0,
             "fin_pitch_mm": 0.0,
             "tube_count": n,
             "bare_tube_mass_kg": 0.0,
-            "regulatory_scope": "EU PED Art. 4(3) SEP / Atmospheric (<0.1 MPa) Nozzle Interface",
+            "regulatory_scope": "Reference only. Bore and thickness unknown. Verify actual drilling.",
             "step_path": str(step_path.relative_to(out_dir)).replace("\\", "/"),
             "dxf_path": str(dxf_path.relative_to(out_dir)).replace("\\", "/"),
             "stl_path": str(stl_path.relative_to(out_dir)).replace("\\", "/"),

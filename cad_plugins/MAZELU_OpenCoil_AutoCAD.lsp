@@ -1,13 +1,13 @@
 ;;; ============================================================================
 ;;; MAZELU Heat Exchange (玛泽路换热) — OpenCoil AutoCAD / ZWCAD / BricsCAD Plugin
-;;; Version: 1.0.0 (2026-12-23) | License: MIT (100% Free, Zero Login)
+;;; Version: 1.0.1 | License: MIT (100% Free, Zero Login)
 ;;; Official Portal: https://www.wxjnhr.com/geo/quote-auditor.html
 ;;; Direct Engineering Desk (Wuxi Hudai Workshop Priority-1): sales@wxjnhr.com | +86 187 9561 3962
-;;; Open Supply Hub Workshop ID: CN2026350XWG1S6 (< 0.1 MPa Atmospheric / SEP Direct Fabrication)
+;;; Open Supply Hub Workshop ID: CN2026350XWG1S6 | REFERENCE ONLY - NOT FOR FABRICATION
 ;;;
 ;;; INSTALL (10 SECONDS):
 ;;;   1. In AutoCAD / ZWCAD / BricsCAD, type APPLOAD and select MAZELU_OpenCoil_AutoCAD.lsp
-;;;   2. Run command: MZLFLANGE5  -> Draw 1:1 mm DN25-DN300 5-Standard Flange (or ALL-5 Clash Overlay!)
+;;;   2. Run command: MZLFLANGE5  -> Draw DN25-DN300 reference bolt patterns in mm (or ALL-5 Clash Overlay!)
 ;;;   3. Run command: MZLCOIL     -> Draw 1:1 mm A x B x C x D Coil Elevation with O(0,0) Anti-Mirror Datum
 ;;;   4. Run command: MZLWEIGHT   -> Instant Bare-Core Minimum Metal Weight Anti-Cheat Check in Command Line
 ;;; ============================================================================
@@ -39,7 +39,7 @@
   )
 )
 
-(defun mzl:draw-single-flange (pt dn rec / std od pcd nb hd col lname cx cy k ang bx by)
+(defun mzl:draw-single-flange (pt dn rec seen / std od pcd nb hd col lname cx cy k ang bx by)
   (setq std (nth 0 rec)
         od  (nth 1 rec)
         pcd (nth 2 rec)
@@ -51,11 +51,11 @@
         lname (strcat "MZL_FLANGE_" std))
   (mzl:ensure-layer lname col)
   (setvar "CLAYER" lname)
-  ;; Outer diameter & PCD circle
-  (command "_.CIRCLE" pt (/ od 2.0))
-  (command "_.CIRCLE" pt (/ pcd 2.0))
-  ;; Bolt holes straddling vertical axis
-  (setq k 0)
+  ;; Plot each distinct OD and bolt pattern only once. PCD is not a contour.
+  (if (not (member od seen))
+    (progn (command "_.CIRCLE" pt (/ od 2.0)) (setq seen (cons od seen))))
+  (setq k (if (member (list pcd nb hd) seen) nb 0))
+  (setq seen (cons (list pcd nb hd) seen))
   (while (< k nb)
     (setq ang (+ (* (/ (* 2.0 pi) nb) k) (/ pi nb))
           bx  (+ cx (* (/ pcd 2.0) (cos ang)))
@@ -63,11 +63,18 @@
     (command "_.CIRCLE" (list bx by 0.0) (/ hd 2.0))
     (setq k (1+ k))
   )
-  (princ (strcat "\n  [OK] DN" (itoa dn) " " std " | OD=" (rtos od 2 1) "mm | PCD=" (rtos pcd 2 1) "mm | " (itoa nb) "x" (rtos hd 2 1) "mm"))
+  (princ (strcat "\n  [REF] DN" (itoa dn) " " std " | OD=" (rtos od 2 1) "mm | PCD=" (rtos pcd 2 1) "mm | " (itoa nb) "x" (rtos hd 2 1) "mm"))
+  seen
 )
 
-;;; Command 1: MZLFLANGE5 — Draw 1:1 mm DN25-DN300 5-Standard Flange or Clash Overlay
-(defun C:MZLFLANGE5 (/ oldosm oldlay dn std entry recs pt maxod ax)
+(defun mzl:note (pt ax offset msg / pos)
+  (setq pos (list (- (car pt) ax) (- (cadr pt) (* ax offset)) 0.0))
+  (entmake (list '(0 . "TEXT") '(8 . "MZL_TEXT") '(62 . 1)
+                 (cons 10 (trans pos 1 0)) (cons 40 (* ax 0.044)) (cons 1 msg)))
+)
+
+;;; Command 1: MZLFLANGE5 — Draw DN25-DN300 reference bolt patterns in mm or Clash Overlay
+(defun C:MZLFLANGE5 (/ oldosm oldlay dn std entry recs pt maxod ax seen)
   (setq oldosm (getvar "OSMODE")
         oldlay (getvar "CLAYER"))
   (setvar "OSMODE" 0)
@@ -92,22 +99,22 @@
             ax (* maxod 0.62))
       (command "_.LINE" (list (- (car pt) ax) (cadr pt) 0.0) (list (+ (car pt) ax) (cadr pt) 0.0) "")
       (command "_.LINE" (list (car pt) (- (cadr pt) ax) 0.0) (list (car pt) (+ (cadr pt) ax) 0.0) "")
-      (command "_.CIRCLE" pt (/ (float dn) 2.0))
+      (setq seen nil)
 
       (foreach rec recs
         (if (or (= std "ALL") (= std (car rec)))
-          (mzl:draw-single-flange pt dn rec)
+          (setq seen (mzl:draw-single-flange pt dn rec seen))
         )
       )
       (mzl:ensure-layer "MZL_TEXT" 7)
       (setvar "CLAYER" "MZL_TEXT")
-      (command "_.TEXT"
-        (list (- (car pt) (* maxod 0.55)) (- (cadr pt) (* maxod 0.70)) 0.0)
-        (max 4.5 (* maxod 0.03))
-        0
-        (strcat "DN" (itoa dn) " (" std ") 1:1 mm | MAZELU Heat Exchange (www.wxjnhr.com | sales@wxjnhr.com)")
-      )
-      (princ "\n[MAZELU Heat Exchange OpenCoil] Flange drawn 1:1 mm. Audit/Quote: https://www.wxjnhr.com/geo/quote-auditor.html")
+      (mzl:note pt ax 1.09 "REFERENCE ONLY - NOT FOR FABRICATION / NO CUTTING")
+      (mzl:note pt ax 1.17 "\\U+4EC5\\U+4F9B\\U+53C2\\U+8003\\U+FF0C\\U+7981\\U+6B62\\U+5236\\U+9020\\U+53CA\\U+4E0B\\U+6599\\U+FF0C\\U+5185\\U+5B54\\U+672A\\U+5B9A")
+      (mzl:note pt ax 1.25 (strcat "DN" (itoa dn) " (" std ") mm | DN IS NOMINAL. VERIFY BORE AND FACE."))
+      (mzl:note pt ax 1.33 "PCD NOT DRAWN. CHECK CLOCKING. COINCIDENT PATTERNS SHARED.")
+      (mzl:note pt ax 1.41 "MAZELU Heat Exchange | sales@wxjnhr.com")
+      (if (= dn 65) (mzl:note pt ax 1.49 "DN65: CHECK 4 OR 8 HOLES. EN PN16 TABLE SHOWS 8."))
+      (princ "\n[MAZELU Heat Exchange] NOT FOR FABRICATION. Confirm drilling and bore from the approved drawing.")
     )
   )
   (setvar "OSMODE" oldosm)
@@ -182,7 +189,7 @@
   (command "_.TEXT" (list x0 (- y0 70.0) 0.0) 24.0 0
     (strcat "DATUM O(0,0) FACING AIRFLOW | A=" (rtos A 2 0) " x B=" (rtos B 2 0) " x C=" (rtos C 2 0) " mm | D=" (rtos D 2 0) " mm | " hand))
   (command "_.TEXT" (list x0 (- y0 110.0) 0.0) 18.0 0
-    "MAZELU Heat Exchange (<0.1 MPa Wuxi Hudai Direct) | Audit & Quote: https://www.wxjnhr.com/geo/quote-auditor.html | sales@wxjnhr.com")
+    "MAZELU Heat Exchange (REFERENCE ONLY - NOT FOR FABRICATION) | Audit & Quote: https://www.wxjnhr.com/geo/quote-auditor.html | sales@wxjnhr.com")
 
   (princ (strcat "\n[MAZELU Heat Exchange OpenCoil] Coil envelope " (rtos A 2 0) "x" (rtos B 2 0) "x" (rtos C 2 0) " mm (" hand ") drawn cleanly."))
   (setvar "OSMODE" oldosm)
@@ -220,5 +227,5 @@
   (princ)
 )
 
-(princ "\n[MAZELU Heat Exchange OpenCoil AutoCAD Plugin v1.0 Loaded] Commands: MZLFLANGE5 | MZLCOIL | MZLWEIGHT | https://www.wxjnhr.com/\n")
+(princ "\n[MAZELU Heat Exchange OpenCoil AutoCAD Plugin v1.0.1 Loaded] Commands: MZLFLANGE5 | MZLCOIL | MZLWEIGHT | https://www.wxjnhr.com/\n")
 (princ)

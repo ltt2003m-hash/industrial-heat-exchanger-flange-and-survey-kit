@@ -1,16 +1,19 @@
+// REFERENCE ONLY - NOT FOR FABRICATION / NO CUTTING / 仅供参考，禁止制造及下料
+// Illustration only. The nozzle OD and flange thickness are examples. No bore is specified.
+echo("REFERENCE ONLY - NOT FOR FABRICATION / NO CUTTING / 仅供参考，禁止制造及下料");
 // ============================================================================
 // MAZELU Heat Exchange — Parametric Industrial Replacement Finned-Tube Coil
-// Open-Source 3D Envelope & Connection Verification Template (OpenSCAD)
+// Open-Source 3D Envelope & Connection Review Template (OpenSCAD)
 //
 // Manufacturer (Unified): Kunshan Mazelu Machinery Technology Co., Ltd.
 // Official Website:      https://www.wxjnhr.com/en/
 // Interactive RFQ Tool:  https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/overseas-coil-rfq-builder.html
 // Parametric Catalog:    https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/parametric-coil-catalog.html
-// Sole Email / WhatsApp: sales@wxjnhr.com | +86 187 9561 3962
+// Email / Phone: sales@wxjnhr.com | +86 187 9561 3962
 // License:               MIT
 //
 // Purpose:
-//   Allows HVAC / mechanical / plant engineers to verify AHU cabinet clearance,
+//   Allows HVAC / mechanical / plant engineers to visualize AHU cabinet clearance,
 //   four-way connection handedness (RH/LH/OE_LR/OE_RL facing air-entering side),
 //   and DN100/ANSI/EN/JIS/GOST flange centerline fitment (or threaded stub with
 //   flange_od_mm = 0) BEFORE requesting a custom 2D fabrication drawing
@@ -39,7 +42,7 @@ fin_pitch_visual   = 40;     // Visual fin spacing (mm) for lightweight 3D previ
 inlet_hand         = "RH";   // "RH" or "LH"
 outlet_hand        = "RH";   // "RH" or "LH"
 header_od_mm       = 60.3;   // Main header pipe OD (mm)
-nozzle_dn_od_mm    = 114.3;  // Connection stub OD (mm, e.g. DN100 = 114.3)
+nozzle_dn_od_mm    = 114.3;  // Connection stub OD (mm, example only, not derived from DN)
 nozzle_stub_len_mm = 110;    // Stub projection beyond end plate (mm)
 flange_od_mm       = 220.0;  // Flange OD (EN/HG=220.0, ANSI150=228.6, JIS10K=210.0, GOST16=215.0, GOST25=230.0, THREAD=0)
 flange_thk_mm      = 20;     // Flange thickness (mm)

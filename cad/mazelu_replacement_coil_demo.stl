@@ -1,4 +1,4 @@
-solid MAZELU_Replacement_Coil_1500x1000x220_RH
+solid NOT FOR FABRICATION - ENVELOPE ONLY - MAZELU_Replacement_Coil_1500x1000x220_RH
   facet normal 0.000000 0.000000 -1.000000
     outer loop
       vertex 0.000 0.000 0.000
@@ -2883,4 +2883,4 @@ solid MAZELU_Replacement_Coil_1500x1000x220_RH
       vertex 1800.000 229.000 225.000
     endloop
   endfacet
-endsolid MAZELU_Replacement_Coil_1500x1000x220_RH
+endsolid NOT FOR FABRICATION - ENVELOPE ONLY - MAZELU_Replacement_Coil_1500x1000x220_RH

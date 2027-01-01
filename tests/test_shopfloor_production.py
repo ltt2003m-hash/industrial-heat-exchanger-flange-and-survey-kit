@@ -564,5 +564,8 @@ def test_repo_flange_ssot_dn65_and_r12_dxf_assets(tmp_path: Path):
     assert summary["total_assets"] == 124
     dn65_en_dxf = (tmp_path / "dxf" / "MZL_FLANGE_DN65_EN.dxf").read_text(encoding="ascii")
     _assert_strict_r12_dxf(dn65_en_dxf)
-    assert dn65_en_dxf.count("CIRCLE\n8\nFLANGE_EN_HOLES") == 8
+    assert dn65_en_dxf.count("CIRCLE\n8\nREF_HOLES_EN") == 8
+    assert dn65_en_dxf.count("CIRCLE\n") == 9  # one OD and eight bolts, no inferred bore or PCD
+    assert "NOT FOR FABRICATION" in dn65_en_dxf
+    assert "VERIFY 4 OR 8 HOLES" in dn65_en_dxf
     _assert_strict_r12_dxf((tmp_path / "dxf" / "MZL_AHU_4R_06FPI_20CS.dxf").read_text(encoding="ascii"))
