@@ -1,0 +1,16 @@
+fields,distinct_signatures,unique_rows,unresolved_pairs,largest_tie
+holes,4,1,282,21
+pcd_mm,22,14,30,4
+hole_mm,8,0,146,15
+od_mm,27,18,17,3
+holes+pcd_mm,22,14,30,4
+holes+hole_mm,12,3,81,9
+holes+od_mm,27,18,17,3
+pcd_mm+hole_mm,24,16,24,3
+pcd_mm+od_mm,28,19,15,3
+hole_mm+od_mm,29,21,14,3
+holes+pcd_mm+hole_mm,24,16,24,3
+holes+pcd_mm+od_mm,28,19,15,3
+holes+hole_mm+od_mm,29,21,14,3
+pcd_mm+hole_mm+od_mm,29,21,14,3
+holes+pcd_mm+hole_mm+od_mm,29,21,14,3

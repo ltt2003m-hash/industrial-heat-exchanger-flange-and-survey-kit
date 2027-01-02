@@ -6,6 +6,10 @@
 
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
 
+**[Which flange measurement breaks the tie?](studies/flange-identity/)** · 40 reference rows, 15 measurement combinations and a lookup table.
+
+**[ReFit 51.2 evidence and geometry benchmark](studies/refit-51-check/)** · 360 numerical checks and 48 synthetic comparison runs with an open checker.
+
 **[Compressor cooler core replacement | Why two eight-hole patterns can miss by 31.2 mm](studies/cooler-core/)**
 
 Printable drawing, field worksheet and 216 geometric examples with a reproducible calculation.
