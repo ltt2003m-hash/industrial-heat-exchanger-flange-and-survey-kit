@@ -6,6 +6,10 @@
 
 Open, machine-readable engineering reference tables and field-measurement checklists for **industrial finned-tube steam air heaters**, **surface air coolers**, **flue-gas waste-heat recovery units (ND steel 09CrCuSb)**, and **cleanable spiral plate heat exchangers**.
 
+**[Compressor cooler core replacement | Why two eight-hole patterns can miss by 31.2 mm](studies/cooler-core/)**
+
+Printable drawing, field worksheet and 216 geometric examples with a reproducible calculation.
+
 **[Three coil replacement checks: 80 flange pairs, 11 clearance tests and 30 tube-mass examples](studies/2026-12/)**
 
 Printable figures, CSV data and a reproducible Python calculation.

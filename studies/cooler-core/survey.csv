@@ -1,0 +1,13 @@
+Field,Unit or convention,Existing,Candidate,Drawing or photo reference,Unresolved questions
+Viewing end,Describe the same end for both,,,,
+Fixed orientation datum,Identify key or part feature,,,,
+Can it rotate,Yes / No / Unknown,,,,
+Tube sheet outside diameter,mm,,,,
+Bundle length and endpoints,mm from named faces,,,,
+Pitch circle diameter,mm,,,,
+Number of holes,integer,,,,
+Hole diameter and type,mm and shape,,,,
+First hole angle from datum,clockwise degrees in specified view,,,,
+Partition and seal path,reference marked view,,,,
+Locating features and clearance,reference drawing and tolerances,,,,
+Unverified dimensions,leave unresolved pending review,,,,
