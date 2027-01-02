@@ -6,6 +6,8 @@
 
 ![Two eight-hole patterns on a 160 mm pitch circle. Fixed orientation, relative rotation 22.5 degrees, nearest centres 31.2 mm apart.](figure.png)
 
+[Download the fillable core and bundle surveys](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooler-core-survey.html) to record the viewing end, access constraints and service conditions.
+
 ## What to record before removal
 
 On an existing photograph or approved drawing, label the viewing end, a fixed reference, the centre and the first hole clockwise from that reference. Keep the same view for both drawings. Record whether the core can rotate and whether a partition, key or locating pin fixes its position. Mark unknowns explicitly. This [compressor cooler core replacement survey](https://www.wxjnhr.com/en/oem-compressor-cooler-replacement.html) lists other dimensions needed for an enquiry.

@@ -14,6 +14,8 @@ Open, machine-readable engineering reference tables and field-measurement checkl
 
 Printable drawing, field worksheet and 216 geometric examples with a reproducible calculation.
 
+[Fillable compressor cooler core and tube bundle survey forms](https://ltt2003m-hash.github.io/industrial-heat-exchanger-flange-and-survey-kit/cooler-core-survey.html) · Two A4 PDFs and a CSV worksheet for comparing existing and proposed parts.
+
 **[Three coil replacement checks: 80 flange pairs, 11 clearance tests and 30 tube-mass examples](studies/2026-12/)**
 
 Printable figures, CSV data and a reproducible Python calculation.

@@ -1,0 +1,24 @@
+﻿Component,Feature,Existing value,Proposed value,Unit or reference basis,Existing source and revision,Proposed source and revision,Open question,Review status
+Shared,Equipment tag and retained parts,,,,,,,Unreviewed
+Shared,Viewing end and fixed datum,,,,,,,Unreviewed
+Shared,Envelope including end features,,,,,,,Unreviewed
+Shared,Tube sheet A outside diameter and thickness,,,,,,,Unreviewed
+Shared,Tube sheet B outside diameter and thickness,,,,,,,Unreviewed
+Shared,Distance between seating faces,,,,,,,Unreviewed
+Shared,Bolt count and hole diameter,,,,,,,Unreviewed
+Shared,Pitch circle diameter,,,,,,,Unreviewed
+Shared,First hole angle from fixed datum and rotation allowed,,,,,,,Unreviewed
+Shared,Partition and gasket pattern,,,,,,,Unreviewed
+Compressor core,Stage and casing,,,,,,,Unreviewed
+Compressor core,Locating shoulders and key positions,,,,,,,Unreviewed
+Bundle,Construction and removability,,,,,,,Unreviewed
+Bundle,Tube OD and wall,,,,,,,Unreviewed
+Bundle,Tube count and layout,,,,,,,Unreviewed
+Bundle,Baffle positions and cut orientation,,,,,,,Unreviewed
+Access,Withdrawal direction and clear distance,,,,,,,Unreviewed
+Access,Smallest opening and obstructions,,,,,,,Unreviewed
+Access,Section envelopes and joining access,,,,,,,Unreviewed
+Duty,Side A fluid and design temperature,,,,,,,Unreviewed
+Duty,Side A design pressure and reference,,,,,,,Unreviewed
+Duty,Side B fluid and design temperature,,,,,,,Unreviewed
+Duty,Side B design pressure and reference,,,,,,,Unreviewed
